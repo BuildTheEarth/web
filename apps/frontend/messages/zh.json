@@ -317,13 +317,13 @@
 			},
 			"area": {
 				"label": "覆蓋面積",
-				"description": "將不同大小的區域劃分為建案，以便團隊可以跨洲協調工作。"
+				"description": "將不同大小的區域劃分為進度區域，以便團隊可以跨洲協調工作。"
 			}
 		},
 		"cards": {
 			"claimCompletion": {
-				"title": "建案完成度",
-				"description": "共有 {activeClaims} 個進行中的建案，其中有 {finishedClaims} 個被標記為已完成。"
+				"title": "進度區域完成度",
+				"description": "共有 {activeClaims} 個進行中的進度區域，其中有 {finishedClaims} 個被標記為已完成。"
 			},
 			"landCoverage": {
 				"title": "地球陸地覆蓋率",
@@ -399,7 +399,7 @@
 			"toggleLayer": "切換{layer}圖層",
 			"layers": {
 				"heatmap": "熱力圖",
-				"claims": "建案範圍"
+				"claims": "進度區域"
 			},
 			"zoomIn": "放大",
 			"zoomOut": "縮小",
@@ -413,12 +413,12 @@
 			"buildTeam": "建築團隊",
 			"owner": "擁有者",
 			"builders": "建築師",
-			"externallySynced": "此建案為外部同步，部分資訊可能無法顯示",
-			"imageAlt": "建案圖片 {id}",
+			"externallySynced": "此進度區域為外部同步，部分資訊可能無法顯示",
+			"imageAlt": "進度區域圖片 {id}",
 			"close": "關閉",
-			"title": "建案",
-			"unnamed": "未命名建案",
-			"loadError": "無法載入此建案。",
+			"title": "進度區域",
+			"unnamed": "未命名進度區域",
+			"loadError": "無法載入此進度區域。",
 			"retry": "重試",
 			"finished": "已完成",
 			"inProgress": "進行中",
@@ -453,13 +453,13 @@
 			"copiedMessage": "可貼到任何地方。"
 		},
 		"chooser": {
-			"title": "此處有多個建案",
-			"unnamed": "未命名建案",
+			"title": "此處有多個進度區域",
+			"unnamed": "未命名進度區域",
 			"size": "{size} m²"
 		},
 		"seo": {
-			"title": "專案地圖",
-			"description": "在互動式世界地圖上探索 BuildTheEarth 進行中和已完成的建案。"
+			"title": "進度地圖",
+			"description": "在互動式世界地圖上探索 BuildTheEarth 進行中和已完成的進度區域。"
 		},
 		"teams": {
 			"seo": {
