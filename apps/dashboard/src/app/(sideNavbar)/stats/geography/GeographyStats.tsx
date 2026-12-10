@@ -96,13 +96,13 @@ export default function GeographyStats({ initialData }: GeographyStatsProps) {
 						title="Active Countries"
 						icon={IconWorld}
 						value={formatNumber(data.globalTotals.totalCountries)}
-						subtitle="Countries with at least one claim"
+						subtitle="Countries with at least one progress area"
 					/>
 					<Stat
 						title="Mapped Cities & Towns"
 						icon={IconBuildingSkyscraper}
 						value={formatNumber(data.globalTotals.totalCities)}
-						subtitle="Distinct cities containing build claims"
+						subtitle="Distinct cities containing build progress areas"
 					/>
 					<Stat
 						title="Build Teams with Locations"
@@ -113,20 +113,21 @@ export default function GeographyStats({ initialData }: GeographyStatsProps) {
 				</SimpleGrid>
 
 				<Alert variant="light" color="blue" title="Calculation Note" icon={<IconInfoCircle size={16} />}>
-					The country of a claim is primarily determined by its actual geographical location. For claims where geocoding
-					data is temporarily unavailable, the system falls back to the BuildTeam&apos;s primary country.
+					The country of a progress area is primarily determined by its actual geographical location. For progress areas
+					where geocoding data is temporarily unavailable, the system falls back to the BuildTeam&apos;s primary
+					country.
 				</Alert>
 
 				<Grid gap="lg">
 					<GridCol span={12}>
-						<TextCard title="Active Build Distribution (Top Countries by Claims)">
+						<TextCard title="Active Build Distribution (Top Countries by Progress Areas)">
 							{chartData.length > 0 ? (
 								<BarChart
 									h={400}
 									data={chartData}
 									dataKey="country"
 									series={[
-										{ name: 'claims', color: 'blue.6', label: 'Claims Count' },
+										{ name: 'claims', color: 'blue.6', label: 'Progress Areas Count' },
 										{ name: 'areaKm2', color: 'teal.5', label: 'Built Area (km²)' },
 									]}
 									tickLine="y"
@@ -147,7 +148,7 @@ export default function GeographyStats({ initialData }: GeographyStatsProps) {
 								<Table.Thead>
 									<Table.Tr>
 										<Table.Th>Country</Table.Th>
-										<Table.Th style={{ textAlign: 'right' }}>Claims</Table.Th>
+										<Table.Th style={{ textAlign: 'right' }}>Progress Areas</Table.Th>
 										<Table.Th style={{ textAlign: 'right' }}>Completion</Table.Th>
 										<Table.Th style={{ textAlign: 'right' }}>Total Area</Table.Th>
 										<Table.Th>Build Team</Table.Th>

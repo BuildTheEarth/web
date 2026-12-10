@@ -16,8 +16,8 @@ import type { Claim } from '@repo/db'
 import { IconSearch, IconX } from '@tabler/icons-react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { NewClaimButton } from './claims/editor/interactivity'
-import { useClaimEditorStore } from './claims/editor/store'
+import { NewClaimButton } from './areas/editor/interactivity'
+import { useClaimEditorStore } from './areas/editor/store'
 
 export default function EditorNavbar({ claims: initialClaims }: { claims: (Claim & { imgSrc?: string })[] }) {
 	const router = useRouter()
@@ -31,7 +31,7 @@ export default function EditorNavbar({ claims: initialClaims }: { claims: (Claim
 		<AppShellNavbar p="md">
 			<AppShellSection>
 				<Text fw="bold" fz="xl">
-					Your Claims
+					Your Progress Areas
 				</Text>
 				<TextInput
 					mt="md"
@@ -74,8 +74,8 @@ export default function EditorNavbar({ claims: initialClaims }: { claims: (Claim
 								p="md"
 								style={{ cursor: 'pointer' }}
 								onClick={() => {
-									if (typeof window !== 'undefined' && window.location.pathname !== '/claims/editor') {
-										router.push('/claims/editor?id=' + claim.id)
+									if (typeof window !== 'undefined' && window.location.pathname !== '/areas/editor') {
+										router.push('/areas/editor?id=' + claim.id)
 										return
 									}
 
@@ -96,7 +96,7 @@ export default function EditorNavbar({ claims: initialClaims }: { claims: (Claim
 									</Card.Section>
 								)}
 								<Text fz="lg" fw="bold" mb="xs" lineClamp={1}>
-									{claim.name || 'Untitled Claim'}
+									{claim.name || 'Untitled Progress Area'}
 								</Text>
 								<Text fz="xs" c="dimmed">
 									{claim.city ? claim.city + ' • ' : ''}

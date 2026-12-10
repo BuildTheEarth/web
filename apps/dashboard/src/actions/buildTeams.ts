@@ -490,7 +490,7 @@ export const removeMember = async ({
 			content: {
 				title: `You have been removed from ${buildTeam.name}`,
 				body:
-					`The Build Team  \`${buildTeam.name}\` has removed you as a builder from their team. This means you are no longer part of their group and will not be able to create and manage claims for them. Additionally, you will not be able to apply to this Build Team again as long as your past application status is set to 'Accepted'.` +
+					`The Build Team  \`${buildTeam.name}\` has removed you as a builder from their team. This means you are no longer part of their group and will not be able to create and manage progress areas for them. Additionally, you will not be able to apply to this Build Team again as long as your past application status is set to 'Accepted'.` +
 					(reason ? ` The team has provided the following reason for your removal: \n \n${reason}` : '') +
 					'\n\nIf you believe this was a mistake, please reach out to the Build Team directly for more information.',
 				emoji: 'WARN',
@@ -554,7 +554,7 @@ export const removeMembers = async ({
 			content: {
 				title: `You have been removed from ${buildTeam.name}`,
 				body:
-					`The Build Team  \`${buildTeam.name}\` has removed you as a builder from their team. This means you are no longer part of their group and will not be able to create and manage claims for them. Additionally, you will not be able to apply to this Build Team again as long as your past application status is set to 'Accepted'.` +
+					`The Build Team  \`${buildTeam.name}\` has removed you as a builder from their team. This means you are no longer part of their group and will not be able to create and manage progress areas for them. Additionally, you will not be able to apply to this Build Team again as long as your past application status is set to 'Accepted'.` +
 					(reason ? ` The team has provided the following reason for your removal: \n \n${reason}` : '') +
 					'\n\nIf you believe this was a mistake, please reach out to the Build Team directly for more information.',
 				emoji: 'WARN',
@@ -1411,7 +1411,7 @@ export const editClaim = async (data: {
 		}))
 
 	if (!hasPermission) {
-		throw Error('You do not have permission to edit claims in this Build Team')
+		throw Error('You do not have permission to edit progress areas in this Build Team')
 	}
 
 	const { buildTeam: claimBuildTeam, ...claim } = await prisma.claim.update({
@@ -1432,8 +1432,8 @@ export const editClaim = async (data: {
 
 	await sendClaimWebhook('CLAIM_UPDATE', claimBuildTeam?.webhook, claim)
 
-	revalidatePath(`/team/${data.buildTeamSlug}/claims`)
-	revalidatePath(`/team/${data.buildTeamSlug}/claims/${claim.id}`)
+	revalidatePath(`/team/${data.buildTeamSlug}/areas`)
+	revalidatePath(`/team/${data.buildTeamSlug}/areas/${claim.id}`)
 	return claim
 }
 
@@ -1456,7 +1456,7 @@ export const deleteClaim = async ({ removeId, buildTeamSlug }: { removeId: strin
 		}))
 
 	if (!hasPermission) {
-		throw Error('You do not have permission to delete claims from this Build Team')
+		throw Error('You do not have permission to delete progress areas from this Build Team')
 	}
 
 	const { buildTeam: claimBuildTeam, ...claim } = await prisma.claim.delete({
@@ -1466,7 +1466,7 @@ export const deleteClaim = async ({ removeId, buildTeamSlug }: { removeId: strin
 
 	await sendClaimWebhook('CLAIM_DELETE', claimBuildTeam?.webhook, claim)
 
-	revalidatePath(`/team/${buildTeamSlug}/claims`)
+	revalidatePath(`/team/${buildTeamSlug}/areas`)
 	return claim
 }
 

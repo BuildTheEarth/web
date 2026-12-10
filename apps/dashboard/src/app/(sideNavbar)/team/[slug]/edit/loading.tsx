@@ -157,10 +157,10 @@ export default function Loading() {
 									description="If new Users should be able to apply as Trial to your BuildTeam."
 								/>
 								<Switch
-									label="Builder Claims"
+									label="Builder Progress Areas"
 									id="allowBuilderClaim"
 									name="allowBuilderClaim"
-									description="Allow your Builders to claim their areas on our main map. If this option is disabled you can only create claims with the API."
+									description="Allow your Builders to create progress areas on our main map. If this option is disabled you can only create progress areas with the API."
 								/>
 							</SimpleGrid>
 						</TextCard>

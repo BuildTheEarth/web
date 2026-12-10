@@ -107,9 +107,9 @@ export default function ClaimDatatabe({
 								size="sm"
 								variant="subtle"
 								color="cyan"
-								aria-label="View Claim"
+								aria-label="View Progress Area"
 								component={Link}
-								href={`/am/claims/${claim.id}`}
+								href={`/am/areas/${claim.id}`}
 								rel="noopener"
 							>
 								<IconEye size={16} />
@@ -126,7 +126,7 @@ export default function ClaimDatatabe({
 										color={ACTION_COLORS.view}
 										aria-label="View Details"
 										component={Link}
-										href={`/am/claims/${claim.id}`}
+										href={`/am/areas/${claim.id}`}
 										rel="noopener"
 									>
 										View Details
