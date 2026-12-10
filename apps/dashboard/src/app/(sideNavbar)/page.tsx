@@ -24,7 +24,7 @@ import { TextCard } from '@/components/core/card/TextCard'
 import ContentWrapper from '@/components/core/ContentWrapper'
 import { BuildTeamDisplay } from '@/components/data/BuildTeam'
 import { Greeting } from '@/components/data/Greeting'
-import { WorldRecordBanner } from '@/components/data/WorldRecordBanner'
+import { ProgressAreaRenameBanner } from '@/components/data/ProgressAreaRenameBanner'
 import { StatsGroup } from '@/components/data/StatsGroup'
 import { getSession } from '@/util/auth'
 import { toHumanDateTime } from '@/util/date'
@@ -227,7 +227,7 @@ export default async function Page() {
 
 			<Grid>
 				<GridCol span={12}>
-					<WorldRecordBanner />
+					<ProgressAreaRenameBanner />
 				</GridCol>
 				{recentApplication && (
 					<GridCol span={12}>
