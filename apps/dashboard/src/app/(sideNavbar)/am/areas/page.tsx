@@ -10,7 +10,7 @@ import ClaimsDatatable from './datatable'
 import { SearchClaims } from './interactivity'
 
 export const metadata: Metadata = {
-	title: 'Claims',
+	title: 'Progress Areas',
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ page?: string; query?: string }> }) {
@@ -69,10 +69,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
 		<Protection requiredRole="get-claims">
 			<ContentWrapper maw="90vw">
 				<Group justify="space-between" w="100%" mt="xl" mb="md">
-					<Title order={1}>Claims</Title>
+					<Title order={1}>Progress Areas</Title>
 					<Group gap="xs">
-						<LinkButton color="green" href="/claims/editor" leftSection={<IconPlus size={14} />}>
-							Create Claim
+						<LinkButton color="green" href="/areas/editor" leftSection={<IconPlus size={14} />}>
+							Create Progress Area
 						</LinkButton>
 						<LinkButton
 							variant="light"

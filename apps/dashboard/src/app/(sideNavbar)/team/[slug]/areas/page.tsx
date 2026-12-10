@@ -12,7 +12,7 @@ import ClaimsDatatable from './datatable'
 import { SearchClaims } from './interactivity'
 
 export const metadata: Metadata = {
-	title: 'Claims',
+	title: 'Progress Areas',
 }
 
 export default async function Page({
@@ -103,10 +103,10 @@ export default async function Page({
 		<Protection requiredBuildTeam={{ permission: 'team.claim.list', slug }}>
 			<ContentWrapper maw="90vw">
 				<Group justify="space-between" w="100%" mt="xl" mb="md">
-					<Title order={1}>Claims</Title>
+					<Title order={1}>Progress Areas</Title>
 					<Group gap="xs">
-						<LinkButton color="green" href="/claims/editor" leftSection={<IconPlus size={14} />}>
-							Create Claim
+						<LinkButton color="green" href="/areas/editor" leftSection={<IconPlus size={14} />}>
+							Create Progress Area
 						</LinkButton>
 						<LinkButton
 							variant="light"
@@ -120,13 +120,14 @@ export default async function Page({
 					</Group>
 				</Group>
 				{!searchQuery && externallyLinkedClaimCount > 0 && claimCount - externallyLinkedClaimCount > 0 ? (
-					<Alert title="Externally Linked Claims" color="yellow" mb="md">
-						There are a mix of externally linked and non-externally linked claims present in this team. You currently
-						have {externallyLinkedClaimCount} externally linked claims and {claimCount - externallyLinkedClaimCount}{' '}
-						non-externally linked claims.
+					<Alert title="Externally Linked Progress Areas" color="yellow" mb="md">
+						There are a mix of externally linked and non-externally linked progress areas present in this team. You
+						currently have {externallyLinkedClaimCount} externally linked progress areas and{' '}
+						{claimCount - externallyLinkedClaimCount} non-externally linked progress areas.
 						<br />
-						It is not recommended to have a mix of externally linked and non-externally linked claims in the same team,
-						as this can lead to confusion and errors. Please consider removing the non-externally linked claims.
+						It is not recommended to have a mix of externally linked and non-externally linked progress areas in the
+						same team, as this can lead to confusion and errors. Please consider removing the non-externally linked
+						progress areas.
 					</Alert>
 				) : undefined}
 				<SearchClaims mb="md" maw={{ base: '100%', md: '60%', lg: '30%' }} />

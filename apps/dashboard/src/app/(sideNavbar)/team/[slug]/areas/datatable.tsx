@@ -12,21 +12,47 @@ import {
 	MenuTarget,
 	rem,
 	Text,
+	ThemeIcon,
+	Tooltip,
 } from '@mantine/core'
-import { IconCirclesRelation, IconDots, IconExternalLink, IconEye, IconId, IconTrash } from '@tabler/icons-react'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import {
+	IconBlendMode,
+	IconCirclesRelation,
+	IconDots,
+	IconEdit,
+	IconExternalLink,
+	IconEye,
+	IconId,
+	IconTrash,
+	IconUserExclamation,
+} from '@tabler/icons-react'
+import { redirect, usePathname, useRouter, useSearchParams } from 'next/navigation'
 
+import { deleteClaim } from '@/actions/buildTeams'
 import { adminDeleteClaim } from '@/actions/claims'
 import { BuildTeamDisplay } from '@/components/data/BuildTeam'
 import { UserDisplay } from '@/components/data/User'
 import { ACTION_COLORS } from '@/util/actions'
 import { useClipboard } from '@mantine/hooks'
-import { openConfirmModal } from '@mantine/modals'
+import { closeAllModals, modals, openConfirmModal } from '@mantine/modals'
 import type { Claim } from '@repo/db'
 import { DataTable } from 'mantine-datatable'
 import Link from 'next/link'
+import { EditClaimModal, TransferClaimModal } from './[id]/interactivity'
 
-export default function ClaimsDatatable({ claims, count }: { claims: Claim[]; count: number }) {
+export default function ClaimsDatatable({
+	claims,
+	count,
+	userId,
+	permissions,
+	buildTeamSlug,
+}: {
+	claims: Claim[]
+	count: number
+	buildTeamSlug: string
+	userId: string
+	permissions?: string[]
+}) {
 	const router = useRouter()
 	const params = useSearchParams()
 	const pathname = usePathname()
@@ -40,8 +66,19 @@ export default function ClaimsDatatable({ claims, count }: { claims: Claim[]; co
 				{
 					accessor: 'id',
 					title: '#',
-					render: ({ id }) => <Code>{id.split('-')[0]}</Code>,
-					width: 120,
+					render: ({ id, externalId }) => (
+						<Group gap={4}>
+							<Code>{id.split('-')[0]}</Code>
+							{externalId ? (
+								<Tooltip label="This progress area has an external ID">
+									<ThemeIcon color="yellow" size="sm" variant="light">
+										<IconCirclesRelation size={16} />
+									</ThemeIcon>
+								</Tooltip>
+							) : null}
+						</Group>
+					),
+					width: 140,
 				},
 				{
 					accessor: 'name',
@@ -63,11 +100,6 @@ export default function ClaimsDatatable({ claims, count }: { claims: Claim[]; co
 					render: ({ owner }: any) => (owner ? <UserDisplay user={owner} /> : ''),
 				},
 				{
-					accessor: 'buildTeam',
-					title: 'Build Team',
-					render: ({ buildTeam }: any) => (buildTeam ? <BuildTeamDisplay team={buildTeam} /> : ''),
-				},
-				{
 					accessor: '',
 					title: '',
 					textAlign: 'right',
@@ -79,7 +111,7 @@ export default function ClaimsDatatable({ claims, count }: { claims: Claim[]; co
 								color="cyan"
 								aria-label="View Details"
 								component={Link}
-								href={`/am/claims/${claim.id}`}
+								href={`/team/${buildTeamSlug}/areas/${claim.id}`}
 								rel="noopener"
 							>
 								<IconEye size={16} />
@@ -96,7 +128,7 @@ export default function ClaimsDatatable({ claims, count }: { claims: Claim[]; co
 										color={ACTION_COLORS.view}
 										aria-label="View Details"
 										component={Link}
-										href={`/am/claims/${claim.id}`}
+										href={`/team/${buildTeamSlug}/areas/${claim.id}`}
 										rel="noopener"
 									>
 										View Details
@@ -130,32 +162,67 @@ export default function ClaimsDatatable({ claims, count }: { claims: Claim[]; co
 										Open on Website
 									</MenuItem>
 									<MenuDivider />
+									<MenuItem
+										leftSection={<IconEdit style={{ width: rem(14), height: rem(14) }} />}
+										color="yellow"
+										aria-label="Edit Progress Area"
+										disabled={!permissions?.includes('team.claims.edit') && !permissions?.includes('team.claim.list')}
+										onClick={() =>
+											modals.open({
+												id: 'edit-claim',
+												title: 'Edit Progress Area',
+												centered: true,
+												size: 'lg',
+												children: <EditClaimModal {...claim} buildTeamSlug={buildTeamSlug} />,
+											})
+										}
+									>
+										Edit Progress Area
+									</MenuItem>
+									<MenuDivider />
 									<MenuLabel>Danger Zone</MenuLabel>
+									<MenuItem
+										leftSection={<IconUserExclamation style={{ width: rem(14), height: rem(14) }} />}
+										color="red"
+										aria-label="Transfer Progress Area"
+										disabled={!permissions?.includes('team.claims.edit')}
+										onClick={() =>
+											modals.open({
+												id: 'transfer-claim',
+												title: 'Transfer Progress Area',
+												centered: true,
+												children: <TransferClaimModal claimId={claim.id} />,
+											})
+										}
+									>
+										Transfer Progress Area
+									</MenuItem>
 									<MenuItem
 										leftSection={<IconTrash style={{ width: rem(14), height: rem(14) }} />}
 										color="red"
-										aria-label="Delete Claim"
+										aria-label="Delete Progress Area"
 										rel="noopener"
+										disabled={!permissions?.includes('team.claim.list')}
 										onClick={() =>
 											openConfirmModal({
-												title: 'Delete Claim',
+												title: 'Delete Progress Area',
 												centered: true,
 												confirmProps: { color: 'red' },
 												children: (
 													<Text size="sm">
-														Are you sure you want to delete this claim? This action is irreversible and will cause data
-														mutations.
+														Are you sure you want to delete this progress area? This action is irreversible and will
+														cause data mutations.
 													</Text>
 												),
 												labels: { confirm: 'Delete', cancel: 'Cancel' },
 												onConfirm: () => {
-													adminDeleteClaim({ claimId: claim.id })
-													router.push('/am/claims')
+													deleteClaim({ removeId: claim.id, buildTeamSlug })
+													closeAllModals()
 												},
 											})
 										}
 									>
-										Delete Claim
+										Delete Progress Area
 									</MenuItem>
 								</MenuDropdown>
 							</Menu>
@@ -170,7 +237,7 @@ export default function ClaimsDatatable({ claims, count }: { claims: Claim[]; co
 			onPageChange={(page) =>
 				router.push(`${pathname}?${new URLSearchParams({ ...Object.fromEntries(params), page: page + '' }).toString()}`)
 			}
-			noRecordsText="No Claims found"
+			noRecordsText="No Progress Areas found"
 		/>
 	)
 }

@@ -52,7 +52,7 @@ export function ClaimToolbar() {
 		const modalId = 'edit-claim-details-modal'
 		modals.open({
 			modalId,
-			title: 'Edit Claim Details',
+			title: 'Edit Progress Area Details',
 			centered: true,
 			children: (
 				<EditClaimDetailsModal
@@ -80,7 +80,7 @@ export function ClaimToolbar() {
 
 		modals.open({
 			modalId: 'edit-claim-images-modal',
-			title: 'Claim Images',
+			title: 'Progress Area Images',
 			centered: true,
 			children: (
 				<ClaimImagesModal
@@ -98,7 +98,7 @@ export function ClaimToolbar() {
 		const modalId = 'edit-claim-builders-modal'
 		modals.open({
 			modalId,
-			title: 'Claim Builders',
+			title: 'Progress Area Builders',
 			centered: true,
 			children: (
 				<ClaimBuildersModal
@@ -117,7 +117,7 @@ export function ClaimToolbar() {
 	return (
 		<Group my="sm" mx="md" justify="space-between" wrap="nowrap">
 			<Title order={3} lh={1} lineClamp={1}>
-				{selectedClaimId ? `Editing: ${claimName || selectedClaimId.slice(0, 8)}` : 'No Claim Selected'}
+				{selectedClaimId ? `Editing: ${claimName || selectedClaimId.slice(0, 8)}` : 'No Progress Area Selected'}
 			</Title>
 
 			<Group gap="xs" wrap="nowrap">
@@ -130,7 +130,7 @@ export function ClaimToolbar() {
 							onClick={openEditDetailsModal}
 							leftSection={<IconEdit size={16} />}
 						>
-							Edit Claim
+							Edit Progress Area
 						</Button>
 						<Button
 							variant="outline"
@@ -167,7 +167,7 @@ export function NewClaimButton() {
 		<Button
 			variant="gradient"
 			gradient={{ from: 'indigo', to: 'cyan' }}
-			disabled={isDirty || !drawInstance || pathname !== '/claims/editor'}
+			disabled={isDirty || !drawInstance || pathname !== '/areas/editor'}
 			fullWidth
 			onClick={() => {
 				const draw = useClaimEditorStore.getState().drawInstance
@@ -180,7 +180,7 @@ export function NewClaimButton() {
 			}}
 			rightSection={<IconPlus size={16} />}
 		>
-			Create new Claim
+			Create new Progress Area
 		</Button>
 	)
 }
@@ -216,7 +216,7 @@ export function CreateClaimModal({
 				onChange={setBuildTeamId}
 			/>
 			<TextInput
-				label="Claim Name"
+				label="Progress Area Name"
 				placeholder="e.g. Town Hall Plaza"
 				value={name}
 				onChange={(e) => setName(e.currentTarget.value)}
@@ -224,7 +224,7 @@ export function CreateClaimModal({
 			<TextInput label="City" placeholder="e.g. Boston" value={city} onChange={(e) => setCity(e.currentTarget.value)} />
 			<Textarea
 				label="Description"
-				placeholder="Optional description of the claim..."
+				placeholder="Optional description of the progress area..."
 				minRows={3}
 				maxRows={5}
 				autosize
@@ -247,7 +247,7 @@ export function CreateClaimModal({
 					}
 					rightSection={<IconPlus size={16} />}
 				>
-					Create Claim
+					Create Progress Area
 				</Button>
 			</Group>
 		</Stack>
@@ -282,8 +282,8 @@ export function EditClaimDetailsModal({
 	return (
 		<Stack gap="md">
 			<TextInput
-				label="Claim Name"
-				placeholder="Claim Name"
+				label="Progress Area Name"
+				placeholder="Progress Area Name"
 				value={name}
 				onChange={(e) => setName(e.currentTarget.value)}
 			/>
@@ -299,13 +299,13 @@ export function EditClaimDetailsModal({
 			/>
 			<Switch
 				label="Public (Active)"
-				description="Make this claim visible on the public map"
+				description="Make this progress area visible on the public map"
 				checked={active}
 				onChange={(e) => setActive(e.currentTarget.checked)}
 			/>
 			<Switch
 				label="Finished"
-				description="Mark this claim as completed"
+				description="Mark this progress area as completed"
 				checked={finished}
 				onChange={(e) => setFinished(e.currentTarget.checked)}
 			/>
@@ -464,7 +464,7 @@ export function ClaimImagesModal({
 					<Group key={image.id} justify="space-between" wrap="nowrap">
 						<Image
 							src={`https://cdn.buildtheearth.net/uploads/${image.name}`}
-							alt="Claim image"
+							alt="Progress Area image"
 							w={160}
 							style={{ aspectRatio: `${image.width}/${image.height}` }}
 						/>

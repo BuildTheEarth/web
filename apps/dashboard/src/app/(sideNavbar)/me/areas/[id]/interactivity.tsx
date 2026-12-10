@@ -1,7 +1,7 @@
 'use client'
 
 import { deleteClaim, saveClaim, setClaimBuilders } from '@/actions/claimEditor'
-import { ClaimBuildersModal, ClaimImagesModal } from '@/app/(editorNavbar)/claims/editor/interactivity'
+import { ClaimBuildersModal, ClaimImagesModal } from '@/app/(editorNavbar)/areas/editor/interactivity'
 import {
 	ActionIcon,
 	Button,
@@ -50,14 +50,14 @@ export function EditClaimButton({ claim }: { claim: ClaimData }) {
 			onClick={() =>
 				modals.open({
 					id: 'edit-claim',
-					title: 'Edit Claim',
+					title: 'Edit Progress Area',
 					centered: true,
 					size: 'lg',
 					children: <EditClaimModal claim={claim} />,
 				})
 			}
 		>
-			Edit Claim
+			Edit Progress Area
 		</Button>
 	)
 }
@@ -96,11 +96,11 @@ function EditClaimModal({ claim }: { claim: ClaimData }) {
 
 	return (
 		<form onSubmit={form.onSubmit(handleSubmit)}>
-			<TextInput mt="md" placeholder="Claim Name" label="Name" {...form.getInputProps('name')} />
+			<TextInput mt="md" placeholder="Progress Area Name" label="Name" {...form.getInputProps('name')} />
 			<TextInput mt="md" placeholder="City" label="City" {...form.getInputProps('city')} />
 			<Textarea
 				mt="md"
-				placeholder="Claim description..."
+				placeholder="Progress Area description..."
 				label="Description"
 				autosize
 				minRows={3}
@@ -109,12 +109,12 @@ function EditClaimModal({ claim }: { claim: ClaimData }) {
 			<SimpleGrid cols={{ base: 1, sm: 2 }} mt="lg">
 				<Switch
 					label="Public (Active)"
-					description="Make this claim visible on the public map"
+					description="Make this progress area visible on the public map"
 					{...form.getInputProps('active', { type: 'checkbox' })}
 				/>
 				<Switch
 					label="Finished"
-					description="Mark this claim as completed"
+					description="Mark this progress area as completed"
 					{...form.getInputProps('finished', { type: 'checkbox' })}
 				/>
 			</SimpleGrid>
@@ -161,7 +161,7 @@ export function ClaimMenu({
 					onClick={() =>
 						modals.open({
 							id: 'claim-builders',
-							title: 'Claim Builders',
+							title: 'Progress Area Builders',
 							centered: true,
 							children: (
 								<ClaimBuildersModal
@@ -189,7 +189,7 @@ export function ClaimMenu({
 					onClick={() =>
 						modals.open({
 							id: 'claim-images',
-							title: 'Claim Images',
+							title: 'Progress Area Images',
 							centered: true,
 							onClose: () => router.refresh(),
 							children: <ClaimImagesModal claimId={claim.id} initialImages={images} onChange={() => {}} />,
@@ -204,20 +204,20 @@ export function ClaimMenu({
 					color="red"
 					onClick={() =>
 						openConfirmModal({
-							title: 'Delete Claim',
+							title: 'Delete Progress Area',
 							centered: true,
 							confirmProps: { color: 'red' },
 							children: (
 								<Text size="sm">
-									Are you sure you want to delete this claim? This action is irreversible and will also delete its
-									images.
+									Are you sure you want to delete this progress area? This action is irreversible and will also delete
+									its images.
 								</Text>
 							),
 							labels: { confirm: 'Delete', cancel: 'Cancel' },
 							onConfirm: async () => {
 								try {
 									await deleteClaim({ id: claim.id })
-									router.push('/me/claims')
+									router.push('/me/areas')
 								} catch (e) {
 									showError(e)
 								}
@@ -225,7 +225,7 @@ export function ClaimMenu({
 						})
 					}
 				>
-					Delete Claim
+					Delete Progress Area
 				</MenuItem>
 			</MenuDropdown>
 		</Menu>

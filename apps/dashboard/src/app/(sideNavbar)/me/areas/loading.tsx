@@ -9,11 +9,12 @@ export default async function Page() {
 	return (
 		<ContentWrapper>
 			<Title order={1} mt="xl" mb="md">
-				Your Claims
+				Your Progress Areas
 			</Title>
 			<Text c="dimmed" size="md" mb="lg">
-				Claims mark the areas you are building on for a Build Team. This list contains all claims you own. Click on a
-				claim to view its details, or use the Claim Editor to create and edit claims.
+				Progress Areas mark the areas you are building on for a Build Team. This list contains all progress areas you
+				own. Click on a progress area to view its details, or use the Progress Area Editor to create and edit progress
+				areas.
 			</Text>
 			<Stack gap="lg">
 				{Array(4)
@@ -30,7 +31,7 @@ export default async function Page() {
 										</GridCol>
 										<GridCol span={{ base: 10.25, lg: 7.25 }}>
 											<Stack>
-												<Title order={4}>Claim XXXX</Title>
+												<Title order={4}>Progress Area XXXX</Title>
 												<BuildTeamDisplay team={{ icon: '', name: '', slug: '', id: '' }} noAnchor />
 											</Stack>
 										</GridCol>

@@ -53,8 +53,8 @@ export default function ClaimEditorPage() {
 					m="xs"
 					mb={0}
 				>
-					The Claim Editor is optimized for desktop screens with a mouse or trackpad. Creating and editing claims may
-					not work well on small or touch screens.
+					The Progress Area Editor is optimized for desktop screens with a mouse or trackpad. Creating and editing
+					progress areas may not work well on small or touch screens.
 				</Alert>
 			)}
 			<ClaimToolbar />

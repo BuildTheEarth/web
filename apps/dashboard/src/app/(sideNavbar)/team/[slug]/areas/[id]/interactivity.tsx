@@ -67,14 +67,14 @@ export function EditClaimButton({
 			onClick={() =>
 				modals.open({
 					id: 'edit-claim',
-					title: 'Edit Claim',
+					title: 'Edit Progress Area',
 					centered: true,
 					size: 'lg',
 					children: <EditClaimModal {...claim} buildTeamSlug={buildTeamSlug} />,
 				})
 			}
 		>
-			Edit Claim
+			Edit Progress Area
 		</Button>
 	)
 }
@@ -138,49 +138,50 @@ export function EditMenu({
 				<MenuItem
 					leftSection={<IconEdit style={{ width: rem(14), height: rem(14) }} />}
 					color="yellow"
-					aria-label="Edit Claim"
+					aria-label="Edit Progress Area"
 					onClick={() =>
 						modals.open({
 							id: 'edit-claim',
-							title: 'Edit Claim',
+							title: 'Edit Progress Area',
 							centered: true,
 							size: 'lg',
 							children: <EditClaimModal {...claim} buildTeamSlug={buildTeamSlug} />,
 						})
 					}
 				>
-					Edit Claim
+					Edit Progress Area
 				</MenuItem>
 				<MenuDivider />
 				<MenuLabel>Danger Zone</MenuLabel>
 				<MenuItem
 					leftSection={<IconUserExclamation style={{ width: rem(14), height: rem(14) }} />}
 					color="red"
-					aria-label="Transfer Claim"
+					aria-label="Transfer Progress Area"
 					onClick={() =>
 						modals.open({
 							id: 'transfer-claim',
-							title: 'Transfer Claim',
+							title: 'Transfer Progress Area',
 							centered: true,
 							children: <TransferClaimModal claimId={claim.id} />,
 						})
 					}
 				>
-					Transfer Claim
+					Transfer Progress Area
 				</MenuItem>
 				<MenuItem
 					leftSection={<IconTrash style={{ width: rem(14), height: rem(14) }} />}
 					color="red"
-					aria-label="Delete Claim"
+					aria-label="Delete Progress Area"
 					rel="noopener"
 					onClick={() =>
 						openConfirmModal({
-							title: 'Delete Claim',
+							title: 'Delete Progress Area',
 							centered: true,
 							confirmProps: { color: 'red' },
 							children: (
 								<Text size="sm">
-									Are you sure you want to delete this claim? This action is irreversible and will cause data mutations.
+									Are you sure you want to delete this progress area? This action is irreversible and will cause data
+									mutations.
 								</Text>
 							),
 							labels: { confirm: 'Delete', cancel: 'Cancel' },
@@ -191,7 +192,7 @@ export function EditMenu({
 						})
 					}
 				>
-					Delete Claim
+					Delete Progress Area
 				</MenuItem>
 			</MenuDropdown>
 		</Menu>
@@ -230,23 +231,23 @@ export function EditClaimModal(
 		<form onSubmit={form.onSubmit(handleSubmit)}>
 			<TextInput
 				mt="md"
-				placeholder="Claim Name"
+				placeholder="Progress Area Name"
 				label="Name"
-				description="Name of the claim"
+				description="Name of the progress area"
 				{...form.getInputProps('name')}
 			/>
 			<TextInput
 				mt="md"
 				placeholder="City"
 				label="City"
-				description="City location of the claim"
+				description="City location of the progress area"
 				{...form.getInputProps('city')}
 			/>
 			<Textarea
 				mt="md"
-				placeholder="Claim description..."
+				placeholder="Progress Area description..."
 				label="Description"
-				description="Description of the claim"
+				description="Description of the progress area"
 				autosize
 				minRows={3}
 				{...form.getInputProps('description')}
@@ -255,7 +256,7 @@ export function EditClaimModal(
 				mt="md"
 				placeholder="External ID (optional)"
 				label="External ID"
-				description="External identifier for this claim"
+				description="External identifier for this progress area"
 				{...form.getInputProps('externalId')}
 			/>
 			<SimpleGrid cols={{ base: 1, sm: 2 }} mt="lg">
@@ -279,13 +280,13 @@ export function EditClaimModal(
 					onClick={() => {
 						deleteClaimAction({ removeId: props.id, buildTeamSlug: props.buildTeamSlug })
 						modals.closeAll()
-						router.push(`/team/${props.buildTeamSlug}/claims`)
+						router.push(`/team/${props.buildTeamSlug}/areas`)
 					}}
 					leftSection={<IconTrash size={14} />}
 					color="red"
 					loading={isPending}
 				>
-					Delete Claim
+					Delete Progress Area
 				</Button>
 			</Group>
 		</form>
@@ -310,7 +311,7 @@ export function ChangeBuildTeamModal({ claim }: { claim: Claim & { buildTeam: Bu
 				onChange={setDestinationTeam}
 				searchable
 				id="destinationTeam"
-				description="Select the Team you want to transfer the claim to."
+				description="Select the Team you want to transfer the progress area to."
 			/>
 			<Button
 				type="submit"
@@ -347,10 +348,10 @@ export function TransferClaimModal({ claimId }: { claimId: string }) {
 				disabled={!newOwner}
 				onClick={() =>
 					openConfirmModal({
-						title: 'Transfer Claim',
+						title: 'Transfer Progress Area',
 						centered: true,
 						confirmProps: { color: 'red' },
-						children: <Text size="sm">Are you sure you want to transfer this claim?</Text>,
+						children: <Text size="sm">Are you sure you want to transfer this progress area?</Text>,
 						labels: { confirm: 'Transfer', cancel: 'Cancel' },
 						onConfirm: async () => {
 							if (!newOwner) return
@@ -361,7 +362,7 @@ export function TransferClaimModal({ claimId }: { claimId: string }) {
 							} catch (e) {
 								showNotification({
 									title: 'Error',
-									message: e instanceof Error ? e.message : 'Failed to transfer claim',
+									message: e instanceof Error ? e.message : 'Failed to transfer progress area',
 									color: 'red',
 								})
 							}
@@ -369,7 +370,7 @@ export function TransferClaimModal({ claimId }: { claimId: string }) {
 					})
 				}
 			>
-				Transfer Claim
+				Transfer Progress Area
 			</Button>
 		</>
 	)

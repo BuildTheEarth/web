@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 	const { id } = await params
 
 	return {
-		title: 'Claim ' + id.split('-')[0],
+		title: 'Progress Area ' + id.split('-')[0],
 	}
 }
 
@@ -82,7 +82,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 	return (
 		<ContentWrapper maw="90vw" mih="100vh">
 			<Group justify="space-between" w="100%" mt="xl" mb="md">
-				<Title order={1}>{claim.name || `Claim ${id.split('-')[0]}`}</Title>
+				<Title order={1}>{claim.name || `Progress Area ${id.split('-')[0]}`}</Title>
 
 				<Group gap="xs">
 					<LinkButton
@@ -97,7 +97,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 					<LinkButton
 						variant="light"
 						color="grape"
-						href={`/claims/editor?id=${id}`}
+						href={`/areas/editor?id=${id}`}
 						rightSection={<IconMap size={14} />}
 					>
 						Open in Editor
@@ -136,39 +136,40 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 							variant="light"
 							style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-orange-outline)' }}
 							color="orange"
-							title="Claim is hidden"
+							title="Progress Area is hidden"
 							icon={<IconClockExclamation />}
 							h="100%"
 						>
-							This claim is hidden on the map. Only you can see this claim in your claim list.
+							This progress area is hidden on the map. Only you can see this progress area in your progress area list.
 						</Alert>
 					) : claim.finished ? (
 						<Alert
 							variant="light"
 							style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-cyan-outline)' }}
 							color="cyan"
-							title="Claim is finished"
+							title="Progress Area is finished"
 							icon={<IconClockExclamation />}
 							h="100%"
 						>
-							This claim has been marked as finished. There is no verification process to verify this information.
+							This progress area has been marked as finished. There is no verification process to verify this
+							information.
 						</Alert>
 					) : (
 						<Alert
 							variant="light"
 							style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-orange-outline)' }}
 							color="orange"
-							title="Claim is under construction"
+							title="Progress Area is under construction"
 							icon={<IconClockExclamation />}
 							h="100%"
 						>
-							This claim is marked as under construction. Mark it as finished once you are done building.
+							This progress area is marked as under construction. Mark it as finished once you are done building.
 						</Alert>
 					)}
 				</GridCol>
 			</Grid>
 			<Title order={2} mt="xl" mb="md">
-				Claim Information
+				Progress Area Information
 			</Title>
 			<Grid>
 				<GridCol span={{ base: 12, md: 6 }}>
@@ -201,7 +202,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 									</ThemeIcon>
 								</Tooltip>
 							) : (
-								<Tooltip label="The country of this claim is not in the Build Team's location list. Please verify the correctness of this claim!">
+								<Tooltip label="The country of this progress area is not in the Build Team's location list. Please verify the correctness of this progress area!">
 									<ThemeIcon color="red" size="md" variant="outline" style={{ border: 'none' }}>
 										<IconAlertCircle style={{ width: '70%', height: '70%' }} />
 									</ThemeIcon>

@@ -12,10 +12,10 @@ export default function Page() {
 		<Protection requiredRole="get-claims">
 			<ContentWrapper maw="90vw">
 				<Group justify="space-between" w="100%" mt="xl" mb="md">
-					<Title order={1}>Claims</Title>
+					<Title order={1}>Progress Areas</Title>
 					<Group gap="xs">
-						<LinkButton color="green" href="/claims/editor" leftSection={<IconPlus size={14} />}>
-							Create Claim
+						<LinkButton color="green" href="/areas/editor" leftSection={<IconPlus size={14} />}>
+							Create Progress Area
 						</LinkButton>
 						<LinkButton
 							variant="light"
@@ -65,7 +65,7 @@ export default function Page() {
 					records={[]}
 					minHeight={500}
 					width={'100%'}
-					noRecordsText="Loading Claims..."
+					noRecordsText="Loading Progress Areas..."
 				/>
 			</ContentWrapper>
 		</Protection>

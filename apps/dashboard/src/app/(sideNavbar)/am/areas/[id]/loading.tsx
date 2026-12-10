@@ -9,7 +9,7 @@ export default async function Page() {
 			<ContentWrapper maw="90vw">
 				<Skeleton w="fit-content" ml="sm">
 					<Title order={1} mt="xl" mb="md" display="flex">
-						Claim XXXXXXXX
+						Progress Area XXXXXXXX
 					</Title>
 				</Skeleton>
 			</ContentWrapper>

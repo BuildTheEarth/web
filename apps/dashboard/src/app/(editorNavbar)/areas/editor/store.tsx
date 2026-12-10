@@ -184,7 +184,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 			if (!draw.hasFeature(claimId)) {
 				showNotification({
 					title: 'Error',
-					message: 'This claim could not be loaded into the editor.',
+					message: 'This progress area could not be loaded into the editor.',
 					color: 'red',
 				})
 				return false
@@ -237,7 +237,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				}
 				showNotification({
 					title: 'Permission Denied',
-					message: 'You do not have permission to edit this claim.',
+					message: 'You do not have permission to edit this progress area.',
 					color: 'red',
 				})
 				return false
@@ -286,7 +286,8 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				return new Promise<boolean>((resolve) => {
 					modals.openConfirmModal({
 						title: 'Unsaved Changes',
-						children: 'You have unsaved changes to this claim boundary. Do you want to save them before switching?',
+						children:
+							'You have unsaved changes to this progress area boundary. Do you want to save them before switching?',
 						labels: { confirm: 'Save', cancel: 'Discard' },
 						onConfirm: async () => {
 							await get().saveGeometry()
@@ -338,7 +339,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				autoClose: false,
 				withCloseButton: false,
 				color: 'blue',
-				message: 'Saving updated claim boundaries...',
+				message: 'Saving updated progress area boundaries...',
 			})
 
 			try {
@@ -353,7 +354,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				updateNotification({
 					id: notifyId,
 					title: 'Area Saved',
-					message: 'Claim boundaries have been successfully saved.',
+					message: 'Progress Area boundaries have been successfully saved.',
 					color: 'green',
 					loading: false,
 					autoClose: 2000,
@@ -363,7 +364,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				updateNotification({
 					id: notifyId,
 					title: 'Error',
-					message: `${e instanceof Error ? e.message : 'Failed to save claim'}`,
+					message: `${e instanceof Error ? e.message : 'Failed to save progress area'}`,
 					color: 'red',
 					loading: false,
 					autoClose: 5000,
@@ -386,7 +387,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				autoClose: false,
 				withCloseButton: false,
 				color: 'blue',
-				message: 'Updating claim information...',
+				message: 'Updating progress area information...',
 			})
 
 			try {
@@ -418,8 +419,8 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 
 				updateNotification({
 					id: notifyId,
-					title: 'Claim Updated',
-					message: 'Claim details have been updated.',
+					title: 'Progress Area Updated',
+					message: 'Progress Area details have been updated.',
 					color: 'green',
 					loading: false,
 					autoClose: 2000,
@@ -429,7 +430,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				updateNotification({
 					id: notifyId,
 					title: 'Error',
-					message: `${e instanceof Error ? e.message : 'Failed to update claim'}`,
+					message: `${e instanceof Error ? e.message : 'Failed to update progress area'}`,
 					color: 'red',
 					loading: false,
 					autoClose: 5000,
@@ -453,7 +454,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				})
 				showNotification({
 					title: 'Builders Updated',
-					message: 'Claim builders have been updated.',
+					message: 'Progress Area builders have been updated.',
 					color: 'green',
 					icon: <IconCheck size={18} />,
 				})
@@ -477,12 +478,12 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 
 			set({ isLoading: true })
 			const notifyId = showNotification({
-				title: 'Creating Claim',
+				title: 'Creating Progress Area',
 				loading: true,
 				autoClose: false,
 				withCloseButton: false,
 				color: 'blue',
-				message: 'Creating claim...',
+				message: 'Creating progress area...',
 			})
 
 			try {
@@ -515,8 +516,8 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 
 				updateNotification({
 					id: notifyId,
-					title: 'Claim Created',
-					message: 'Your claim has been created successfully.',
+					title: 'Progress Area Created',
+					message: 'Your progress area has been created successfully.',
 					color: 'green',
 					loading: false,
 					autoClose: 2000,
@@ -526,7 +527,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 				updateNotification({
 					id: notifyId,
 					title: 'Error',
-					message: `${e instanceof Error ? e.message : 'Failed to create claim'}`,
+					message: `${e instanceof Error ? e.message : 'Failed to create progress area'}`,
 					color: 'red',
 					loading: false,
 					autoClose: 5000,
@@ -544,23 +545,23 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 
 			const feature = draw.hasFeature(id) ? draw.getSnapshotFeature(id) : null
 			const claim = get().claims.find((c) => c.id === id)
-			const claimName = (feature?.properties?.name as string) || claim?.name || 'this claim'
+			const claimName = (feature?.properties?.name as string) || claim?.name || 'this progress area'
 
 			modals.openConfirmModal({
-				title: 'Delete Claim',
+				title: 'Delete Progress Area',
 				centered: true,
-				children: `Are you sure you want to delete the claim "${claimName}"? This action cannot be undone.`,
+				children: `Are you sure you want to delete the progress area "${claimName}"? This action cannot be undone.`,
 				labels: { confirm: 'Delete', cancel: 'Cancel' },
 				confirmProps: { color: 'red' },
 				onConfirm: async () => {
 					set({ isLoading: true })
 					const notifyId = showNotification({
-						title: 'Deleting Claim',
+						title: 'Deleting Progress Area',
 						loading: true,
 						autoClose: false,
 						withCloseButton: false,
 						color: 'blue',
-						message: 'Deleting claim...',
+						message: 'Deleting progress area...',
 					})
 
 					try {
@@ -584,8 +585,8 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 
 						updateNotification({
 							id: notifyId,
-							title: 'Claim Deleted',
-							message: 'The claim has been deleted.',
+							title: 'Progress Area Deleted',
+							message: 'The progress area has been deleted.',
 							color: 'green',
 							loading: false,
 							autoClose: 2000,
@@ -595,7 +596,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 						updateNotification({
 							id: notifyId,
 							title: 'Error',
-							message: `${e instanceof Error ? e.message : 'Failed to delete claim'}`,
+							message: `${e instanceof Error ? e.message : 'Failed to delete progress area'}`,
 							color: 'red',
 							loading: false,
 							autoClose: 5000,
@@ -628,7 +629,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 
 			modals.open({
 				modalId,
-				title: 'Create new Claim',
+				title: 'Create new Progress Area',
 				centered: true,
 				closeOnClickOutside: false,
 				closeOnEscape: true,
@@ -661,7 +662,7 @@ export const useClaimEditorStore = create<ClaimEditorState>()(
 							}
 							showNotification({
 								title: 'Cancelled',
-								message: 'Claim creation was cancelled.',
+								message: 'Progress Area creation was cancelled.',
 								color: 'yellow',
 								autoClose: 2000,
 							})

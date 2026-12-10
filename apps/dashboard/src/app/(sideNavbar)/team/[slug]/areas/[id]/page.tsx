@@ -13,45 +13,74 @@ import {
 	Tooltip,
 } from '@mantine/core'
 
+import { getUserPermissions } from '@/actions/getUser'
 import { Protection } from '@/components/Protection'
 import ContentWrapper from '@/components/core/ContentWrapper'
+import LinkButton from '@/components/core/LinkButton'
 import { TextCard } from '@/components/core/card/TextCard'
-import { BuildTeamDisplay } from '@/components/data/BuildTeam'
 import { UserDisplay } from '@/components/data/User'
 import { getSession, hasRole } from '@/util/auth'
 import { getCountryNames } from '@/util/countries'
-import { toHumanDateTime } from '@/util/date'
+import { toHumanDate } from '@/util/date'
 import prisma from '@/util/db'
-import { IconAlertCircle, IconCheck, IconClockExclamation, IconExternalLink } from '@tabler/icons-react'
+import {
+	IconAlertCircle,
+	IconBlendMode,
+	IconCheck,
+	IconClockExclamation,
+	IconDatabase,
+	IconExternalLink,
+} from '@tabler/icons-react'
 import { Metadata } from 'next'
-import LinkButton from '@/components/core/LinkButton'
+import Link from 'next/link'
 import { EditClaimButton, EditMenu } from './interactivity'
 import { Map } from './map'
 
-export const metadata: Metadata = {
-	title: 'Claim Details',
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+	const { id } = await params
+
+	return {
+		title: 'Progress Area ' + id.split('-')[0],
+	}
 }
 
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+export default async function Page({ params }: { params: Promise<{ id: string; slug: string }> }) {
 	const id = (await params).id
+	const slug = (await params).slug
 	const session = await getSession()
+	const userPermissions = await getUserPermissions(session?.user.id)
+
+	const activePermissions = userPermissions
+		.filter((p) => p.buildTeam?.slug == slug || p.buildTeam == null)
+		.map((p) => p.permission.id)
+
+	if (hasRole(session, 'edit-claims') || hasRole(session, 'review-claims') || hasRole(session, 'get-claims')) {
+		if (!activePermissions.includes('team.claims.edit')) {
+			activePermissions.push('team.claims.edit')
+		}
+		if (!activePermissions.includes('team.claim.list')) {
+			activePermissions.push('team.claim.list')
+		}
+	}
+
+	const canEdit = activePermissions.includes('team.claims.edit') || activePermissions.includes('team.claim.list')
 
 	const claim = await prisma.claim.findUnique({
-		where: { id },
+		where: { id, buildTeam: { slug } },
 		include: {
 			owner: true,
-			buildTeam: { select: { id: true, slug: true, location: true, name: true, icon: true, ip: true } },
+			buildTeam: { select: { location: true } },
 			builders: true,
 		},
 	})
 
-	if (!claim) throw Error('Could not find Claim')
+	if (!claim) throw Error('Could not find Progress Area')
 
 	return (
-		<Protection requiredRole="get-claims">
+		<Protection requiredBuildTeam={{ permission: 'team.claim.list', slug }}>
 			<ContentWrapper maw="90vw" mih="100vh">
 				<Group justify="space-between" w="100%" mt="xl" mb="md">
-					<Title order={1}>{claim.name || `Claim ${id.split('-')[0]}`}</Title>
+					<Title order={1}>{claim.name || `Progress Area ${id.split('-')[0]}`}</Title>
 
 					<Group gap="xs">
 						<LinkButton
@@ -63,66 +92,90 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 						>
 							Open on Map
 						</LinkButton>
-						<EditClaimButton claim={claim} disabled={!hasRole(session, 'edit-claims')} />
-						<EditMenu claim={claim as any} />
+						<EditClaimButton claim={claim} buildTeamSlug={slug} disabled={!canEdit} />
+						<EditMenu claim={claim as any} buildTeamSlug={slug} userId={session?.user.id!} disabled={!canEdit} />
 					</Group>
 				</Group>
 				<Grid>
 					<GridCol span={{ base: 6, lg: 2 }}>
 						<TextCard title="Owner" style={{ height: '100%' }}>
-							<UserDisplay user={claim?.owner as any} />
+							{claim.owner ? <UserDisplay user={claim.owner as any} /> : '-/-'}
 						</TextCard>
 					</GridCol>
 					<GridCol span={{ base: 6, lg: 2 }}>
-						<TextCard title="Build Team" style={{ height: '100%' }}>
-							<BuildTeamDisplay team={claim.buildTeam} />
-						</TextCard>
-					</GridCol>
-					<GridCol span={{ base: 12, md: 6, lg: 3 }}>
 						<TextCard title="Created At" isText style={{ height: '100%' }}>
-							{toHumanDateTime(claim?.createdAt)}
+							{toHumanDate(claim?.createdAt)}
 						</TextCard>
 					</GridCol>
-					<GridCol span={{ base: 12, md: 6, lg: 5 }}>
+					<GridCol span={{ base: 12, md: 6, lg: 4 }}>
 						{!claim.active ? (
 							<Alert
 								variant="light"
 								style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-orange-outline)' }}
 								color="orange"
-								title="Claim is hidden"
+								title="Progress Area is hidden"
 								icon={<IconClockExclamation />}
 								h="100%"
 							>
-								This claim is hidden on the map. Only the owner and {claim.buildTeam.name} can see this claim in their
-								claim list.
+								This progress area is hidden on the map. Only the owner can see this progress area in their progress
+								area list.
 							</Alert>
 						) : claim.finished ? (
 							<Alert
 								variant="light"
 								style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-green-outline)' }}
 								color="green"
-								title="Claim is finished"
+								title="Progress Area is finished"
 								icon={<IconClockExclamation />}
 								h="100%"
 							>
-								This claim has been marked as finished. There is no verification process to verify this information.
+								This progress area has been marked as finished. There is no verification process to verify this
+								information.
 							</Alert>
 						) : (
 							<Alert
 								variant="light"
 								style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-cyan-outline)' }}
 								color="cyan"
-								title="Claim is under construction"
+								title="Progress Area is under construction"
 								icon={<IconClockExclamation />}
 								h="100%"
 							>
-								This claim is marked as under construction, this means it has not been finished by the owner yet.
+								This progress area is marked as under construction, this means it has not been finished by the owner
+								yet.
+							</Alert>
+						)}
+					</GridCol>
+					<GridCol span={{ base: 12, md: 6, lg: 4 }}>
+						{claim.externalId ? (
+							<Alert
+								variant="light"
+								style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-blue-outline)' }}
+								color="blue"
+								title="Progress Area is externally synced"
+								icon={<IconBlendMode />}
+								h="100%"
+							>
+								This progress area is synced with your external source. Changes to this progress area might be
+								overridden by the external source.
+							</Alert>
+						) : (
+							<Alert
+								variant="light"
+								style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-gray-outline)' }}
+								color="gray"
+								title="Progress Area is not externally synced"
+								icon={<IconDatabase />}
+								h="100%"
+							>
+								This progress area is not synced with your external source. If you have progress areas with external
+								IDs, then this progress area is not covered by them.
 							</Alert>
 						)}
 					</GridCol>
 				</Grid>
 				<Title order={2} mt="xl" mb="md">
-					Claim Information
+					Progress Area Information
 				</Title>
 				<Grid>
 					<GridCol span={{ base: 12, md: 6 }}>
@@ -157,7 +210,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 										</ThemeIcon>
 									</Tooltip>
 								) : (
-									<Tooltip label="The country of this claim is no in the Build Team's location list. Please verify the correctness of this claim!">
+									<Tooltip label="The country of this progress area is not in the BuildTeam's location list. Please verify the correctness of this progress area!">
 										<ThemeIcon color="red" size="md" variant="outline" style={{ border: 'none' }}>
 											<IconAlertCircle style={{ width: '70%', height: '70%' }} />
 										</ThemeIcon>

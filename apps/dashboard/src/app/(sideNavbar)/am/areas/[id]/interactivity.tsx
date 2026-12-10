@@ -55,14 +55,14 @@ export function EditClaimButton({ claim, disabled }: { claim: Claim; disabled?: 
 			onClick={() =>
 				modals.open({
 					id: 'edit-claim',
-					title: 'Edit Claim',
+					title: 'Edit Progress Area',
 					centered: true,
 					size: 'lg',
 					children: <EditClaimModal {...claim} />,
 				})
 			}
 		>
-			Edit Claim
+			Edit Progress Area
 		</Button>
 	)
 }
@@ -134,18 +134,18 @@ export function EditMenu({ claim }: { claim: Claim & { buildTeam: BuildTeam } })
 				<MenuItem
 					leftSection={<IconEdit style={{ width: rem(14), height: rem(14) }} />}
 					color="yellow"
-					aria-label="Edit Claim"
+					aria-label="Edit Progress Area"
 					onClick={() =>
 						modals.open({
 							id: 'edit-claim',
-							title: 'Edit Claim',
+							title: 'Edit Progress Area',
 							centered: true,
 							size: 'lg',
 							children: <EditClaimModal {...claim} />,
 						})
 					}
 				>
-					Edit Claim
+					Edit Progress Area
 				</MenuItem>
 				<MenuItem
 					leftSection={<IconTransfer style={{ width: rem(14), height: rem(14) }} />}
@@ -168,27 +168,28 @@ export function EditMenu({ claim }: { claim: Claim & { buildTeam: BuildTeam } })
 				<MenuItem
 					leftSection={<IconTrash style={{ width: rem(14), height: rem(14) }} />}
 					color="red"
-					aria-label="Delete Claim"
+					aria-label="Delete Progress Area"
 					rel="noopener"
 					onClick={() =>
 						openConfirmModal({
-							title: 'Delete Claim',
+							title: 'Delete Progress Area',
 							centered: true,
 							confirmProps: { color: 'red' },
 							children: (
 								<Text size="sm">
-									Are you sure you want to delete this claim? This action is irreversible and will cause data mutations.
+									Are you sure you want to delete this progress area? This action is irreversible and will cause data
+									mutations.
 								</Text>
 							),
 							labels: { confirm: 'Delete', cancel: 'Cancel' },
 							onConfirm: () => {
 								adminDeleteClaim({ claimId: claim.id })
-								router.push('/am/claims')
+								router.push('/am/areas')
 							},
 						})
 					}
 				>
-					Delete Claim
+					Delete Progress Area
 				</MenuItem>
 			</MenuDropdown>
 		</Menu>
@@ -226,16 +227,16 @@ export function EditClaimModal(
 		<form onSubmit={form.onSubmit(handleSubmit)}>
 			<TextInput
 				mt="md"
-				placeholder="Claim Name"
+				placeholder="Progress Area Name"
 				label="Name"
-				description="Name of the claim"
+				description="Name of the progress area"
 				{...form.getInputProps('name')}
 			/>
 			<SimpleGrid cols={{ base: 1, sm: 2 }} mt="md">
 				<TextInput
 					placeholder="City"
 					label="City"
-					description="City location of the claim"
+					description="City location of the progress area"
 					{...form.getInputProps('city')}
 				/>
 				<TextInput
@@ -247,9 +248,9 @@ export function EditClaimModal(
 			</SimpleGrid>
 			<Textarea
 				mt="md"
-				placeholder="Claim description..."
+				placeholder="Progress Area description..."
 				label="Description"
-				description="Description of the claim"
+				description="Description of the progress area"
 				autosize
 				minRows={3}
 				{...form.getInputProps('description')}
@@ -257,14 +258,14 @@ export function EditClaimModal(
 			<SimpleGrid cols={{ base: 1, sm: 2 }} mt="md">
 				<NumberInput
 					label="Size (m²)"
-					description="Size of the claim in square meters"
+					description="Size of the progress area in square meters"
 					min={0}
 					thousandSeparator=","
 					{...form.getInputProps('size')}
 				/>
 				<NumberInput
 					label="Buildings"
-					description="Number of buildings in the claim"
+					description="Number of buildings in the progress area"
 					min={0}
 					thousandSeparator=","
 					{...form.getInputProps('buildings')}
@@ -274,7 +275,7 @@ export function EditClaimModal(
 				mt="md"
 				placeholder="External ID (optional)"
 				label="External ID"
-				description="External identifier for this claim"
+				description="External identifier for this progress area"
 				{...form.getInputProps('externalId')}
 			/>
 			<SimpleGrid cols={{ base: 1, sm: 2 }} mt="lg">
@@ -298,13 +299,13 @@ export function EditClaimModal(
 					onClick={() => {
 						deleteClaimAction(props.id)
 						modals.closeAll()
-						router.push('/am/claims')
+						router.push('/am/areas')
 					}}
 					leftSection={<IconTrash size={14} />}
 					color="red"
 					loading={isPending}
 				>
-					Delete Claim
+					Delete Progress Area
 				</Button>
 			</Group>
 		</form>
@@ -329,7 +330,7 @@ export function ChangeBuildTeamModal({ claim }: { claim: Claim & { buildTeam: Bu
 				onChange={setDestinationTeam}
 				searchable
 				id="destinationTeam"
-				description="Select the Team you want to transfer the claim to."
+				description="Select the Team you want to transfer the progress area to."
 			/>
 			<Button
 				type="submit"

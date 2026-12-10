@@ -11,17 +11,17 @@ import Link from 'next/link'
 import { ClaimPagination, SearchClaims } from './interactivity'
 
 export const metadata: Metadata = {
-	title: 'Your Claims',
+	title: 'Your Progress Areas',
 }
 
 const iconColor = 'light-dark(var(--mantine-color-gray-5), var(--mantine-color-dark-3))'
 
 const claimStatus = (claim: { active: boolean; finished: boolean }) =>
 	!claim.active
-		? { Icon: IconEyeOff, color: 'gray', tooltip: 'This claim is not public.' }
+		? { Icon: IconEyeOff, color: 'gray', tooltip: 'This progress area is not public.' }
 		: claim.finished
-			? { Icon: IconCircleCheck, color: 'cyan', tooltip: 'This claim is finished.' }
-			: { Icon: IconHammer, color: 'orange', tooltip: 'This claim is in progress.' }
+			? { Icon: IconCircleCheck, color: 'cyan', tooltip: 'This progress area is finished.' }
+			: { Icon: IconHammer, color: 'orange', tooltip: 'This progress area is in progress.' }
 
 export default async function Page({
 	searchParams,
@@ -75,23 +75,24 @@ export default async function Page({
 	return (
 		<ContentWrapper>
 			<Title order={1} mt="xl" mb="md">
-				Your Claims
+				Your Progress Areas
 			</Title>
 			<Text c="dimmed" size="md" mb="lg">
-				Claims mark the areas you are building on for a Build Team. This list contains all claims you own. Click on a
-				claim to view its details, or use the Claim Editor to create and edit claims.
+				Progress Areas mark the areas you are building on for a Build Team. This list contains all progress areas you
+				own. Click on a progress area to view its details, or use the Progress Area Editor to create and edit progress
+				areas.
 			</Text>
 			<SearchClaims mb="lg" />
 			<Stack gap="lg">
 				{claims.length === 0 && (
 					<Text c="dimmed" size="md">
-						No claims found.
+						No progress areas found.
 					</Text>
 				)}
 				{claims.map((claim) => {
 					const { Icon, color, tooltip } = claimStatus(claim)
 					return (
-						<Link key={claim.id} href={`/me/claims/${claim.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+						<Link key={claim.id} href={`/me/areas/${claim.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
 							<Card className="animate-scale">
 								<Grid>
 									<GridCol span={{ base: 1.75, lg: 0.75 }}>
@@ -104,7 +105,7 @@ export default async function Page({
 									<GridCol span={{ base: 10.25, lg: 7.25 }}>
 										<Stack>
 											<Title order={4} lineClamp={1}>
-												{claim.name || `Claim ${claim.id.split('-')[0]}`}
+												{claim.name || `Progress Area ${claim.id.split('-')[0]}`}
 											</Title>
 											<BuildTeamDisplay team={claim.buildTeam} noAnchor />
 										</Stack>

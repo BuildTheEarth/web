@@ -265,7 +265,7 @@ export default function EditorMap() {
 				if (!canEdit) {
 					showNotification({
 						title: 'Permission Denied',
-						message: 'You cannot edit claims belonging to other builders.',
+						message: 'You cannot edit progress areas belonging to other builders.',
 						color: 'red',
 					})
 					return
