@@ -97,10 +97,6 @@ Sunset: Sun, 30 Jun 2024 23:59:59 UTC
 ✅ post /auth/token \
 post /auth/backup
 
-## Users
-
-post /auth/account/link
-
 ## BuildTeam
 
 ✅ get /[teamId] \
@@ -175,6 +171,8 @@ del /showcases/[showId]
 ✅ del /members/[userId]/permissions/[permId]
 
 # Network API routes
+
+On hold (#64): schemas and the plan for merging the network API are not defined yet.
 
 get /regions
 get /[teamId]/regions
