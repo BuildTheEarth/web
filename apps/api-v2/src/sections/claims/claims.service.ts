@@ -1,18 +1,18 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { Prisma } from '@repo/db';
-import { PrismaService } from 'src/common/db/prisma.service';
-import { FilterParams } from 'src/common/decorators/filter.decorator';
-import { PaginationParams } from 'src/common/decorators/pagination.decorator';
-import { SortingParams } from 'src/common/decorators/sorting.decorator';
-import { BuildTeamWebhookEvent, WorkerJob } from 'src/common/queue/jobs';
-import { QueueService } from 'src/common/queue/queue.service';
-import { ClaimUserRefDto, CreateClaimDto } from './dto/create.claim.dto';
-import { ImportClaimDto } from './dto/import.claim.dto';
-import { UpdateClaimDto } from './dto/update.claim.dto';
-import { areaCenter, areaSize, toGeoJsonRing } from './util/area';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
+import { Prisma } from '@repo/db'
+import { PrismaService } from 'src/common/db/prisma.service'
+import { FilterParams } from 'src/common/decorators/filter.decorator'
+import { PaginationParams } from 'src/common/decorators/pagination.decorator'
+import { SortingParams } from 'src/common/decorators/sorting.decorator'
+import { BuildTeamWebhookEvent, WorkerJob } from 'src/common/queue/jobs'
+import { QueueService } from 'src/common/queue/queue.service'
+import { ClaimUserRefDto, CreateClaimDto } from './dto/create.claim.dto'
+import { ImportClaimDto } from './dto/import.claim.dto'
+import { UpdateClaimDto } from './dto/update.claim.dto'
+import { areaCenter, areaSize, toGeoJsonRing } from './util/area'
 
 /** Upper bound for a single bulk import, so one request cannot hold the table. */
-export const MAX_IMPORT_CLAIMS = 100;
+export const MAX_IMPORT_CLAIMS = 100
 
 /** The user columns a claim embeds for its owner and builders. */
 const USER_SELECT = {
@@ -22,7 +22,7 @@ const USER_SELECT = {
 	minecraft: true,
 	username: true,
 	avatar: true,
-} as const;
+} as const
 
 /** The image columns a claim embeds. */
 const IMAGE_SELECT = {
@@ -32,7 +32,7 @@ const IMAGE_SELECT = {
 	width: true,
 	height: true,
 	createdAt: true,
-} as const;
+} as const
 
 /** The build team columns a claim embeds, so a listing can be labelled in one request. */
 const BUILD_TEAM_SELECT = {
@@ -42,7 +42,7 @@ const BUILD_TEAM_SELECT = {
 	slug: true,
 	icon: true,
 	allowBuilderClaim: true,
-} as const;
+} as const
 
 @Injectable()
 export class ClaimsService {
@@ -65,9 +65,9 @@ export class ClaimsService {
 		sortBy?: SortingParams['sortBy'],
 		order?: SortingParams['order'],
 	) {
-		const limit = Math.max(Number(pagination.limit) || 20, 1);
-		const page = Math.max(Number(pagination.page) || 1, 1);
-		const skip = (page - 1) * limit;
+		const limit = Math.max(Number(pagination.limit) || 20, 1)
+		const page = Math.max(Number(pagination.page) || 1, 1)
+		const skip = (page - 1) * limit
 
 		const [claims, total] = await Promise.all([
 			this.prisma.claim.findMany({
@@ -81,7 +81,7 @@ export class ClaimsService {
 				},
 			}),
 			this.prisma.claim.count({ where: filter }),
-		]);
+		])
 
 		return {
 			data: claims,
@@ -91,7 +91,7 @@ export class ClaimsService {
 				totalItems: total,
 				totalPages: Math.ceil(total / limit),
 			},
-		};
+		}
 	}
 
 	/**
@@ -113,13 +113,13 @@ export class ClaimsService {
 				builders: withBuilders ? { select: USER_SELECT, take: 20 } : false,
 				_count: { select: { builders: true, images: true } },
 			},
-		});
+		})
 
 		if (!claim) {
-			throw new NotFoundException('Claim not found');
+			throw new NotFoundException('Claim not found')
 		}
 
-		return claim;
+		return claim
 	}
 
 	/**
@@ -153,7 +153,7 @@ export class ClaimsService {
 						images: { select: IMAGE_SELECT },
 					}
 				: { id: true, area: true, finished: true },
-		});
+		})
 
 		return {
 			type: 'FeatureCollection',
@@ -165,7 +165,7 @@ export class ClaimsService {
 					geometry: { type: 'Polygon', coordinates: [toGeoJsonRing(area)] },
 					properties,
 				})),
-		};
+		}
 	}
 
 	/**
@@ -180,10 +180,10 @@ export class ClaimsService {
 		const where = {
 			Claim: { buildTeamId },
 			...(checked === undefined ? {} : { checked }),
-		};
+		}
 
-		const take = Math.max(Number(pagination.limit) || 20, 1);
-		const skip = Math.max((Number(pagination.page) || 1) - 1, 0) * take;
+		const take = Math.max(Number(pagination.limit) || 20, 1)
+		const skip = Math.max((Number(pagination.page) || 1) - 1, 0) * take
 
 		const [images, count] = await Promise.all([
 			this.prisma.upload.findMany({
@@ -194,7 +194,7 @@ export class ClaimsService {
 				include: { Claim: { select: { id: true, name: true, buildTeamId: true } } },
 			}),
 			this.prisma.upload.count({ where }),
-		]);
+		])
 
 		return {
 			data: images,
@@ -204,7 +204,7 @@ export class ClaimsService {
 				totalItems: count,
 				totalPages: Math.ceil(count / pagination.limit),
 			},
-		};
+		}
 	}
 
 	/**
@@ -219,7 +219,7 @@ export class ClaimsService {
 	 * @throws NotFoundException if the named owner or builders do not exist.
 	 */
 	async create(dto: CreateClaimDto, buildTeamId: string) {
-		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)]);
+		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)])
 
 		const claim = await this.prisma.claim.create({
 			data: {
@@ -235,11 +235,11 @@ export class ClaimsService {
 				...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
 				...(builderIds ? { builders: { connect: builderIds.map((id) => ({ id })) } } : {}),
 			},
-		});
+		})
 
-		await this.announce(BuildTeamWebhookEvent.ClaimCreate, claim, buildTeamId);
+		await this.announce(BuildTeamWebhookEvent.ClaimCreate, claim, buildTeamId)
 
-		return claim;
+		return claim
 	}
 
 	/**
@@ -255,27 +255,27 @@ export class ClaimsService {
 	 */
 	async importMany(dtos: ImportClaimDto[], buildTeamId: string) {
 		if (dtos.length > MAX_IMPORT_CLAIMS) {
-			throw new BadRequestException(`Cannot import more than ${MAX_IMPORT_CLAIMS} claims at once`);
+			throw new BadRequestException(`Cannot import more than ${MAX_IMPORT_CLAIMS} claims at once`)
 		}
 
-		const externalIds = dtos.map((dto) => dto.externalId);
+		const externalIds = dtos.map((dto) => dto.externalId)
 
 		if (new Set(externalIds).size !== externalIds.length) {
-			throw new BadRequestException('The same externalId was given more than once');
+			throw new BadRequestException('The same externalId was given more than once')
 		}
 
 		const existing = await this.prisma.claim.findMany({
 			where: { externalId: { in: externalIds } },
 			select: { id: true, externalId: true, buildTeamId: true },
-		});
+		})
 
 		// A 404 rather than a 403: saying "that one is someone else's" would confirm
 		// the ID exists, which is what every other route here avoids doing.
 		if (existing.some((claim) => claim.buildTeamId !== buildTeamId)) {
-			throw new NotFoundException('Claim not found');
+			throw new NotFoundException('Claim not found')
 		}
 
-		const existingByExternalId = new Map(existing.map((claim) => [claim.externalId, claim.id]));
+		const existingByExternalId = new Map<string | null, string>(existing.map((claim) => [claim.externalId, claim.id]))
 
 		const resolved = await Promise.all(
 			dtos.map(async (dto) => ({
@@ -283,7 +283,7 @@ export class ClaimsService {
 				ownerId: await this.resolveUser(dto.owner),
 				builderIds: await this.resolveUsers(dto.builders),
 			})),
-		);
+		)
 
 		const claims = await this.prisma.$transaction(
 			resolved.map(({ dto, ownerId, builderIds }) => {
@@ -296,9 +296,9 @@ export class ClaimsService {
 					buildings: dto.buildings,
 					city: dto.city,
 					...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
-				};
+				}
 
-				const id = existingByExternalId.get(dto.externalId);
+				const id = existingByExternalId.get(dto.externalId)
 
 				if (id) {
 					return this.prisma.claim.update({
@@ -307,7 +307,7 @@ export class ClaimsService {
 							...data,
 							...(builderIds ? { builders: { set: builderIds.map((builderId) => ({ id: builderId })) } } : {}),
 						},
-					});
+					})
 				}
 
 				return this.prisma.claim.create({
@@ -317,9 +317,9 @@ export class ClaimsService {
 						buildTeam: { connect: { id: buildTeamId } },
 						...(builderIds ? { builders: { connect: builderIds.map((builderId) => ({ id: builderId })) } } : {}),
 					},
-				});
+				})
 			}),
-		);
+		)
 
 		await Promise.all(
 			claims.map((claim) =>
@@ -331,13 +331,13 @@ export class ClaimsService {
 					buildTeamId,
 				),
 			),
-		);
+		)
 
 		return {
 			claims,
 			created: claims.filter((claim) => !existingByExternalId.has(claim.externalId)).length,
 			updated: claims.filter((claim) => existingByExternalId.has(claim.externalId)).length,
-		};
+		}
 	}
 
 	/**
@@ -353,13 +353,13 @@ export class ClaimsService {
 		const claim = await this.prisma.claim.findFirst({
 			where: external ? { externalId: id, buildTeamId } : { id, buildTeamId },
 			select: { id: true },
-		});
+		})
 
 		if (!claim) {
-			throw new NotFoundException('Claim not found');
+			throw new NotFoundException('Claim not found')
 		}
 
-		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)]);
+		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)])
 
 		const updated = await this.prisma.claim.update({
 			where: { id: claim.id },
@@ -375,13 +375,13 @@ export class ClaimsService {
 				...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
 				...(builderIds ? { builders: { set: builderIds.map((builderId) => ({ id: builderId })) } } : {}),
 			},
-		});
+		})
 
 		// Only worth re-deriving when the outline moved; the counts and the geocoded
 		// name are properties of the area, not of the rest of the claim.
-		await this.announce(BuildTeamWebhookEvent.ClaimUpdate, updated, buildTeamId, Boolean(dto.area));
+		await this.announce(BuildTeamWebhookEvent.ClaimUpdate, updated, buildTeamId, Boolean(dto.area))
 
-		return updated;
+		return updated
 	}
 
 	/**
@@ -395,17 +395,17 @@ export class ClaimsService {
 	async delete(id: string, external: boolean, buildTeamId: string) {
 		const claim = await this.prisma.claim.findFirst({
 			where: external ? { externalId: id, buildTeamId } : { id, buildTeamId },
-		});
+		})
 
 		if (!claim) {
-			throw new NotFoundException('Claim not found');
+			throw new NotFoundException('Claim not found')
 		}
 
-		await this.prisma.claim.delete({ where: { id: claim.id } });
+		await this.prisma.claim.delete({ where: { id: claim.id } })
 
-		await this.announce(BuildTeamWebhookEvent.ClaimDelete, claim, buildTeamId, false);
+		await this.announce(BuildTeamWebhookEvent.ClaimDelete, claim, buildTeamId, false)
 
-		return claim;
+		return claim
 	}
 
 	/**
@@ -418,7 +418,7 @@ export class ClaimsService {
 			area,
 			size: areaSize(area),
 			center: areaCenter(area),
-		};
+		}
 	}
 
 	/**
@@ -440,7 +440,7 @@ export class ClaimsService {
 			}),
 			this.queue.dispatch(WorkerJob.SendDiscordLog, this.discordLogFor(event, claim)),
 			...(syncOsm ? [this.queue.dispatch(WorkerJob.SyncClaimOsm, { claimId: claim.id })] : []),
-		]);
+		])
 	}
 
 	/**
@@ -455,7 +455,7 @@ export class ClaimsService {
 			[BuildTeamWebhookEvent.ClaimCreate]: 'Claim created',
 			[BuildTeamWebhookEvent.ClaimUpdate]: 'Claim updated',
 			[BuildTeamWebhookEvent.ClaimDelete]: 'Claim deleted',
-		};
+		}
 
 		return {
 			username: 'Claims',
@@ -471,7 +471,7 @@ export class ClaimsService {
 					timestamp: claim.createdAt,
 				},
 			],
-		};
+		}
 	}
 
 	/**
@@ -483,27 +483,27 @@ export class ClaimsService {
 	 */
 	private async resolveUser(ref?: ClaimUserRefDto): Promise<string | undefined> {
 		if (!ref) {
-			return undefined;
+			return undefined
 		}
 
-		const where: Prisma.UserWhereInput = {};
+		const where: Prisma.UserWhereInput = {}
 
-		if (ref.id) where.id = ref.id;
-		if (ref.ssoId) where.ssoId = ref.ssoId;
-		if (ref.discordId) where.discordId = ref.discordId;
-		if (ref.minecraft) where.minecraft = ref.minecraft;
+		if (ref.id) where.id = ref.id
+		if (ref.ssoId) where.ssoId = ref.ssoId
+		if (ref.discordId) where.discordId = ref.discordId
+		if (ref.minecraft) where.minecraft = ref.minecraft
 
 		if (Object.keys(where).length === 0) {
-			throw new BadRequestException('A user has to be named by id, ssoId, discordId or minecraft');
+			throw new BadRequestException('A user has to be named by id, ssoId, discordId or minecraft')
 		}
 
-		const user = await this.prisma.user.findFirst({ where, select: { id: true } });
+		const user = await this.prisma.user.findFirst({ where, select: { id: true } })
 
 		if (!user) {
-			throw new NotFoundException('User not found');
+			throw new NotFoundException('User not found')
 		}
 
-		return user.id;
+		return user.id
 	}
 
 	/**
@@ -513,9 +513,9 @@ export class ClaimsService {
 	 */
 	private async resolveUsers(refs?: ClaimUserRefDto[]): Promise<string[] | undefined> {
 		if (!refs) {
-			return undefined;
+			return undefined
 		}
 
-		return await Promise.all(refs.map(async (ref) => (await this.resolveUser(ref)) as string));
+		return await Promise.all(refs.map(async (ref) => (await this.resolveUser(ref)) as string))
 	}
 }
