@@ -1,9 +1,9 @@
 export function constructClaimGeoJSONQuery(filters: {
-	finished?: boolean;
-	active?: boolean;
-	user?: string | null;
-	extended?: boolean;
-	id?: string | null;
+	finished?: boolean
+	active?: boolean
+	user?: string | null
+	extended?: boolean
+	id?: string | null
 }) {
 	return {
 		where: {
@@ -19,6 +19,7 @@ export function constructClaimGeoJSONQuery(filters: {
 					center: true,
 					finished: true,
 					active: true,
+					createdAt: true,
 					owner: {
 						select: {
 							id: true,
@@ -55,6 +56,14 @@ export function constructClaimGeoJSONQuery(filters: {
 						},
 					},
 				}
-			: { id: true, area: true, center: true, name: true, owner: { select: { id: true, ssoId: true } } },
-	};
+			: {
+					id: true,
+					area: true,
+					center: true,
+					name: true,
+					owner: { select: { id: true, ssoId: true } },
+					buildTeam: { select: { id: true, slug: true } },
+					buildTeamId: true,
+				},
+	}
 }

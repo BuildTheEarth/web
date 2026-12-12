@@ -1,18 +1,33 @@
-'use client';
+'use client'
 
-import { ActionIcon, Badge, Code, Group, Menu, MenuDropdown, MenuItem, MenuTarget, rem, Tooltip } from '@mantine/core';
-import { IconDots, IconEye, IconMessage2 } from '@tabler/icons-react';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import {
+	ActionIcon,
+	Badge,
+	Code,
+	Group,
+	Menu,
+	MenuDivider,
+	MenuDropdown,
+	MenuItem,
+	MenuTarget,
+	rem,
+	Tooltip,
+} from '@mantine/core'
+import { IconBrandDiscord, IconDots, IconEye, IconId, IconMessage2 } from '@tabler/icons-react'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 
-import { User } from '@repo/db';
-import { DataTable } from 'mantine-datatable';
-import Link from 'next/link';
+import { ACTION_COLORS } from '@/util/actions'
+import { useClipboard } from '@mantine/hooks'
+import type { User } from '@repo/db'
+import { DataTable } from 'mantine-datatable'
+import Link from 'next/link'
 
 export default function UsersDatatabe({ users, count }: { users: User[]; count: number }) {
-	const router = useRouter();
-	const params = useSearchParams();
-	const pathname = usePathname();
-	const page = Number(params.get('page')) || 1;
+	const router = useRouter()
+	const params = useSearchParams()
+	const pathname = usePathname()
+	const page = Number(params.get('page')) || 1
+	const clipboard = useClipboard({ timeout: 500 })
 
 	return (
 		<DataTable
@@ -23,6 +38,8 @@ export default function UsersDatatabe({ users, count }: { users: User[]; count: 
 					title: '#',
 					render: ({ id }) => <Code>{id.split('-')[0]}</Code>,
 				},
+
+				{ accessor: 'username' },
 				{
 					accessor: 'ssoId',
 					title: 'SSO #',
@@ -40,9 +57,12 @@ export default function UsersDatatabe({ users, count }: { users: User[]; count: 
 				{
 					accessor: 'discordId',
 					title: 'Discord #',
+					visibleMediaQuery: '(min-width: 64em)', // md
 				},
-				{ accessor: 'username' },
-				{ accessor: 'minecraft' },
+				{
+					accessor: 'minecraft',
+					visibleMediaQuery: '(min-width: 64em)', // md
+				},
 				{
 					accessor: '',
 					title: '',
@@ -53,7 +73,7 @@ export default function UsersDatatabe({ users, count }: { users: User[]; count: 
 								size="sm"
 								variant="subtle"
 								color="cyan"
-								aria-label="View Question on Website"
+								aria-label="View User"
 								component={Link}
 								href={`/am/users/${user.ssoId}`}
 								rel="noopener"
@@ -69,19 +89,47 @@ export default function UsersDatatabe({ users, count }: { users: User[]; count: 
 								<MenuDropdown>
 									<MenuItem
 										leftSection={<IconEye style={{ width: rem(14), height: rem(14) }} />}
-										color="cyan"
-										aria-label="View Question on Website"
+										color={ACTION_COLORS.view}
+										aria-label="View User"
 										component={Link}
 										href={`/am/users/${user.ssoId}`}
 										rel="noopener"
 									>
-										View Details
+										View User
+									</MenuItem>
+									<MenuDivider />
+									<MenuItem
+										leftSection={<IconId style={{ width: rem(14), height: rem(14) }} />}
+										aria-label="Copy ID"
+										onClick={() => clipboard.copy(user.id)}
+									>
+										Copy ID
 									</MenuItem>
 									<MenuItem
+										leftSection={<IconId style={{ width: rem(14), height: rem(14) }} />}
+										aria-label="Copy SSO ID"
+										onClick={() => clipboard.copy(user.ssoId)}
+									>
+										Copy SSO ID
+									</MenuItem>
+									{user.discordId && (
+										<MenuItem
+											leftSection={<IconBrandDiscord style={{ width: rem(14), height: rem(14) }} />}
+											aria-label="Copy Discord ID"
+											onClick={() => clipboard.copy(user.discordId || '')}
+										>
+											Copy Discord ID
+										</MenuItem>
+									)}
+									<MenuDivider />
+									<MenuItem
 										leftSection={<IconMessage2 style={{ width: rem(14), height: rem(14) }} />}
+										color={ACTION_COLORS.view}
+										aria-label="Open DMs"
 										component={Link}
+										disabled={!user.discordId}
 										target="_blank"
-										href={`https://discord.com/channels/@me/${user.discordId}`}
+										href={user.discordId ? `https://discord.com/channels/@me/${user.discordId}` : '#'}
 									>
 										Open DMs
 									</MenuItem>
@@ -100,5 +148,5 @@ export default function UsersDatatabe({ users, count }: { users: User[]; count: 
 			}
 			noRecordsText="No Users found"
 		/>
-	);
+	)
 }

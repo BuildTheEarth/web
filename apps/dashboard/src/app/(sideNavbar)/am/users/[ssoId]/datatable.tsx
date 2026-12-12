@@ -1,32 +1,46 @@
-'use client';
+'use client'
 
-import { ActionIcon, Code, Group, Menu, MenuDropdown, MenuItem, MenuTarget, Text, rem } from '@mantine/core';
-import { IconDots, IconEye, IconMessage2 } from '@tabler/icons-react';
+import {
+	ActionIcon,
+	Code,
+	Group,
+	Menu,
+	MenuDivider,
+	MenuDropdown,
+	MenuItem,
+	MenuTarget,
+	Text,
+	rem,
+} from '@mantine/core'
+import { IconDots, IconExternalLink, IconEye, IconId } from '@tabler/icons-react'
 
-import { BuildTeamDisplay } from '@/components/data/BuildTeam';
-import { DataTable } from 'mantine-datatable';
-import Link from 'next/link';
-import { useState } from 'react';
+import { BuildTeamDisplay } from '@/components/data/BuildTeam'
+import { ACTION_COLORS } from '@/util/actions'
+import { useClipboard } from '@mantine/hooks'
+import { DataTable } from 'mantine-datatable'
+import Link from 'next/link'
+import { useState } from 'react'
 
 export default function ClaimDatatabe({
 	claims,
 }: {
 	claims: {
 		buildTeam: {
-			name: string;
-			icon: string;
-			slug: string;
-		};
-		id: string;
-		name: string;
-		createdAt: Date;
-		center: string | null;
-		size: number;
-		buildings: number;
-		city: string | null;
-	}[];
+			name: string
+			icon: string
+			slug: string
+		}
+		id: string
+		name: string
+		createdAt: Date
+		center: string | null
+		size: number
+		buildings: number
+		city: string | null
+	}[]
 }) {
-	const [page, setPage] = useState(1);
+	const [page, setPage] = useState(1)
+	const clipboard = useClipboard({ timeout: 500 })
 
 	return (
 		<DataTable
@@ -44,6 +58,7 @@ export default function ClaimDatatabe({
 				{
 					accessor: 'center',
 					title: 'Coordinates',
+					visibleMediaQuery: '(min-width: 64em)', // md
 					render: ({ center }: any) => (
 						<Text c="dimmed" fz="sm" maw="90%" lineClamp={1}>
 							{center}
@@ -59,6 +74,7 @@ export default function ClaimDatatabe({
 				{
 					accessor: 'size',
 					title: 'Size',
+					visibleMediaQuery: '(min-width: 64em)', // md
 					render: ({ size, buildings }: any) => (
 						<>
 							<Code>{size}m²</Code>
@@ -69,7 +85,8 @@ export default function ClaimDatatabe({
 				},
 				{
 					accessor: 'buildTeam',
-					title: 'Build Region',
+					title: 'Build Team',
+					visibleMediaQuery: '(min-width: 64em)', // md
 					render: ({ buildTeam }: { buildTeam: (typeof claims)[0]['buildTeam'] }) => (
 						<BuildTeamDisplay team={buildTeam} />
 					),
@@ -77,6 +94,7 @@ export default function ClaimDatatabe({
 				{
 					accessor: 'createdAt',
 					title: 'Created At',
+					visibleMediaQuery: '(min-width: 64em)', // md
 					render: ({ createdAt }: any) => createdAt.toLocaleString(),
 				},
 				{
@@ -89,9 +107,9 @@ export default function ClaimDatatabe({
 								size="sm"
 								variant="subtle"
 								color="cyan"
-								aria-label="View Claim"
+								aria-label="View Progress Area"
 								component={Link}
-								href={`/am/claims/${claim.id}`}
+								href={`/am/areas/${claim.id}`}
 								rel="noopener"
 							>
 								<IconEye size={16} />
@@ -105,16 +123,27 @@ export default function ClaimDatatabe({
 								<MenuDropdown>
 									<MenuItem
 										leftSection={<IconEye style={{ width: rem(14), height: rem(14) }} />}
-										color="cyan"
-										aria-label="View Claim"
+										color={ACTION_COLORS.view}
+										aria-label="View Details"
 										component={Link}
-										href={`/am/claims/${claim.id}`}
+										href={`/am/areas/${claim.id}`}
 										rel="noopener"
 									>
 										View Details
 									</MenuItem>
+									<MenuDivider />
 									<MenuItem
-										leftSection={<IconMessage2 style={{ width: rem(14), height: rem(14) }} />}
+										leftSection={<IconId style={{ width: rem(14), height: rem(14) }} />}
+										aria-label="Copy ID"
+										onClick={() => clipboard.copy(claim.id)}
+									>
+										Copy ID
+									</MenuItem>
+									<MenuDivider />
+									<MenuItem
+										leftSection={<IconExternalLink style={{ width: rem(14), height: rem(14) }} />}
+										color={ACTION_COLORS.view}
+										aria-label="Open on Website"
 										component={Link}
 										target="_blank"
 										href={`https://buildtheearth.net/map?claim=${claim.id}`}
@@ -128,8 +157,8 @@ export default function ClaimDatatabe({
 				},
 			]}
 			records={claims.slice(20 * page - 20, 20 * page)}
-			height="40vh"
+			height="60vh"
 			style={{ width: '100%' }}
 		/>
-	);
+	)
 }

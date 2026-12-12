@@ -1,27 +1,45 @@
-import { Group, MantineStyleProp, Paper, Text } from '@mantine/core';
+import { Group, MantineStyleProp, Paper, Text } from '@mantine/core'
+import { IconExternalLink } from '@tabler/icons-react'
+import LinkButton from '../LinkButton'
 
 export function TextCard(props: {
-	title: string;
-	children: React.ReactNode | string;
-	subtitle?: string;
-	icon?: any;
-	isText?: boolean;
-	style?: MantineStyleProp;
+	title: string
+	children: React.ReactNode | string
+	subtitle?: string
+	icon?: any
+	isText?: boolean
+	style?: MantineStyleProp
+	href?: string
+	hrefText?: string
 }) {
-	const Icon = props.icon;
+	const Icon = props.icon
 	return (
-		<Paper withBorder p="md" radius="md" key={props.title} m={0} style={props.style}>
+		<Paper withBorder p="md" key={props.title} m={0} style={props.style}>
 			<Group justify="space-between">
 				<Text size="xs" c="dimmed" fw={700} tt="uppercase">
 					{props.title}
 				</Text>
-				{props.icon && (
-					<Icon
-						style={{ color: 'light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3))' }}
-						size="1.4rem"
-						stroke={1.5}
-					/>
-				)}
+				<Group>
+					{props.href && (
+						<LinkButton
+							variant="subtle"
+							color="cyan"
+							href={props.href}
+							target="_blank"
+							size="xs"
+							rightSection={<IconExternalLink size={14} />}
+						>
+							{props.hrefText || 'View all'}
+						</LinkButton>
+					)}
+					{props.icon && (
+						<Icon
+							style={{ color: 'light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-3))' }}
+							size="1.4rem"
+							stroke={1.5}
+						/>
+					)}
+				</Group>
 			</Group>
 
 			<Group align="flex-end" gap="xs" mt={25}>
@@ -38,5 +56,5 @@ export function TextCard(props: {
 				{props.subtitle}
 			</Text>
 		</Paper>
-	);
+	)
 }

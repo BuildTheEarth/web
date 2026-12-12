@@ -1,20 +1,25 @@
-'use server';
+import { Alert, Box, Grid, GridCol, Group, Title } from '@mantine/core'
 
-import { Alert, Box, Flex, Grid, GridCol, Group, Text, Title } from '@mantine/core';
+import { Protection } from '@/components/Protection'
+import ContentWrapper from '@/components/core/ContentWrapper'
+import { TextCard } from '@/components/core/card/TextCard'
+import { BuildTeamDisplay } from '@/components/data/BuildTeam'
+import { UserDisplay } from '@/components/data/User'
+import { ApplicationQuestions } from '@/util/application'
+import { getSession } from '@/util/auth'
+import { toHumanDateTime } from '@/util/date'
+import prisma from '@/util/db'
+import { IconClockExclamation } from '@tabler/icons-react'
+import { Metadata } from 'next'
+import { EditMenu } from './interactivity'
 
-import { Protection } from '@/components/Protection';
-import { TextCard } from '@/components/core/card/TextCard';
-import { BuildTeamDisplay } from '@/components/data/BuildTeam';
-import { UserDisplay } from '@/components/data/User';
-import { ApplicationQuestions } from '@/util/application';
-import { getSession } from '@/util/auth';
-import { toHumanDateTime } from '@/util/date';
-import prisma from '@/util/db';
-import { IconClockExclamation } from '@tabler/icons-react';
+export const metadata: Metadata = {
+	title: 'Application Details',
+}
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-	const session = await getSession();
-	const id = (await params).id;
+	const session = await getSession()
+	const id = (await params).id
 
 	const application = await prisma.application.findUnique({
 		where: { id },
@@ -23,51 +28,48 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 			buildteam: { select: { id: true, slug: true, location: true, name: true, icon: true } },
 			reviewer: true,
 		},
-	});
+	})
 
 	const applicationAnswers = await prisma.applicationAnswer.findMany({
 		where: { applicationId: id },
 		include: { question: true },
-	});
+	})
 
-	if (!application) throw Error('Could not find User');
+	if (!application) throw Error('Could not find User')
 
 	return (
 		<Protection requiredRole="get-applications">
-			<Box mx="md" maw="90vw" mih="100vh">
+			<ContentWrapper maw="90vw" mih="100vh">
 				<Group justify="space-between" w="100%" mt="xl" mb="md">
-					<Flex gap="sm" justify="flex-start" align="flex-end" direction="row" wrap="nowrap">
-						<Title order={1}>Application {id.split('-')[0]}</Title>
-						<Text c="dimmed" fz="sm">
-							({application.buildteam.name})
-						</Text>
-					</Flex>
-					<Group gap="xs"></Group>
+					<Title order={1} mt="xl" mb="md">
+						Application {id.split('-')[0]}
+					</Title>
+					<EditMenu application={application} />
 				</Group>
 				<Grid>
-					<GridCol span={2}>
+					<GridCol span={{ base: 12, sm: 6, xl: 2 }}>
 						<TextCard title="Applicant" style={{ height: '100%' }}>
 							<UserDisplay user={application?.user as any} />
 						</TextCard>
 					</GridCol>
-					<GridCol span={2}>
-						<TextCard title="Build Region" style={{ height: '100%' }}>
+					<GridCol span={{ base: 12, sm: 6, xl: 2 }}>
+						<TextCard title="Build Team" style={{ height: '100%' }}>
 							<BuildTeamDisplay team={application.buildteam} />
 						</TextCard>
 					</GridCol>
-					<GridCol span={3}>
+					<GridCol span={{ base: 12, xl: 3 }}>
 						<TextCard title="Created At" isText style={{ height: '100%' }}>
 							{toHumanDateTime(application?.createdAt)}
 						</TextCard>
 					</GridCol>
 					{application.reviewer && application.reviewedAt ? (
 						<>
-							<GridCol span={2}>
+							<GridCol span={{ base: 12, sm: 6, xl: 2 }}>
 								<TextCard title="Reviewer" style={{ height: '100%' }}>
 									<UserDisplay user={application?.reviewer as any} />
 								</TextCard>
 							</GridCol>
-							<GridCol span={3}>
+							<GridCol span={{ base: 12, sm: 6, xl: 3 }}>
 								<TextCard title="Reviewed At" isText style={{ height: '100%' }}>
 									{application?.reviewedAt ? toHumanDateTime(application?.reviewedAt) : 'Not Reviewed'}
 								</TextCard>
@@ -79,7 +81,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 								variant="light"
 								style={{ border: 'calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-cyan-outline)' }}
 								color="cyan"
-								radius="md"
 								title="Application pending review"
 								icon={<IconClockExclamation />}
 								h="100%"
@@ -94,13 +95,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 					Application Questions
 				</Title>
 
-				<Box maw="45%" mt="md">
+				<Box maw={{ base: '100%', sm: '85%', md: '60%', xl: '45%' }} mt="md">
 					{applicationAnswers
 						.sort((a: any, b: any) => a.question.sort - b.question.sort)
 						.map((a: any, i: number) => {
-							const d = a.question;
+							const d = a.question
 
-							const Question = ApplicationQuestions[d.type];
+							const Question = ApplicationQuestions[d.type]
 
 							return (
 								<Question
@@ -110,10 +111,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 									readonly={true}
 									value={a.answer}
 								/>
-							);
+							)
 						})}
 				</Box>
-			</Box>
+			</ContentWrapper>
 		</Protection>
-	);
+	)
 }

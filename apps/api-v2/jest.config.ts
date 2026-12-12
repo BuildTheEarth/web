@@ -1,36 +1,32 @@
-import type { Config } from 'jest';
+import type { Config } from 'jest'
 
 const config: Config = {
-  moduleFileExtensions: ['js', 'json', 'ts'],
+	moduleFileExtensions: ['js', 'json', 'ts'],
 
-  // IMPORTANT: make project root stable
-  rootDir: '.',
+	// IMPORTANT: make project root stable
+	rootDir: '.',
 
-  testRegex: 'test/.*\\.spec\\.ts$',
+	testRegex: 'test/.*\\.spec\\.ts$',
 
-  transform: {
-    '^.+\\.(t|j)s$': [
-      'ts-jest',
-      {
-        tsconfig: '<rootDir>/tsconfig.spec.json',
-      },
-    ],
-  },
+	transform: {
+		'^.+\\.(t|j)s$': [
+			'ts-jest',
+			{
+				tsconfig: '<rootDir>/tsconfig.spec.json',
+			},
+		],
+	},
 
-  moduleNameMapper: {
-    '^src/(.*)$': '<rootDir>/src/$1',
-  },
+	moduleNameMapper: {
+		'^src/(.*)$': '<rootDir>/src/$1',
+		'^@repo/db$': '<rootDir>/test/support/repo-db.ts',
+	},
 
-  collectCoverageFrom: [
-    'src/**/*.{ts,js}',
-    '!src/**/*.spec.{ts,js}',
-    '!src/**/*.test.{ts,js}',
-    '!src/main.ts',
-  ],
+	collectCoverageFrom: ['src/**/*.{ts,js}', '!src/**/*.spec.{ts,js}', '!src/**/*.test.{ts,js}', '!src/main.ts'],
 
-  coverageDirectory: '<rootDir>/coverage',
+	coverageDirectory: '<rootDir>/coverage',
 
-  testEnvironment: 'node',
-};
+	testEnvironment: 'node',
+}
 
-export default config;
+export default config

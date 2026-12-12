@@ -1,9 +1,10 @@
 {
 	"$schema": "https://turbo.build/schema.json",
 	"ui": "tui",
+	"globalPassThroughEnv": ["USERPROFILE", "HOME", "APPDATA", "INFISICAL_TOKEN"],
 	"tasks": {
 		"build": {
-			"dependsOn": ["generate:db", "^build"],
+			"dependsOn": ["db:generate", "^build"],
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": [".next/**", "!.next/cache/**", "dist/**"]
 		},
@@ -18,18 +19,6 @@
 		},
 		"dev": {
 			"persistent": true,
-			"dependsOn": ["migrate:db"],
-			"cache": false
-		},
-		"migrate:db": {
-			"dependsOn": ["wait"],
-			"cache": false
-		},
-		"wait": {
-			"dependsOn": ["up"],
-			"cache": false
-		},
-		"up": {
 			"cache": false
 		},
 		"lint": {
@@ -38,11 +27,17 @@
 		"prettier": {
 			"dependsOn": ["^prettier"]
 		},
-		"generate:db": {
+		"db:generate": {
 			"cache": false
 		},
-		"studio:db": {
+		"db:studio": {
 			"persistent": true,
+			"cache": false
+		},
+		"env:generate": {
+			"cache": false
+		},
+		"env:copy": {
 			"cache": false
 		}
 	}

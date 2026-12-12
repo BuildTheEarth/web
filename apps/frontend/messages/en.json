@@ -1,0 +1,502 @@
+{
+	"seo": {
+		"locale_long": "en_US",
+		"locale_short": "en",
+		"locale_name": "English",
+		"site_name": "BuildTheEarth",
+		"description": "Join the world's largest collaborative project to recreate planet Earth in Minecraft at a 1:1 scale.",
+		"title": {
+			"template": "%s | BuildTheEarth",
+			"default": "Building the Earth in Minecraft 1:1 | BuildTheEarth"
+		},
+		"keywords": [
+			"BuildTheEarth",
+			"Minecraft",
+			"BTE",
+			"Community",
+			"Earth",
+			"Map",
+			"Minecraft",
+			"Server",
+			"1:1",
+			"Global"
+		],
+		"og": {
+			"title": "BuildTheEarth",
+			"subtitle": "Rebuilding The Earth In Minecraft"
+		}
+	},
+	"common": {
+		"pagination": {
+			"page": "Page {page}",
+			"first": "First page",
+			"last": "Last page",
+			"next": "Next page",
+			"previous": "Previous page"
+		},
+		"search": {
+			"placeholder": "Search..."
+		},
+		"footer": {
+			"copyright": "© {year} BuildTheEarth"
+		},
+		"header": {
+			"cta": "Get Started",
+			"visit": "Visit",
+			"dashboard": "Dashboard",
+			"account": "Account",
+			"login": "Log In",
+			"signup": "Sign Up",
+			"toggleNavigation": "Toggle navigation links"
+		},
+		"links": {
+			"faq": "FAQ",
+			"download": "Download",
+			"teams": "Teams",
+			"contact": "Contact",
+			"status": "Status",
+			"gallery": "Gallery",
+			"map": "Map",
+			"discord": "Discord"
+		},
+		"cookieBanner": {
+			"title": "Cookie Settings",
+			"description": "We use Umami to collect anonymous usage data to improve our website. You can choose to accept or decline the use of cookies.",
+			"accept": "Accept",
+			"decline": "Decline"
+		}
+	},
+	"home": {
+		"seo": {
+			"title": "Building The Earth In Minecraft",
+			"description": "Join BuildTheEarth and help recreate the planet in Minecraft at 1:1 scale."
+		},
+		"landing": {
+			"image": {
+				"alt": "Roundabout in a french city, background image"
+			},
+			"title": "Building The Earth In Minecraft",
+			"cta": {
+				"label": "Join us!",
+				"alt": "Join the BuildTheEarth community"
+			},
+			"arrowDown": {
+				"alt": "Scroll down to learn more"
+			}
+		},
+		"whoWeAre": {
+			"title": "Who we are",
+			"description": "BuildTheEarth is a global community project recreating our entire planet in Minecraft at a 1:1 scale. We are constructing a digital twin of the Earth that showcases the diverse cultures, architecture, and landscapes of our world - standing as a testament to what humanity can achieve together. Join and collaborate with thousands of builders worldwide and help bring our world to life block by block.",
+			"cta": "Read more",
+			"ctaDiscord": "Join Discord"
+		},
+		"whatWeHaveDone": {
+			"title": "What we have done",
+			"buildings": "Buildings",
+			"area": "Area",
+			"users": "Builders"
+		},
+		"globalCommunity": {
+			"title": "Our Global Community",
+			"description": "BuildTheEarth is powered by dedicated regional Build Teams across the globe, each managing servers for specific countries and areas. Many builders start by recreating their own house, school, or neighborhood before taking on larger landmarks. No prior experience is required - our welcoming community provides tutorials, tools, and mentorship to help you grow from your first building to complex cityscapes.",
+			"cta": "Start Building"
+		},
+		"explore": {
+			"title": "Explore the Earth",
+			"description": "All BuildTheEarth servers are open and free to explore for visitors. Discover iconic landmarks, bustling cities, and rural landscapes recreated in stunning detail. Connect directly to regional team servers, or join our central Hub at buildtheearth.net on Minecraft Java Edition to easily teleport between featured builds and regions.",
+			"cta": "Explore Servers"
+		},
+		"howToHelp": {
+			"title": "How you can help",
+			"description": "Getting started is simple. Find the Build Team for the region you want to recreate and join their Discord server. Most teams have a quick onboarding process where you build a small trial structure to learn the projection and scaling tools. Experienced builders and staff are always available on Discord to answer questions, provide feedback, and guide you every step of the way.",
+			"step1": "Find Your Team",
+			"step2": "Join the Server & Discord",
+			"step3": "Build Your First Structure"
+		},
+		"gallery": {
+			"subtitle": "Our journey so far",
+			"alt": "Showcase Image Gallery of BuildTheEarth",
+			"cta": "Explore the Gallery"
+		},
+		"mediaList": {
+			"title": "Featured In The News",
+			"cta": "Continue reading",
+			"mainCta": "View all articles"
+		}
+	},
+	"notfound": {
+		"title": "Not found...",
+		"description": "The page you are trying to open does not exist. You may have mistyped the address, or the page has been moved to another URL.",
+		"cta": "Go back"
+	},
+	"error": {
+		"title": "Something went wrong",
+		"description": "An unexpected error occurred while loading this page. Please try again later."
+	},
+	"teams": {
+		"seo": {
+			"title": "Build Teams",
+			"description": "Explore BuildTheEarth teams, find your region, and join a Minecraft server to start contributing."
+		},
+		"title": "Build Teams",
+		"description": [
+			"BuildTheEarth is divided into subteams, which build specific countries or areas of the world.",
+			"Each Team has its own Minecraft server, where you can join and start building."
+		],
+		"viewTeamOnMap": "Explore Teams on Map",
+		"tooltip": {
+			"location": "A list of countries this team builds in",
+			"members": "Number of members in this team"
+		},
+		"memberCount": "{count, plural, =0 {no members} =1 {1 member} other {# members}}",
+		"ownPage": {
+			"seo": {
+				"notFoundTitle": "Build Team Not Found",
+				"notFoundDescription": "The Build Team you are looking for does not exist.",
+				"defaultOgImage": "/opengraph-image.png"
+			},
+			"notFoundFallback": "Build team not found.",
+			"showcaseImageAlt": "Showcase image",
+			"overview": "Overview",
+			"details": "Details",
+			"ip": "Minecraft IP",
+			"discord": "Discord Invite",
+			"version": "Minecraft Version",
+			"location": "{count, plural, =1 {Location} other {Locations}}",
+			"moreLocations": "{list}, +{count}",
+			"members": "Members",
+			"recentImages": "Recent Images",
+			"noRecentImages": "{team} has not uploaded any images yet.",
+			"apply": "Apply to join",
+			"joinServer": {
+				"label": "Join the server",
+				"step1": [
+					"1. Start Minecraft",
+					"Open the Launcher.",
+					"Select <i>Minecraft Java Edition</i> on the left sidebar.",
+					"Click the green <launcherButton>PLAY</launcherButton> button to start Minecraft.",
+					"Once Minecraft has started, click <button>Multiplayer</button> on the main menu."
+				],
+				"tip": "For the best experience you may need to <link>change your game version</link> to <code>{version}</code>.",
+				"step2": [
+					"2. Add the server",
+					"Click <button>Add Server</button> on the bottom right.",
+					"For <b>Server Name</b> enter a label for yourself (like <i>{name}</i>).",
+					"For <b>Server Address</b> enter <code>{ip}</code> and click <button>Done</button>.",
+					"Click the server you just added in the list.",
+					"Type <code>/bt {slug}</code> and hit <kbd>ENTER</kbd>."
+				],
+				"done": "<b>Done!</b> You are now on the {name} Minecraft Server."
+			},
+			"locationsList": {
+				"label": "Locations",
+				"description": "{buildTeam} is building in multiple countries. You can find the full list of countries below. If you want to view this list on a map, click the button below.",
+				"viewOnMap": "View on Map"
+			}
+		}
+	},
+	"faq": {
+		"seo": {
+			"title": "Frequently Asked Questions",
+			"description": "Get answers to common BuildTheEarth questions, including joining teams, building rules, and community details."
+		},
+		"title": "Frequently Asked Questions",
+		"differentLanguageAlert": {
+			"title": "Translation of Frequently Asked Questions",
+			"description": "All questions listed on this page are written and answered in English. If you need help, feel free to ask our multilingual community on Discord."
+		}
+	},
+	"contact": {
+		"seo": {
+			"title": "Contact Us",
+			"description": "Reach BuildTheEarth through social channels, staff contacts, or appeals support."
+		},
+		"title": "Contact Us",
+		"socialMedia": "Social Media",
+		"staffContacts": "Project Management",
+		"appeals": {
+			"title": "Ban Appeals",
+			"description": "If you wish to appeal a ban on our Discord server or Minecraft network, please send an email to <mail></mail>. Please include your Discord username, numeric ID, a screenshot of the ban notice, and your appeal reasoning."
+		}
+	},
+	"get-started": {
+		"seo": {
+			"title": "Start Building",
+			"description": "Learn how to find your team and begin building with BuildTheEarth."
+		},
+		"title": "Start Building",
+		"subtitle": "Join us and contribute to the creation of a 1:1 scale replica of Earth in Minecraft.",
+		"arrowDown": {
+			"alt": "Scroll down to learn more about how to get started"
+		},
+		"searchCountries": "Search Countries...",
+		"content": {
+			"text": "BuildTheEarth is organized into multiple <b>Build Teams</b>, each responsible for recreating different regions of the world. Build Teams often focus on specific <b>countries or continents</b>, allowing you to contribute to areas you are passionate about.<br></br><br></br>There are no restrictions on which or how many Build Teams you can join, so feel free to explore how many as you like!<br></br><br></br>Each Build Team has its own server where you can collaborate with other builders, participate in events, and get support. Due to this, there is no single \"application process\".<br></br>Instead, simply <b>join the Discord server</b> of the Build Team you are interested in and follow their simple instructions to get started.<br></br><br></br>You can also join our Hub Server (Minecraft: <ip>buildtheearth.net</ip>, <discord>Discord</discord>) to get help and meet other builders from around the world!"
+		},
+		"builderNotice": {
+			"builderTitle": "Accounts for upcoming Builders",
+			"builderDescription": "Accounts are intended for upcoming builders who want to create Progress Areas and build with a Build Team. Registration is not required to explore.",
+			"signUp": "Sign Up as Builder",
+			"logIn": "Log In",
+			"visitorTitle": "Just Exploring? No Account Required",
+			"visitorDescription": "You do not need an account to explore! Discover our interactive map, browse community showcases, or join our servers as a visitor.",
+			"exploreMap": "Explore Map",
+			"visitServers": "Visit Servers"
+		},
+		"joinServer": {
+			"title": "Build in {country}",
+			"description": "Join the {name} Minecraft server to help build in this region!<br></br><br></br>Don't forget to join the Discord server using the link below for building guidance and Progress Areas!",
+			"ctaDiscord": "{name} Discord Server",
+			"ctaHub": "Hub Discord",
+			"moreInformation": "More Information"
+		},
+		"visitCallout": {
+			"title": "Just looking to explore?",
+			"description": "If you simply want to visit our servers and see what we've built, head over to our visit page.",
+			"cta": "Visit BuildTheEarth"
+		}
+	},
+	"visit": {
+		"seo": {
+			"title": "Visit BuildTheEarth",
+			"description": "Learn how to explore servers and visit Minecraft builds across the globe with BuildTheEarth."
+		},
+		"title": "Visit BuildTheEarth",
+		"subtitle": "Discover the incredible progress made by our global community as they recreate the world.",
+		"arrowDown": {
+			"alt": "Scroll down to learn more about visiting servers"
+		},
+		"searchCountries": "Search Countries...",
+		"content": {
+			"text": "Depending on the country which you would like to visit, there are multiple servers available. You can search for a country in the box below.<br></br><br></br>You can also join our central Hub Server (Minecraft: <ip>buildtheearth.net</ip>, <discord>Discord</discord>) on Java Edition to explore many regions in one place!<br></br><br></br>Otherwise, you can also explore our progress by checking out the gallery or visiting our map page.",
+			"ctaGallery": "View Gallery",
+			"ctaMap": "Explore Map Page"
+		},
+		"joinServer": {
+			"title": "Explore {country}",
+			"description": "Join the {name} Minecraft server to explore the amazing builds from this region.<br></br><br></br>If you need help navigating the server or finding landmarks, don't hesitate to reach out to us on Discord!",
+			"ctaDiscord": "Join Discord Server",
+			"ctaHub": "Hub Discord",
+			"moreInformation": "More Information"
+		},
+		"buildCallout": {
+			"title": "Want to build with us?",
+			"description": "If you want to contribute and help recreate the world in Minecraft, find your team and start building.",
+			"cta": "Start Building"
+		}
+	},
+	"outreach": {
+		"seo": {
+			"title": "Outreach",
+			"description": "Read media coverage, press features, and outreach stories about BuildTheEarth."
+		},
+		"title": "Outreach",
+		"articles": "Articles & Media",
+		"contact": {
+			"title": "Media Inquiries",
+			"description": "For media inquiries, partnership opportunities, or any other outreach-related questions, please contact us at <mail></mail>. We look forward to hearing from you! You can find us on various <contact>social media platforms</contact> as well."
+		}
+	},
+	"our-progress": {
+		"title": "Our Progress",
+		"seo": {
+			"title": "Our Progress",
+			"description": "Discover what Build The Earth has achieved so far and where we are headed next."
+		},
+		"meta": {
+			"title": "Our Progress",
+			"description": "Discover what Build The Earth has achieved so far and where we are headed next."
+		},
+		"sections": {
+			"achievements": {
+				"title": "What We Have Achieved So Far",
+				"description": "Our measured completion may look modest at first glance, but this project was never about speed-running a percentage. It is about building global collaboration, preserving local identity, and creating a lasting digital record of our world together."
+			},
+			"progress": {
+				"title": "Progress Estimates",
+				"description": "These metrics show our progress as a fraction of Earth's total area, a humbling reminder that the mission is about quality and community, not speed."
+			}
+		},
+		"stats": {
+			"builders": {
+				"label": "Builders",
+				"description": "People actively collaborating in teams, mentoring newcomers, and sharing techniques worldwide."
+			},
+			"buildings": {
+				"label": "Buildings Tracked",
+				"description": "A growing archive of real-world structures recreated with care, research, and local knowledge."
+			},
+			"area": {
+				"label": "Area Covered",
+				"description": "Large and small regions mapped into Progress Areas so teams can coordinate work across continents."
+			}
+		},
+		"cards": {
+			"claimCompletion": {
+				"title": "Progress Area Completion",
+				"description": "{finishedClaims} of {activeClaims} active Progress Areas are marked finished."
+			},
+			"landCoverage": {
+				"title": "Earth Land Mass Coverage",
+				"description": "Progress ({trackedAreaKm2} km²) of Earth's land surface."
+			},
+			"totalCoverage": {
+				"title": "Earth Total Area Coverage",
+				"description": "Progress ({trackedAreaKm2} km²) of Earth's total surface."
+			}
+		},
+		"impact": {
+			"title": "Low Percentages. Massive Impact.",
+			"description": "BTE is not a race to 100%. We are building cities with historical context, local detail, and thousands of volunteer hours. Even a single district done right can educate, inspire, and connect people across countries."
+		}
+	},
+	"download": {
+		"title": "World Downloads",
+		"seo": {
+			"title": "World Downloads",
+			"description": "Download 1:1 scale Minecraft world maps, schematics, and featured builds from BuildTheEarth."
+		},
+		"patreon": {
+			"title": "BuildTheEarth World Downloads",
+			"description": "Want to explore our builds offline in singleplayer? We offer exclusive monthly world downloads and schematics from featured Build Teams through our Patreon. By supporting the project on Patreon or Discord, you gain instant access to our archive of downloadable cities, landmarks, and regions while helping us fund servers and project infrastructure.",
+			"cta": "Get Downloads on Patreon",
+			"ctaDiscord": "Join via Discord",
+			"perks": {
+				"downloads": {
+					"title": "World Downloads",
+					"description": "Get access to new schematic and full world save downloads from a featured Build Team each month."
+				},
+				"discord": {
+					"title": "Supporter Discord Access",
+					"description": "Get access to exclusive Discord channels where you can interact with other supporters and builders."
+				}
+			}
+		},
+		"teams": {
+			"title": "Build Team Downloads",
+			"description": "Many Build Teams have their own regional downloads, schematics, and Patreon pages. As download options and perks depend on the Build Team, check their team page for more information. Thank you for your support!",
+			"cta": "Explore Build Teams"
+		},
+		"build": {
+			"title": "Want to Build Instead?",
+			"description": "Rather than just downloading finished builds, you can join a team and help recreate the world in Minecraft! Join a Build Team and start building in your favorite region."
+		}
+	},
+	"gallery": {
+		"seo": {
+			"title": "Showcase Gallery",
+			"description": "Explore the BuildTheEarth showcase gallery with community builds from around the world."
+		}
+	},
+	"blog": {
+		"seo": {
+			"title": "Blog",
+			"description": "Read BuildTheEarth news, updates, and stories from the global community.",
+			"defaultOgImage": "/opengraph-image.png"
+		},
+		"intro": "Ever wonder how we build our projects, what goes on behind the scenes, or want to stay updated with our latest news? Then this is the place! Dive into a world of creativity, innovation, and community spirit as we share stories, updates, and insights from our journey to recreate Earth in Minecraft.",
+		"latestPosts": "Latest Posts",
+		"thumbnailAlt": "Thumbnail image",
+		"publishedOn": "Published on {date}",
+		"defaultAuthor": "BuildTheEarth",
+		"readMore": "Read more"
+	},
+	"map": {
+		"controls": {
+			"hideLayer": "Hide {layer}",
+			"showLayerFull": "Show {layer} (full)",
+			"showLayerPartial": "Show {layer} (partial)",
+			"showLayer": "Show {layer}",
+			"toggleLayer": "Toggle {layer} layer",
+			"layers": {
+				"heatmap": "heatmap",
+				"claims": "progress areas"
+			},
+			"zoomIn": "Zoom in",
+			"zoomOut": "Zoom out",
+			"geolocate": "Show my location",
+			"enterFullscreen": "Enter fullscreen",
+			"exitFullscreen": "Exit fullscreen"
+		},
+		"claim": {
+			"size": "Size",
+			"buildings": "Buildings",
+			"buildTeam": "BuildTeam",
+			"owner": "Owner",
+			"builders": "Builders",
+			"externallySynced": "Progress Area is externally synced. Some information might not be available",
+			"imageAlt": "Image {id} for Progress Area",
+			"close": "Close",
+			"title": "Progress Area",
+			"unnamed": "Unnamed Progress Area",
+			"loadError": "This Progress Area could not be loaded.",
+			"retry": "Try again",
+			"finished": "Finished",
+			"inProgress": "In progress",
+			"synced": "Synced",
+			"created": "Created",
+			"noOwner": "No owner",
+			"showAll": "Show all ({count})",
+			"showLess": "Show less",
+			"moreDetails": "Details",
+			"address": "Address",
+			"copyLink": "Copy link",
+			"copyCoordinates": "Copy coordinates",
+			"openInGoogleMaps": "Open in Google Maps",
+			"copiedTitle": "Copied",
+			"copiedMessage": "Paste it anywhere.",
+			"openInOpenStreetMap": "Open in OpenStreetMap",
+			"openInAppleMaps": "Open in Apple Maps"
+		},
+		"contextMenu": {
+			"noCoordinates": "No coordinates",
+			"copy": "Copy",
+			"coordinates": "Coordinates",
+			"blockCoordinates": "Block coordinates",
+			"chunkCoordinates": "Chunk coordinates",
+			"regionFile": "Region file name",
+			"open": "Open",
+			"googleMaps": "Google Maps",
+			"bingMaps": "Bing Maps",
+			"openStreetMap": "OpenStreetMap",
+			"googleEarth": "Google Earth Web",
+			"copiedTitle": "Copied",
+			"copiedMessage": "Paste it anywhere."
+		},
+		"chooser": {
+			"title": "Multiple Progress Areas here",
+			"unnamed": "Unnamed Progress Area",
+			"size": "{size} m²"
+		},
+		"seo": {
+			"title": "Progress Map",
+			"description": "Explore active and finished BuildTheEarth Progress Areas on the interactive world map."
+		},
+		"teams": {
+			"seo": {
+				"title": "BuildTeam Map",
+				"description": "Explore BuildTheEarth teams, find your region, and join a Minecraft server to start contributing."
+			},
+			"tooltip": {
+				"clickToView": "Click to view team",
+				"clickToViewMultiple": "Click to view teams",
+				"clickForInfo": "Click for info"
+			},
+			"infoNotice": {
+				"title": "Note: {country}",
+				"description": "The country or region you clicked is currently not being built by any BuildTeam. We are in the process of fixing this, but in the meantime, if you want to help out, please consider joining a different BuildTeam!",
+				"descriptionUs": "The United States is currently being built by multiple BuildTeams. If you want to help out, please consider joining one of the following BuildTeams that are building in the US:"
+			}
+		}
+	},
+	"attribution": {
+		"translations": {}
+	},
+	"about-us": {
+		"seo": {
+			"title": "About Us",
+			"description": "Explore the history of BuildTheEarth, our key milestones, and the journey so far."
+		},
+		"link": "Learn more"
+	}
+}

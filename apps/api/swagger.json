@@ -25,7 +25,7 @@
 		},
 		{
 			"name": "Claim",
-			"description": "Anything regarding Claims"
+			"description": "Anything regarding Progress Areas"
 		}
 	],
 	"paths": {
@@ -913,10 +913,10 @@
 		},
 		"/claims": {
 			"get": {
-				"summary": "Get a list of all claims",
+				"summary": "Get a list of all Progress Areas",
 				"parameters": [
 					{
-						"description": "Only include finished claims",
+						"description": "Only include finished Progress Areas",
 						"in": "query",
 						"name": "finished",
 						"required": false,
@@ -925,7 +925,7 @@
 						}
 					},
 					{
-						"description": "Only include active claims",
+						"description": "Only include active Progress Areas",
 						"in": "query",
 						"name": "active",
 						"required": false,
@@ -965,7 +965,7 @@
 		},
 		"/public/buildteams/{team}/claims": {
 			"get": {
-				"summary": "Get a all claims",
+				"summary": "Get all Progress Areas",
 				"parameters": [
 					{
 						"description": "BuildTeam ID",
@@ -1022,7 +1022,7 @@
 				"tags": ["Claim", "Token based"]
 			},
 			"post": {
-				"summary": "Create a single claim",
+				"summary": "Create a single Progress Area",
 				"parameters": [
 					{
 						"description": "BuildTeam ID",
@@ -1041,6 +1041,15 @@
 						"schema": {
 							"type": "boolean"
 						}
+					},
+					{
+						"description": "Skip OSM and Overpass external API calls",
+						"in": "query",
+						"name": "skipOSM",
+						"required": false,
+						"schema": {
+							"type": "boolean"
+						}
 					}
 				],
 				"requestBody": {
@@ -1049,6 +1058,10 @@
 							"schema": {
 								"type": "object",
 								"properties": {
+									"skipOSM": {
+										"type": "boolean",
+										"description": "Skip OSM and Overpass external API calls"
+									},
 									"owner": {
 										"type": "object",
 										"properties": {}
@@ -1108,7 +1121,7 @@
 										}
 									}
 								},
-								"required": ["area", "active", "finished", "name"]
+								"required": ["area", "active", "finished"]
 							}
 						}
 					}
@@ -1140,7 +1153,7 @@
 		},
 		"/public/buildteams/{team}/claims/{id}": {
 			"get": {
-				"summary": "Get a single claim",
+				"summary": "Get a single Progress Area",
 				"parameters": [
 					{
 						"description": "BuildTeam ID",
@@ -1204,7 +1217,7 @@
 				"tags": ["Claim", "Token based"]
 			},
 			"put": {
-				"summary": "Update a single claim",
+				"summary": "Update a single Progress Area",
 				"parameters": [
 					{
 						"description": "BuildTeam ID",
@@ -1232,6 +1245,15 @@
 						"schema": {
 							"type": "boolean"
 						}
+					},
+					{
+						"description": "Skip OSM and Overpass external API calls",
+						"in": "query",
+						"name": "skipOSM",
+						"required": false,
+						"schema": {
+							"type": "boolean"
+						}
 					}
 				],
 				"requestBody": {
@@ -1240,6 +1262,10 @@
 							"schema": {
 								"type": "object",
 								"properties": {
+									"skipOSM": {
+										"type": "boolean",
+										"description": "Skip OSM and Overpass external API calls"
+									},
 									"owner": {
 										"type": "object",
 										"properties": {}
@@ -1328,7 +1354,7 @@
 				"tags": ["Claim", "Token based"]
 			},
 			"delete": {
-				"summary": "Delete a single claim",
+				"summary": "Delete a single Progress Area",
 				"parameters": [
 					{
 						"description": "BuildTeam ID",
@@ -1713,6 +1739,10 @@
 					"instantAccept": {
 						"type": "boolean",
 						"example": true
+					},
+					"supportsBedrock": {
+						"type": "boolean",
+						"example": false
 					},
 					"_count": {
 						"type": "object",

@@ -1,0 +1,505 @@
+{
+	"seo": {
+		"locale_long": "es_ES",
+		"locale_short": "es",
+		"locale_name": "Español",
+		"site_name": "BuildTheEarth",
+		"description": "Construyendo la Tierra en Minecraft - Únete al proyecto más grande del mundo dedicado a recrear nuestro planeta en el videojuego Minecraft.",
+		"title": {
+			"template": "%s | BuildTheEarth",
+			"default": "Construyendo la Tierra a escala real en Minecraft | BuildTheEarth"
+		},
+		"keywords": [
+			"BuildTheEarth",
+			"Minecraft",
+			"BTE",
+			"Comunidad",
+			"La Tierra",
+			"Mapa",
+			"Minecraft",
+			"Servidor",
+			"1:1",
+			"Global"
+		],
+		"og": {
+			"title": "BuildTheEarth",
+			"subtitle": "Construyendo la Tierra en Minecraft"
+		}
+	},
+	"common": {
+		"pagination": {
+			"page": "Página {page}",
+			"first": "Primera página",
+			"last": "Última página",
+			"next": "Siguiente página",
+			"previous": "Página anterior"
+		},
+		"search": {
+			"placeholder": "Buscar..."
+		},
+		"footer": {
+			"copyright": "© {year} BuildTheEarth"
+		},
+		"header": {
+			"cta": "Empezar",
+			"visit": "Visitar",
+			"dashboard": "Panel",
+			"account": "Cuenta",
+			"login": "Iniciar sesión",
+			"signup": "Registrarse",
+			"toggleNavigation": "Alternar enlaces de navegación"
+		},
+		"links": {
+			"faq": "FAQ",
+			"download": "Descargas",
+			"teams": "Equipos",
+			"contact": "Contacto",
+			"status": "Estado del servidor",
+			"gallery": "Galería",
+			"map": "Mapa",
+			"discord": "Discord"
+		},
+		"cookieBanner": {
+			"title": "Configuración de cookies",
+			"description": "Usamos Umami para recopilar datos de uso anónimos para mejorar nuestro sitio web. Puedes elegir aceptar o rechazar el uso de cookies.",
+			"accept": "Aceptar",
+			"decline": "Rechazar"
+		}
+	},
+	"home": {
+		"seo": {
+			"title": "Construyendo la Tierra en Minecraft",
+			"description": "Únete a BuildTheEarth y ayuda a recrear el planeta en Minecraft a escala 1:1."
+		},
+		"landing": {
+			"image": {
+				"alt": "Rotonda en una ciudad francesa, imagen de fondo"
+			},
+			"title": "Construyendo la Tierra en Minecraft",
+			"cta": {
+				"label": "¡Únete a nosotros!",
+				"alt": "Únete a la comunidad de BuildTheEarth"
+			},
+			"arrowDown": {
+				"alt": "Desliza hacia abajo para aprender más"
+			}
+		},
+		"whoWeAre": {
+			"title": "Quiénes somos",
+			"description": "BuildTheEarth es un proyecto comunitario que recrea una réplica a escala 1:1 de cada edificio en la Tierra dentro del videojuego Minecraft: una copia virtual de todo nuestro mundo que muestra la diversidad de culturas y espacios de vida en nuestro planeta, y se erige como testimonio de lo que podemos lograr cuando trabajamos juntos como humanidad. Juntos nos conectamos, compartimos y aprendemos de constructores de todo el mundo, y exploramos la Tierra como nunca antes. ¡Únete a nuestra comunidad global y ayuda a dar vida a nuestro mundo!",
+			"cta": "Leer más",
+			"ctaDiscord": "Unirse a Discord"
+		},
+		"whatWeHaveDone": {
+			"title": "Qué hemos completado",
+			"buildings": "Edificios",
+			"area": "Área",
+			"users": "Constructores"
+		},
+		"globalCommunity": {
+			"title": "Nuestra comunidad global",
+			"description": "Cada región o país se construye en un servidor de Minecraft y el progreso es gestionado por los equipos de BuildTheEarth. Para comenzar a construir, busca el equipo de una región y aprende cómo puedes ayudar. Muchas personas empiezan construyendo su propio vecindario o incluso solo su propia casa y luego continúan construyendo más. No tengas miedo de no ser lo suficientemente bueno para construir, todos comenzamos con algo pequeño. Recuerda que estamos aquí para ayudarte a aprender a construir cosas más complicadas.",
+			"cta": "Comenzar a construir"
+		},
+		"explore": {
+			"title": "Explora la Tierra",
+			"description": "Todo el progreso de BuildTheEarth está disponible para visitar y explorar de forma gratuita. El progreso se guarda en diferentes servidores dependiendo de la región o país del mundo. Basta con encontrar la IP de la región que quieres explorar y conectarte a ella. Muchos servidores se pueden conectar a través de nuestro servidor central que está disponible desde buildtheearth.net en Java edition.",
+			"cta": "Explorar servidores"
+		},
+		"howToHelp": {
+			"title": "Cómo puedes ayudar",
+			"description": "Para empezar a construir, busca el equipo de la región y aprende cómo puedes ayudar. Todos los equipos tienen un proceso de aprendizaje para enseñarte los conceptos básicos de la construcción a escala en BuildTheEarth. Esto generalmente consiste en recrear 1 o 2 edificios pequeños en su servidor. Siempre puedes pedir ayuda y consejos de construcción en nuestro servidor de Discord.",
+			"step1": "Encuentra tu Equipo",
+			"step2": "Únete al servidor y a Discord",
+			"step3": "Construye tu primera estructura"
+		},
+		"gallery": {
+			"subtitle": "Nuestro viaje hasta ahora",
+			"alt": "Imagen de muestra de la galería de BuildTheEarth",
+			"cta": "Explora la galería"
+		},
+		"mediaList": {
+			"title": "Destacados en las noticias",
+			"cta": "Seguir leyendo",
+			"mainCta": "Ver todos los artículos"
+		}
+	},
+	"notfound": {
+		"title": "No se ha encontrado la página...",
+		"description": "La página que estás intentando abrir no existe. Es posible que la dirección sea incorrecta o que la página se haya movido a otro enlace.",
+		"cta": "Volver"
+	},
+	"error": {
+		"title": "Algo salió mal",
+		"description": "Ocurrió un error inesperado al cargar esta página. Inténtalo de nuevo más tarde."
+	},
+	"teams": {
+		"seo": {
+			"title": "Equipos de construcción",
+			"description": "Explora los equipos de BuildTheEarth, encuentra tu región y únete a un servidor de Minecraft para comenzar a participar."
+		},
+		"title": "Equipos de construcción",
+		"viewTeamOnMap": "Explora equipos en el mapa",
+		"description": [
+			"BuildTheEarth se divide en equipos de construcción, que construyen países o áreas específicas del mundo.",
+			"Cada equipo tiene su propio servidor de Minecraft, donde puedes unirte y comenzar a construir."
+		],
+		"tooltip": {
+			"location": "Una lista de países en los que este equipo construye",
+			"members": "Número de miembros en este equipo"
+		},
+		"memberCount": "{count, plural, =0 {sin miembros} =1 {1 miembro} other {# miembros}}",
+		"ownPage": {
+			"seo": {
+				"notFoundTitle": "Equipo de construcción no encontrado",
+				"notFoundDescription": "El equipo de construcción que estás buscando no existe.",
+				"defaultOgImage": "/opengraph-image.png"
+			},
+			"notFoundFallback": "Equipo de construcción no encontrado.",
+			"showcaseImageAlt": "Imagen de muestra",
+			"overview": "Vista general",
+			"details": "Detalles",
+			"ip": "IP de Minecraft",
+			"discord": "Invitación de Discord",
+			"version": "Versión de Minecraft",
+			"location": "{count, plural, =1 {Ubicación} other {Ubicaciones}}",
+			"moreLocations": "{list}, +{count}",
+			"members": "Miembros",
+			"recentImages": "Imágenes Recientes",
+			"noRecentImages": "{team} no ha compartido imágenes aún.",
+			"apply": "Solicitar unirse",
+			"joinServer": {
+				"label": "Únete al servidor",
+				"step1": [
+					"1. Inicia Minecraft",
+					"Abre el launcher.",
+					"Selecciona <i>Minecraft Java Edition</i> en la barra lateral izquierda.",
+					"Haz clic en el botón verde <launcherButton>PLAY</launcherButton> para iniciar Minecraft.",
+					"Una vez que Minecraft haya iniciado, haz clic en <button>Multiplayer</button> en el menú principal."
+				],
+				"tip": "Para la mejor experiencia, es posible que necesites <link>cambiar la versión de tu juego</link> a <code>{version}</code>.",
+				"step2": [
+					"2. Añade el servidor",
+					"Haz clic en <button>Add Server</button> en la esquina inferior derecha.",
+					"Para <b>Nombre del servidor</b>, ingresa una etiqueta para ti (como <i>{name}</i>).",
+					"Para <b>Dirección del servidor</b>, ingresa <code>{ip}</code> y haz clic en <button>Done</button>.",
+					"Haz clic en el servidor que acabas de agregar en la lista.",
+					"Escribe <code>/bt {slug}</code> y presiona <kbd>ENTER</kbd>."
+				],
+				"done": "<b>¡Listo!</b> Ahora estás en el servidor de Minecraft {name}."
+			},
+			"locationsList": {
+				"label": "Ubicaciones",
+				"description": "{buildTeam} está construyendo en múltiples países. Puedes encontrar la lista completa de países a continuación. Si quieres ver esta lista en un mapa, haz clic en el botón de abajo.",
+				"viewOnMap": "Ver en el Mapa"
+			}
+		}
+	},
+	"faq": {
+		"seo": {
+			"title": "Preguntas frecuentes",
+			"description": "Obtén respuestas a las preguntas más comunes sobre BuildTheEarth, incluyendo unirse a equipos, reglas de construcción y detalles de la comunidad."
+		},
+		"title": "Preguntas frecuentes",
+		"differentLanguageAlert": {
+			"title": "Traducción de Preguntas Frecuentes",
+			"description": "Todas las preguntas enumeradas en esta página están escritas y respondidas en inglés. Si necesitas ayuda para obtener una respuesta, por favor envíanos un mensaje en Discord."
+		}
+	},
+	"contact": {
+		"seo": {
+			"title": "Contacto",
+			"description": "Conecta con BuildTheEarth a través de nuestros canales sociales, contactos del equipo o soporte."
+		},
+		"title": "Contacto",
+		"socialMedia": "Redes sociales",
+		"staffContacts": "Gestión del proytecto",
+		"appeals": {
+			"title": "Apelación de expulsión",
+			"description": "Si quieres apelar tu expulsión de nuestro servidor de Discord, por favor envía un correo electrónico a <mail></mail>. Para enviar una apelación de expulsión, debes incluir tu nombre e ID de Discord, una captura de pantalla de tu mensaje de expulsión y tu razón para apelar. Las apelaciones ilegítimas serán ignoradas."
+		}
+	},
+	"get-started": {
+		"seo": {
+			"title": "Empieza a construir",
+			"description": "Aprende cómo encontrar tu equipo y empezar a construir con BuildTheEarth."
+		},
+		"title": "Empieza a construir",
+		"subtitle": "Únete y comienza a participar en la creación de una réplica de la Tierra a escala 1:1 en Minecraft.",
+		"arrowDown": {
+			"alt": "Desliza hacia abajo para aprender más sobre cómo empezar en el proyecto."
+		},
+		"searchCountries": "Buscar países...",
+		"content": {
+			"text": "BuildTheEarth está organizado en múltiples <b>Equipos de Construcción</b>, cada uno responsable de recrear diferentes regiones del mundo. Los Equipos de Construcción a menudo se enfocan en <b>países o regiones específicas</b>, lo que te permite contribuir a áreas que te apasionan.<br></br><br></br>No hay restricciones sobre a cuáles o cuántos Equipos de Construcción puedes unirte, ¡así que siéntete libre de explorar tantos como quieras!<br></br><br></br>Cada Equipo de Construcción tiene su propio servidor donde puedes colaborar con otros constructores, participar en eventos y obtener apoyo. Debido a esto, no hay un \"proceso de aplicación\" único.<br></br>En cambio, simplemente <b>únete al servidor de Discord</b> del Equipo de Construcción que te interese y sigue sus simples instrucciones para comenzar.<br></br><br></br>¡También puedes unirte a nuestro Servidor Central (Minecraft: <ip>buildtheearth.net</ip>, <discord>Discord</discord>) para obtener ayuda y conocer a otros constructores de todo el mundo!"
+		},
+		"builderNotice": {
+			"builderTitle": "Cuentas para aspirantes a constructores",
+			"builderDescription": "Las cuentas de la plataforma están destinadas exclusivamente a los aspirantes a constructores que desean crear áreas de progreso y construir con un equipo de construcción. No se requiere registro para explorar.",
+			"signUp": "Registrarse como constructor",
+			"logIn": "Iniciar sesión",
+			"visitorTitle": "¿Solo explorando? No se requiere cuenta",
+			"visitorDescription": "¡No necesitas una cuenta para explorar! Descubre nuestro mapa interactivo, explora las creaciones destacadas o únete a nuestros servidores como visitante.",
+			"exploreMap": "Explorar mapa",
+			"visitServers": "Visitar servidores"
+		},
+		"joinServer": {
+			"title": "Construir en {country}",
+			"description": "¡Únete al servidor {name} de Minecraft para ayudar a construir en esta región!<br></br><br></br>¡No olvides unirte a los servidores de Discord con los enlaces de abajo!",
+			"ctaDiscord": "Servidor de Discord de {name}",
+			"ctaHub": "Servidor de Discord Central",
+			"moreInformation": "Más información"
+		},
+		"visitCallout": {
+			"title": "¿Solo quieres explorar?",
+			"description": "Si solo quieres visitar nuestros servidores y ver lo que hemos construido, visita nuestra página para visitantes.",
+			"cta": "Visitar BuildTheEarth"
+		}
+	},
+	"visit": {
+		"seo": {
+			"title": "Visitar BuildTheEarth",
+			"description": "Aprende cómo explorar servidores y visitar construcciones de Minecraft en todo el mundo con BuildTheEarth."
+		},
+		"title": "Visitar BuildTheEarth",
+		"subtitle": "Descubre el increíble progreso realizado por nuestra comunidad global mientras recrean el mundo.",
+		"arrowDown": {
+			"alt": "Desliza hacia abajo para aprender más sobre cómo visitar servidores."
+		},
+		"searchCountries": "Buscar países...",
+		"content": {
+			"text": "Dependiendo del país que quieras visitar, hay múltiples servidores disponibles. Puedes buscar un país en el cuadro inferior.<br></br><br></br>¡También puedes unirte a nuestro Servidor Central (Minecraft: <ip>buildtheearth.net</ip>, <discord>Discord</discord>) en Java Edition para explorar muchas regiones en un solo lugar!<br></br><br></br>De lo contrario, también puedes explorar nuestro progreso revisando la galería o visitando el mapa de progreso.",
+			"ctaGallery": "Ver galería",
+			"ctaMap": "Explorar el mapa"
+		},
+		"joinServer": {
+			"title": "Explorar {country}",
+			"description": "Únete al servidor {name} para explorar las increíbles construcciones de esta región.<br></br><br></br>Si necesitas ayuda para navegar por el servidor, no dudes en contactarnos en Discord",
+			"ctaDiscord": "Unirse al servidor de Discord",
+			"ctaHub": "Servidor de Discord Central",
+			"moreInformation": "Más información"
+		},
+		"buildCallout": {
+			"title": "¿Quieres construir con nosotros?",
+			"description": "Si quieres contribuir y ayudar a recrear el mundo en Minecraft, encuentra tu equipo y comienza a construir.",
+			"cta": "Empezar a construir"
+		}
+	},
+	"outreach": {
+		"seo": {
+			"title": "Alcance y medios",
+			"description": "Lea artículos de los medios, reportes de prensa e historias de alcance sobre BuildTheEarth."
+		},
+		"title": "Alcance",
+		"articles": "Artículos y medios",
+		"contact": {
+			"title": "Consultas de medios",
+			"description": "Para consultas de medios, oportunidades de asociación o cualquier otra pregunta relacionada con el alcance, por favor contáctenos a través de <mail></mail>. ¡Esperamos escuchar de usted! También puede encontrarnos en varias <contact>plataformas de redes sociales</contact>."
+		}
+	},
+	"our-progress": {
+		"title": "Nuestro progreso",
+		"seo": {
+			"title": "Nuestro progreso",
+			"description": "Descubre que ha conseguido BuildTheEarth hasta ahora y hacia dónde nos dirigimos."
+		},
+		"meta": {
+			"title": "Nuestro progreso",
+			"description": "Descubre que ha conseguido BuildTheEarth hasta ahora y hacia dónde nos dirigimos."
+		},
+		"sections": {
+			"achievements": {
+				"title": "Qué hemos conseguido hasta ahora",
+				"description": "Nuestras estadísticas de progreso pueden parecer modestas a primera vista, pero este proyecto nunca fue sobre aumentar a toda velocidad un porcentaje. Trata de una colaboración global, preservar identidades locales y crear un registro duradero de nuestro mundo juntos."
+			},
+			"progress": {
+				"title": "Estimaciones de progreso",
+				"description": "Estas estadísticas muestran nuestro progreso como una fracción de la superficie total de la Tierra, un humilde recordatorio de que la misión prioriza la calidad y nuestra comunidad, no la velocidad."
+			}
+		},
+		"stats": {
+			"builders": {
+				"label": "Constructores",
+				"description": "Personas que colaboran activamente en equipos, enseñan a principiantes y comparten técnicas de construcción desde todas partes del mundo."
+			},
+			"buildings": {
+				"label": "Edificios en seguimiento",
+				"description": "Un registro en crecimiento de estructuras del mundo real recreadas con cuidado, investigación y conocimiento local."
+			},
+			"area": {
+				"label": "Superficie cubierta",
+				"description": "Regiones grandes y pequeñas organizadas en áreas de progreso para que los equipos puedan coordinar el trabajo a través de continentes."
+			}
+		},
+		"cards": {
+			"claimCompletion": {
+				"title": "Áreas de progreso completadas",
+				"description": "{finishedClaims} de {activeClaims} áreas de progreso activas están marcadas como completadas."
+			},
+			"landCoverage": {
+				"title": "Cobertura de la masa terrestre de la Tierra",
+				"description": "{trackedAreaKm2} km² de la superficie terrestre de la Tierra."
+			},
+			"totalCoverage": {
+				"title": "Cobertura total del área de la Tierra",
+				"description": "{trackedAreaKm2} km² de la superficie total de la Tierra."
+			}
+		},
+		"impact": {
+			"title": "Pequeños porcentajes, grandes impactos",
+			"description": "BuldTheEarth no es una carrera por el 100%. Estamos construyendo ciudades con contexto histórico, detalles locales y miles de horas de voluntariado. Incluso un solo barrio bien hecho puede educar, inspirar y conectar a personas de diferentes países."
+		}
+	},
+	"download": {
+		"title": "Descargas del Mundo",
+		"seo": {
+			"title": "Descargas del Mundo",
+			"description": "Descarga mapas de mundos a escala 1:1, esquemáticas y construcciones destacadas de BuildTheEarth en Minecraft."
+		},
+		"patreon": {
+			"title": "Descargas de BuildTheEarth en Patreon",
+			"description": "¿Quieres explorar nuestras construcciones sin conexión en un jugador? Ofrecemos descargas mensuales exclusivas de mundos y esquemáticas de Equipos de Construcción destacados a través de nuestro Patreon. Al apoyar el proyecto en Patreon o Discord, obtendrás acceso instantáneo a nuestro archivo de ciudades, monumentos y regiones descargables mientras nos ayudas a financiar los servidores.",
+			"cta": "Obtener descargas en Patreon",
+			"ctaDiscord": "Unirse vía Discord",
+			"perks": {
+				"downloads": {
+					"title": "Descargas de Mundos",
+					"description": "Obtén acceso a nuevas esquemáticas y descargas de mundos de un Equipo de Construcción destacado cada mes."
+				},
+				"discord": {
+					"title": "Acceso a Discord de Donadores",
+					"description": "Obtén acceso a canales exclusivos de Discord donde puedes interactuar con otros donadores y constructores."
+				}
+			}
+		},
+		"teams": {
+			"title": "Descargas de Equipos de Construcción",
+			"description": "Muchos Equipos de Construcción tienen sus propias descargas regionales, esquemáticas y páginas de Patreon. Como las opciones de descarga dependen del Equipo, consulta la página de cada equipo para obtener más información.",
+			"cta": "Ver Equipos de Construcción"
+		},
+		"build": {
+			"title": "¿Prefieres construir?",
+			"description": "En lugar de solo descargar construcciones terminadas, ¡puedes unirte a un equipo y ayudar a recrear el mundo en Minecraft! Únete a un Equipo de Construcción y comienza a construir tu región favorita."
+		}
+	},
+	"gallery": {
+		"seo": {
+			"title": "Galería de Muestra",
+			"description": "Explora la galería de muestra de BuildTheEarth con construcciones de la comunidad de todo el mundo."
+		}
+	},
+	"blog": {
+		"seo": {
+			"title": "Blog",
+			"description": "Lea noticias sobre BuildTheEarth, actualizaciones e historias de la comunidad global.",
+			"defaultOgImage": "/opengraph-image.png"
+		},
+		"intro": "¿Alguna vez te has preguntado cómo construimos nuestros proyectos, qué sucede destrás de escenas o quieres estar al día sobre nuestro proyecto? !Entonces este es el lugar! Sumérgete en un mundo de creatividad, innovación y espíritu comunitario dónde compartimos historias, actualizaciones e ideas de nuestro viaje para recrear la Tierra en Minecraft.",
+		"latestPosts": "Últimas publicaciones",
+		"thumbnailAlt": "Imagen de miniatura",
+		"publishedOn": "Publicado el día {date}",
+		"defaultAuthor": "BuildTheEarth",
+		"readMore": "Leer más"
+	},
+	"map": {
+		"controls": {
+			"hideLayer": "Ocultar {layer}",
+			"showLayerFull": "Mostrar {layer} (completo)",
+			"showLayerPartial": "Mostrar {layer} (parcial)",
+			"showLayer": "Mostrar {layer}",
+			"toggleLayer": "Alternar capa de {layer}",
+			"layers": {
+				"heatmap": "mapa de calor",
+				"claims": "áreas de progreso"
+			},
+			"zoomIn": "Acercar",
+			"zoomOut": "Alejar",
+			"geolocate": "Mostrar mi ubicación",
+			"enterFullscreen": "Pantalla completa",
+			"exitFullscreen": "Salir de pantalla completa"
+		},
+		"claim": {
+			"size": "Tamaño",
+			"buildings": "Edificios",
+			"buildTeam": "BuildTeam",
+			"owner": "Propietario",
+			"builders": "Constructores",
+			"externallySynced": "El área de progreso se sincroniza externamente. Es posible que falte información",
+			"imageAlt": "Imagen {id} del área de progreso",
+			"close": "Cerrar",
+			"title": "Área de progreso",
+			"unnamed": "Área de progreso sin nombre",
+			"loadError": "No se pudo cargar esta área de progreso.",
+			"retry": "Reintentar",
+			"finished": "Terminada",
+			"inProgress": "En progreso",
+			"synced": "Sincronizada",
+			"created": "Creada",
+			"noOwner": "Sin propietario",
+			"showAll": "Mostrar todos ({count})",
+			"showLess": "Mostrar menos",
+			"moreDetails": "Detalles",
+			"address": "Dirección",
+			"copyLink": "Copiar enlace",
+			"copyCoordinates": "Copiar coordenadas",
+			"openInGoogleMaps": "Abrir en Google Maps",
+			"copiedTitle": "Copiado",
+			"copiedMessage": "Pégalo donde quieras.",
+			"openInOpenStreetMap": "Abrir en OpenStreetMap",
+			"openInAppleMaps": "Abrir en Apple Maps"
+		},
+		"contextMenu": {
+			"noCoordinates": "Sin coordenadas",
+			"copy": "Copiar",
+			"coordinates": "Coordenadas",
+			"blockCoordinates": "Coordenadas de bloque",
+			"chunkCoordinates": "Coordenadas de chunk",
+			"regionFile": "Nombre del archivo de región",
+			"open": "Abrir",
+			"googleMaps": "Google Maps",
+			"bingMaps": "Bing Maps",
+			"openStreetMap": "OpenStreetMap",
+			"googleEarth": "Google Earth Web",
+			"copiedTitle": "Copiado",
+			"copiedMessage": "Pégalo donde quieras."
+		},
+		"chooser": {
+			"title": "Varias áreas de progreso aquí",
+			"unnamed": "Área de progreso sin nombre",
+			"size": "{size} m²"
+		},
+		"seo": {
+			"title": "Mapa de progreso",
+			"description": "Explora las áreas de progreso activas y completadas de BuildTheEarth en el mapa mundial interactivo."
+		},
+		"teams": {
+			"seo": {
+				"title": "Mapa del equipo",
+				"description": "Explora los equipos de BuilTheEarth, encuentra tu región y únete a un servidor de Minecraft para empezar a contribuir."
+			},
+			"tooltip": {
+				"clickToView": "Haz clic para ver el equipo",
+				"clickToViewMultiple": "Haz clic para ver los equipos",
+				"clickForInfo": "Haz clic para más información"
+			},
+			"infoNotice": {
+				"title": "Nota: {country}",
+				"description": "El país o región que has seleccionado no está siendo construido actualmente por ningún equipo. Estamos en el proceso de solucionar esto, pero mientras tanto, si quieres ayudar, considera unirte a un equipo diferente.",
+				"descriptionUs": "Los Estados Unidos está siendo construido por varios equipos de construcción. Si quieres ayudar, considera unirte a uno de los siguientes equipos de construcción que están construyendo en los Estados Unidos:"
+			}
+		}
+	},
+	"attribution": {
+		"translations": {
+			"aki4444": "aki.4444",
+			"thelib03": "thelib03"
+		}
+	},
+	"about-us": {
+		"seo": {
+			"title": "Sobre nosotros",
+			"description": "Explora la historia de BuildTheEarth, nuestros hitos clave y el viaje hasta ahora."
+		},
+		"link": "Más información"
+	}
+}

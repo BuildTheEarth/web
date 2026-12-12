@@ -17,34 +17,46 @@
 												</Badge>
 											)}*/
 
-import { Badge, BadgeProps } from '@mantine/core';
+import { Badge, BadgeProps } from '@mantine/core'
 
-import { applicationStatusToGradient } from '@/util/transformers';
-import { ApplicationStatus } from '@repo/db';
+import { applicationStatusToGradient } from '@/util/transformers'
+
+type ApplicationStatus = 'SEND' | 'REVIEWING' | 'TRIAL' | 'DECLINED' | 'ACCEPTED'
+
+const APPLICATION_STATUS = {
+	SEND: 'SEND',
+	REVIEWING: 'REVIEWING',
+	TRIAL: 'TRIAL',
+	DECLINED: 'DECLINED',
+	ACCEPTED: 'ACCEPTED',
+} as const
 
 export function ApplicationStatusBadge({ status, ...props }: { status: ApplicationStatus } & BadgeProps) {
-	let text = '';
+	let text = ''
 
 	switch (status) {
-		case ApplicationStatus.SEND:
-			text = 'Needs Review';
-			break;
-		case ApplicationStatus.TRIAL:
-			text = 'Trial';
-			break;
-		case ApplicationStatus.DECLINED:
-			text = 'Rejected';
-			break;
-		case ApplicationStatus.ACCEPTED:
-			text = 'Accepted';
-			break;
+		case APPLICATION_STATUS.SEND:
+			text = 'Needs Review'
+			break
+		case APPLICATION_STATUS.REVIEWING:
+			text = 'Reviewing'
+			break
+		case APPLICATION_STATUS.TRIAL:
+			text = 'Trial'
+			break
+		case APPLICATION_STATUS.DECLINED:
+			text = 'Rejected'
+			break
+		case APPLICATION_STATUS.ACCEPTED:
+			text = 'Accepted'
+			break
 		default:
-			text = 'Unknown';
+			text = 'Unknown'
 	}
 
 	return (
 		<Badge {...props} variant="gradient" gradient={applicationStatusToGradient(status)}>
 			{text}
 		</Badge>
-	);
+	)
 }

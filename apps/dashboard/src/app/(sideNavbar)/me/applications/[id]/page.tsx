@@ -1,21 +1,25 @@
-'use server';
+import { Alert, Blockquote, SimpleGrid, Space, Text, Title } from '@mantine/core'
 
-import { Alert, Blockquote, Box, Flex, SimpleGrid, Space, Text, Title } from '@mantine/core';
+import { TextCard } from '@/components/core/card/TextCard'
+import ContentWrapper from '@/components/core/ContentWrapper'
+import ErrorDisplay from '@/components/core/ErrorDisplay'
+import { BuildTeamDisplay } from '@/components/data/BuildTeam'
+import { ApplicationQuestions } from '@/util/application'
+import { getSession } from '@/util/auth'
+import { toHumanDate } from '@/util/date'
+import prisma from '@/util/db'
+import { applicationStatusToAlert } from '@/util/transformers'
+import moment from 'moment'
+import { Metadata } from 'next'
+import Link from 'next/link'
 
-import { TextCard } from '@/components/core/card/TextCard';
-import ErrorDisplay from '@/components/core/ErrorDisplay';
-import { BuildTeamDisplay } from '@/components/data/BuildTeam';
-import { ApplicationQuestions } from '@/util/application';
-import { getSession } from '@/util/auth';
-import { toHumanDate } from '@/util/date';
-import prisma from '@/util/db';
-import { applicationStatusToAlert } from '@/util/transformers';
-import moment from 'moment';
-import Link from 'next/link';
+export const metadata: Metadata = {
+	title: 'Application Details',
+}
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-	const session = await getSession();
-	const id = (await params).id;
+	const session = await getSession()
+	const id = (await params).id
 
 	const application = await prisma.application.findUnique({
 		where: { id, user: { ssoId: session?.user.id } },
@@ -28,12 +32,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 			trial: true,
 			reviewedAt: true,
 		},
-	});
+	})
 
 	const applicationAnswers = await prisma.applicationAnswer.findMany({
 		where: { applicationId: id },
 		include: { question: true },
-	});
+	})
 
 	const successorApplications = await prisma.application.findMany({
 		where: {
@@ -48,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 			status: true,
 			createdAt: true,
 		},
-	});
+	})
 
 	if (!application) {
 		return (
@@ -56,20 +60,17 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 				title="No Application with this ID found..."
 				message="It seems like the Application you wanted to view does not exist or was not submitted by you. If you think this is an error please contact us."
 			/>
-		);
+		)
 	}
-	const alertContent = applicationStatusToAlert(application.status);
+	const alertContent = applicationStatusToAlert(application.status)
 
 	return (
-		<Box mx="md" maw="90vw">
-			<Flex gap="sm" justify="flex-start" align="flex-end" direction="row" wrap="nowrap" mt="xl" mb="md">
-				<Title order={1}>Application {id.split('-')[0]}</Title>
-				<Text c="dimmed" fz="sm">
-					({application.buildteam.name})
-				</Text>
-			</Flex>
-			<SimpleGrid cols={3}>
-				<TextCard isText={false} title="Build Region">
+		<ContentWrapper maw="90vw">
+			<Title order={1} mt="xl" mb="md">
+				Application {id.split('-')[0]}
+			</Title>
+			<SimpleGrid cols={{ base: 1, md: 3 }}>
+				<TextCard isText={false} title="Build Team">
 					<BuildTeamDisplay team={application.buildteam} noAnchor />
 				</TextCard>
 				<TextCard title="Created At" isText>
@@ -91,7 +92,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 					border: `calc(0.0625rem* var(--mantine-scale)) solid var(--mantine-color-${alertContent.color}-outline)`,
 				}}
 				color={alertContent.color}
-				radius="md"
 				title={alertContent.title}
 				icon={<alertContent.icon />}
 				h="100%"
@@ -100,7 +100,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 				<Text>{alertContent.description}</Text>
 				{successorApplications.length > 0 && (
 					<Text mt="sm">
-						We have found a more recent application for this Build Region. You can view it{' '}
+						We have found a more recent application for this Build Team. You can view it{' '}
 						<Link href={`/me/applications/${successorApplications.at(-1)?.id || successorApplications[0].id}`}>
 							here
 						</Link>
@@ -115,7 +115,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 							Your application to {application.buildteam.name} has been <b>declined</b>.{' '}
 							{application.reason ? (
 								<>
-									The Build Region has provided the following <b>reason</b>:
+									The Build Team has provided the following <b>reason</b>:
 								</>
 							) : (
 								<></>
@@ -126,7 +126,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 								{application.reason}
 							</Blockquote>
 						) : (
-							<Text w="100%">Unfortunately, the Build Region did not provide a reason.</Text>
+							<Text w="100%">Unfortunately, the Build Team did not provide a reason.</Text>
 						)}
 					</TextCard>
 					<Space h="md" />
@@ -134,16 +134,16 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 			)}
 
 			<TextCard title="Application Answers">
-				<Text c="dimmed" size="md" mb="lg" maw="60%">
+				<Text c="dimmed" size="md" mb="lg" maw={{ base: '100%', md: '90%', xl: '60%' }}>
 					These are the answers you provided in your application. If you believe there is an error or you would like to
-					provide additional information, please contact the Build Region directly.
+					provide additional information, please contact the Build Team directly.
 				</Text>
 				{applicationAnswers
 					.sort((a: any, b: any) => a.question.sort - b.question.sort)
 					.map((a: any, i: number) => {
-						const d = a.question;
+						const d = a.question
 
-						const Question = ApplicationQuestions[d.type];
+						const Question = ApplicationQuestions[d.type]
 
 						return (
 							<Question
@@ -153,9 +153,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 								readonly={true}
 								value={a.answer}
 							/>
-						);
+						)
 					})}
 			</TextCard>
-		</Box>
-	);
+		</ContentWrapper>
+	)
 }

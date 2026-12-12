@@ -1,16 +1,17 @@
-import { Box, Skeleton, Title } from '@mantine/core';
+import { Skeleton, Title } from '@mantine/core'
 
-import { Protection } from '@/components/Protection';
+import { Protection } from '@/components/Protection'
+import ContentWrapper from '@/components/core/ContentWrapper'
 
 export default function Page() {
 	return (
 		<Protection requiredRole="transfer-team">
-			<Box mx="md" maw="90vw">
+			<ContentWrapper maw="90vw">
 				<Title order={1} mt="xl" mb="md">
-					Transfer and Delete Build Region
+					Transfer and Delete Build Team
 				</Title>
 				<Skeleton height="90vh" width="100%" />
-			</Box>
+			</ContentWrapper>
 		</Protection>
-	);
+	)
 }

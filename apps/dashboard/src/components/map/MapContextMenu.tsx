@@ -1,6 +1,7 @@
+'use client'
 /* eslint-disable react-hooks/exhaustive-deps */
 
-import { MenuDivider, MenuItem, MenuLabel, rem } from '@mantine/core';
+import { MenuDivider, MenuItem, MenuLabel, rem } from '@mantine/core'
 import {
 	IconBrandBing,
 	IconBrandGoogleMaps,
@@ -11,44 +12,44 @@ import {
 	IconPin,
 	IconSquare,
 	IconWorld,
-} from '@tabler/icons-react';
-import { useEffect, useState } from 'react';
-import { ContextMenu, ContextMenuProps } from '../core/ContextMenu';
+} from '@tabler/icons-react'
+import { useEffect, useState } from 'react'
+import { ContextMenu, ContextMenuProps } from '../core/ContextMenu'
 
-import { fromGeoObject } from '@bte-germany/terraconvert';
-import { useClipboard } from '@mantine/hooks';
-import { showNotification } from '@mantine/notifications';
-import Link from 'next/link';
+import { fromGeoObject } from '@bte-germany/terraconvert'
+import { useClipboard } from '@mantine/hooks'
+import { showNotification } from '@mantine/notifications'
+import Link from 'next/link'
 
 interface MapContextMenuProps extends ContextMenuProps {
-	oLat?: number | null;
-	oLng?: number | null;
+	oLat?: number | null
+	oLng?: number | null
 }
 
 export function MapContextMenu({ contextMenuInfo, setContextMenuInfo, oLat, oLng }: MapContextMenuProps) {
-	const clipboard = useClipboard();
-	const [{ lat, lng }, setCoords] = useState({ lat: oLat, lng: oLng });
-	const [data, setData] = useState<any>();
+	const clipboard = useClipboard()
+	const [{ lat, lng }, setCoords] = useState({ lat: oLat, lng: oLng })
+	const [data, setData] = useState<any>()
 
 	const copy = (text: string) => {
-		clipboard.copy(text);
+		clipboard.copy(text)
 		showNotification({
 			title: 'Coordinates copied',
 			color: 'green',
 			autoClose: 1000,
 			message: 'The coordinates have been copied to your clipboard',
 			icon: <IconCopy style={{ width: rem(18), height: rem(18) }} />,
-		});
-	};
+		})
+	}
 
 	useEffect(() => {
-		setCoords({ lat: oLat, lng: oLng });
+		setCoords({ lat: oLat, lng: oLng })
 		if (oLat && oLng) {
 			setData({
 				mc: fromGeoObject(oLat, oLng),
-			});
+			})
 		}
-	}, [contextMenuInfo]);
+	}, [contextMenuInfo])
 
 	return (
 		<ContextMenu contextMenuInfo={contextMenuInfo} setContextMenuInfo={setContextMenuInfo}>
@@ -82,13 +83,15 @@ export function MapContextMenu({ contextMenuInfo, setContextMenuInfo, oLat, oLng
 						disabled={!data.mc}
 						leftSection={<IconFile style={{ width: rem(14), height: rem(14) }} />}
 					>
-						Region File Name
+						Team File Name
 					</MenuItem>
 					<MenuDivider />
 					<MenuLabel>Open</MenuLabel>
 					<MenuItem
 						component={Link}
 						target="_blank"
+						color="cyan"
+						rel="noopener noreferrer"
 						href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
 						disabled={!data.mc}
 						leftSection={<IconBrandGoogleMaps style={{ width: rem(14), height: rem(14) }} />}
@@ -98,6 +101,8 @@ export function MapContextMenu({ contextMenuInfo, setContextMenuInfo, oLat, oLng
 					<MenuItem
 						component={Link}
 						target="_blank"
+						rel="noopener noreferrer"
+						color="cyan"
 						href={`https://bing.com/maps/default.aspx?cp=${lat}~${lng}&lvl=18`}
 						disabled={!data.mc}
 						leftSection={<IconBrandBing style={{ width: rem(14), height: rem(14) }} />}
@@ -107,7 +112,9 @@ export function MapContextMenu({ contextMenuInfo, setContextMenuInfo, oLat, oLng
 					<MenuItem
 						component={Link}
 						target="_blank"
-						href={`http://www.openstreetmap.org/?lat=${lat}&lon=${lng}&zoom=18&layers=M`}
+						rel="noopener noreferrer"
+						color="cyan"
+						href={`https://www.openstreetmap.org/?lat=${lat}&lon=${lng}&zoom=18&layers=M`}
 						disabled={!data.mc}
 						leftSection={<IconMap style={{ width: rem(14), height: rem(14) }} />}
 					>
@@ -116,6 +123,8 @@ export function MapContextMenu({ contextMenuInfo, setContextMenuInfo, oLat, oLng
 					<MenuItem
 						component={Link}
 						target="_blank"
+						rel="noopener noreferrer"
+						color="cyan"
 						href={`https://earth.google.com/web/@${lat},${lng},12400d`}
 						disabled={!data.mc}
 						leftSection={<IconWorld style={{ width: rem(14), height: rem(14) }} />}
@@ -125,5 +134,5 @@ export function MapContextMenu({ contextMenuInfo, setContextMenuInfo, oLat, oLng
 				</>
 			)}
 		</ContextMenu>
-	);
+	)
 }
