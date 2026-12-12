@@ -148,7 +148,7 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 					<Stack gap="xl" style={{ opacity: loading ? 0.6 : 1, transition: 'opacity 0.2s ease' }}>
 						<SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="md">
 							<Stat
-								title="Total Claims"
+								title="Total Progress Areas"
 								icon={IconPolygon}
 								value={formatNumber(data.kpis.totalClaims)}
 								diff={
@@ -198,19 +198,19 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 								title="Active Builders"
 								icon={IconUser}
 								value={formatNumber(data.kpis.totalBuilders)}
-								subtitle="Unique builders with claims in range"
+								subtitle="Unique builders with progress areas in range"
 							/>
 						</SimpleGrid>
 
 						<Grid gap="md" mt={0}>
 							<GridCol span={{ base: 12 }}>
-								<TextCard title="Claim Growth Over Time">
+								<TextCard title="Progress Area Growth Over Time">
 									{data.growthData && data.growthData.length > 0 ? (
 										<LineChart
 											h={300}
 											data={data.growthData}
 											dataKey="date"
-											series={[{ name: 'claims', color: 'blue.6', label: 'Claims Count' }]}
+											series={[{ name: 'claims', color: 'blue.6', label: 'Progress Areas Count' }]}
 											curveType="stepAfter"
 											tickLine="y"
 											withLegend
@@ -225,7 +225,7 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 								</TextCard>
 							</GridCol>
 							<GridCol span={{ base: 6 }}>
-								<TextCard title="Claim Growth Over Time">
+								<TextCard title="Progress Area Growth Over Time">
 									{data.growthData && data.growthData.length > 0 ? (
 										<LineChart
 											h={300}
@@ -246,7 +246,7 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 								</TextCard>
 							</GridCol>
 							<GridCol span={{ base: 6 }}>
-								<TextCard title="Claim Growth Over Time">
+								<TextCard title="Progress Area Growth Over Time">
 									{data.growthData && data.growthData.length > 0 ? (
 										<LineChart
 											h={300}
@@ -271,12 +271,12 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 						<Grid gap="md">
 							{!teamId && data.topTeams && data.topTeams.length > 0 && (
 								<GridCol span={{ base: 12, md: 6 }}>
-									<TextCard title="Top Build Teams by Claims">
+									<TextCard title="Top Build Teams by Progress Areas">
 										<Table verticalSpacing="sm" highlightOnHover>
 											<Table.Thead>
 												<Table.Tr>
 													<Table.Th>Team</Table.Th>
-													<Table.Th style={{ textAlign: 'right' }}>Claims</Table.Th>
+													<Table.Th style={{ textAlign: 'right' }}>Progress Areas</Table.Th>
 													<Table.Th style={{ textAlign: 'right' }}>Buildings</Table.Th>
 													<Table.Th style={{ textAlign: 'right' }}>Area Size</Table.Th>
 												</Table.Tr>
@@ -307,13 +307,13 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 							)}
 
 							<GridCol span={{ base: 12, md: !teamId ? 6 : 12 }}>
-								<TextCard title="Top Builders by Claims">
+								<TextCard title="Top Builders by Progress Areas">
 									{data.topBuilders && data.topBuilders.length > 0 ? (
 										<Table verticalSpacing="sm" highlightOnHover>
 											<Table.Thead>
 												<Table.Tr>
 													<Table.Th>Builder</Table.Th>
-													<Table.Th style={{ textAlign: 'right' }}>Claims Created</Table.Th>
+													<Table.Th style={{ textAlign: 'right' }}>Progress Areas Created</Table.Th>
 													<Table.Th style={{ textAlign: 'right' }}>Buildings Finished</Table.Th>
 													<Table.Th style={{ textAlign: 'right' }}>Total Area</Table.Th>
 												</Table.Tr>
@@ -352,7 +352,7 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 
 							{/* Largest Claims List */}
 							<GridCol span={12}>
-								<TextCard title="Largest Claims by Area">
+								<TextCard title="Largest Progress Areas by Area">
 									{data.topClaims && data.topClaims.length > 0 ? (
 										<Table verticalSpacing="sm" highlightOnHover>
 											<Table.Thead>
@@ -360,7 +360,7 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 													<Table.Th>Name</Table.Th>
 													<Table.Th>Status</Table.Th>
 													<Table.Th style={{ textAlign: 'right' }}>Buildings</Table.Th>
-													<Table.Th style={{ textAlign: 'right' }}>Claim Size</Table.Th>
+													<Table.Th style={{ textAlign: 'right' }}>Progress Area Size</Table.Th>
 													<Table.Th>Builder</Table.Th>
 													<Table.Th>Build Team</Table.Th>
 												</Table.Tr>
@@ -395,7 +395,7 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 										</Table>
 									) : (
 										<Center h={200}>
-											<Text c="dimmed">No claims matching current filters</Text>
+											<Text c="dimmed">No progress areas matching current filters</Text>
 										</Center>
 									)}
 								</TextCard>

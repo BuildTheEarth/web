@@ -141,6 +141,17 @@ const nextConfig: NextConfig = {
 			},
 		]
 	},
+	async redirects() {
+		return [
+			{ source: '/claims/editor', destination: '/areas/editor', permanent: true },
+			{ source: '/am/claims', destination: '/am/areas', permanent: true },
+			{ source: '/am/claims/:id', destination: '/am/areas/:id', permanent: true },
+			{ source: '/me/claims', destination: '/me/areas', permanent: true },
+			{ source: '/me/claims/:id', destination: '/me/areas/:id', permanent: true },
+			{ source: '/team/:slug/claims', destination: '/team/:slug/areas', permanent: true },
+			{ source: '/team/:slug/claims/:id', destination: '/team/:slug/areas/:id', permanent: true },
+		]
+	},
 }
 
 export default nextConfig

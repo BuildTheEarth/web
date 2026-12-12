@@ -235,7 +235,7 @@
 		},
 		"builderNotice": {
 			"builderTitle": "Comptes pour les aspirants constructeurs",
-			"builderDescription": "Les comptes de la plateforme sont exclusivement destinés aux aspirants constructeurs qui souhaitent revendiquer des terrains et construire avec une équipe de construction. L'inscription n'est pas requise pour explorer.",
+			"builderDescription": "Les comptes de la plateforme sont exclusivement destinés aux aspirants constructeurs qui souhaitent créer des zones de progression et construire avec une équipe de construction. L'inscription n'est pas requise pour explorer.",
 			"signUp": "S'inscrire comme constructeur",
 			"logIn": "Se connecter",
 			"visitorTitle": "Vous souhaitez simplement explorer ? Aucun compte requis",
@@ -328,13 +328,13 @@
 			},
 			"area": {
 				"label": "Superficie couverte",
-				"description": "Les régions, grandes ou petites, sont réparties en zones afin que les équipes puissent coordonner leur travail à travers les continents."
+				"description": "Les régions, grandes ou petites, sont réparties en zones de progression afin que les équipes puissent coordonner leur travail à travers les continents."
 			}
 		},
 		"cards": {
 			"claimCompletion": {
-				"title": "Avancement des zones",
-				"description": "{finishedClaims} des {activeClaims} zones actives sont terminées."
+				"title": "Avancement des zones de progression",
+				"description": "{finishedClaims} des {activeClaims} zones de progression actives sont terminées."
 			},
 			"landCoverage": {
 				"title": "Couverture de la masse terrestre",
@@ -410,7 +410,7 @@
 			"toggleLayer": "Basculer la couche {layer}",
 			"layers": {
 				"heatmap": "la carte de chaleur",
-				"claims": "les claims"
+				"claims": "les zones de progression"
 			},
 			"zoomIn": "Zoom avant",
 			"zoomOut": "Zoom arrière",
@@ -424,12 +424,12 @@
 			"buildTeam": "BuildTeam",
 			"owner": "Propriétaire",
 			"builders": "Constructeurs",
-			"externallySynced": "Ce claim est synchronisé en externe. Certaines informations peuvent être indisponibles",
-			"imageAlt": "Image {id} du claim",
+			"externallySynced": "Cette zone de progression est synchronisée en externe. Certaines informations peuvent être indisponibles",
+			"imageAlt": "Image {id} de la zone de progression",
 			"close": "Fermer",
-			"title": "Claim",
-			"unnamed": "Claim sans nom",
-			"loadError": "Impossible de charger ce claim.",
+			"title": "Zone de progression",
+			"unnamed": "Zone de progression sans nom",
+			"loadError": "Impossible de charger cette zone de progression.",
 			"retry": "Réessayer",
 			"finished": "Terminé",
 			"inProgress": "En cours",
@@ -464,13 +464,13 @@
 			"copiedMessage": "Collez-le où vous voulez."
 		},
 		"chooser": {
-			"title": "Plusieurs claims ici",
-			"unnamed": "Claim sans nom",
+			"title": "Plusieurs zones de progression ici",
+			"unnamed": "Zone de progression sans nom",
 			"size": "{size} m²"
 		},
 		"seo": {
-			"title": "Carte du projet",
-			"description": "Découvre les projets BuildTheEarth en cours et achevés sur la carte interactive du monde."
+			"title": "Carte de progression",
+			"description": "Découvre les zones de progression BuildTheEarth en cours et terminées sur la carte interactive du monde."
 		},
 		"teams": {
 			"seo": {
