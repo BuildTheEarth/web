@@ -1,10 +1,9 @@
-'use client';
+'use client'
 
-import { Alert, Box, Button, Checkbox, SimpleGrid, Stepper, Text, Title, rem } from '@mantine/core';
+import { Alert, Box, Button, Checkbox, SimpleGrid, Stepper, Text, Title, rem } from '@mantine/core'
 import {
 	Icon,
 	IconBrandDiscord,
-	IconCalendar,
 	IconExclamationCircle,
 	IconForms,
 	IconMessage,
@@ -16,128 +15,121 @@ import {
 	IconTrash,
 	IconUsers,
 	IconUsersGroup,
-} from '@tabler/icons-react';
-import { ForwardRefExoticComponent, RefAttributes, startTransition, useActionState, useState } from 'react';
+} from '@tabler/icons-react'
+import { ForwardRefExoticComponent, RefAttributes, startTransition, useActionState, useState } from 'react'
 
-import { adminChangeTeamOwner, adminTransferTeam } from '@/actions/buildTeams';
-import { BuildTeamSelect } from '@/components/input/BuildTeamSelect';
-import { UserSelect } from '@/components/input/UserSelect';
-import { CodeHighlight } from '@mantine/code-highlight';
-import { openConfirmModal } from '@mantine/modals';
+import { adminChangeTeamOwner, adminTransferTeam } from '@/actions/buildTeams'
+import { BuildTeamSelect } from '@/components/input/BuildTeamSelect'
+import { UserSelect } from '@/components/input/UserSelect'
+import { CodeHighlight } from '@mantine/code-highlight'
+import { openConfirmModal } from '@mantine/modals'
 
 export function TransferStepper({ id }: { id: string }) {
-	const [activeStep, setActiveStep] = useState(0);
-	const [destinationTeam, setDestinationTeam] = useState<string | null>(null);
-	const [curentState, transferTeamAction, isLoading] = useActionState(adminTransferTeam, {});
+	const [activeStep, setActiveStep] = useState(0)
+	const [destinationTeam, setDestinationTeam] = useState<string | null>(null)
+	const [curentState, transferTeamAction, isLoading] = useActionState(adminTransferTeam, {})
 
 	const steps: {
-		id: string;
-		icon: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>;
-		title: string;
-		description: string;
-		button: string;
+		id: string
+		icon: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>
+		title: string
+		description: string
+		button: string
 	}[] = [
 		{
 			id: 'move-claims',
 			icon: IconPolygon,
-			title: 'Move Claims',
-			description: `Transfer all claims made by this Build Region to the destination Build Region.`,
-			button: 'Claims',
+			title: 'Move Progress Areas',
+			description: `Transfer all progress areas made by this Build Team to the destination Build Team.`,
+			button: 'Progress Areas',
 		},
 		{
 			id: 'move-showcases',
 			icon: IconPhoto,
 			title: 'Move Showcase Images',
-			description: `Transfer all showcase images made by this Build Region to the destination Build Region.`,
+			description: `Transfer all showcase images made by this Build Team to the destination Build Team.`,
 			button: 'Showcase Images',
-		},
-		{
-			id: 'move-calendar',
-			icon: IconCalendar,
-			title: 'Move Calendar Events',
-			description: `Transfer all calendar events made by this Build Region to the destination Build Region.`,
-			button: 'Calendar Events',
 		},
 		{
 			id: 'copy-members',
 			icon: IconUsersGroup,
 			title: 'Add Members',
-			description: `Add all members of this Build Region to the destination Build Region.`,
+			description: `Add all members of this Build Team to the destination Build Team.`,
 			button: 'Members',
 		},
 		{
 			id: 'delete-applications',
 			icon: IconForms,
 			title: 'Delete Applications',
-			description: `Delete all applications to this Build Region.`,
+			description: `Delete all applications to this Build Team.`,
 			button: 'Applications',
 		},
 		{
 			id: 'delete-application-questions',
 			icon: IconQuestionMark,
 			title: 'Delete Application Questions',
-			description: `Delete all application questions of this Build Region.`,
+			description: `Delete all application questions of this Build Team.`,
 			button: 'Application Questions',
 		},
 		{
 			id: 'delete-application-responses',
 			icon: IconMessage,
 			title: 'Delete Application Response Templates',
-			description: `Delete all application response templates of this Build Region.`,
+			description: `Delete all application response templates of this Build Team.`,
 			button: 'Application Response Templates',
 		},
 		{
 			id: 'delete-socials',
 			icon: IconBrandDiscord,
 			title: 'Delete Socials',
-			description: `Delete all socials of this Build Region.`,
+			description: `Delete all socials of this Build Team.`,
 			button: 'Socials',
 		},
 		{
 			id: 'delete-permissions',
 			icon: IconUsers,
 			title: 'Remove Managers',
-			description: `Remove all users with special permissions from this Build Region.`,
+			description: `Remove all users with special permissions from this Build Team.`,
 			button: 'Managers',
 		},
 		{
 			id: 'remove-members',
 			icon: IconUsersGroup,
 			title: 'Remove Members',
-			description: `Remove all users from this Build Region.`,
+			description: `Remove all users from this Build Team.`,
 			button: 'Members',
 		},
 		{
 			id: 'delete-team',
 			icon: IconTrash,
-			title: 'Delete Build Region',
-			description: `Delete this Build Region.`,
-			button: 'Build Region',
+			title: 'Delete Build Team',
+			description: `Delete this Build Team.`,
+			button: 'Build Team',
 		},
 		{
 			id: 'reload-data',
 			icon: IconReload,
 			title: 'Refresh Data',
-			description: `Refreshes all data on the destination Build Region.`,
+			description: `Refreshes all data on the destination Build Team.`,
 			button: 'Reload & Finish',
 		},
-	];
+	]
 
 	return (
-		<SimpleGrid cols={2} spacing={'md'}>
-			<Box maw="80%">
+		<SimpleGrid cols={{ base: 1, lg: 2 }} spacing={'md'}>
+			<Box maw={{ base: '100%', md: '80%' }}>
 				<Alert title="Warning" color="red" mb="md" icon={<IconExclamationCircle />}>
 					Actions performed on this page are irreversible and cause heavy data mutations. Please be careful of what you
-					are doing here. You will need to confirm every action. To get started, select the destination Build Region you
-					want to transfer some of the data (Showcase Images, Claims, Members, Calendar Events) to below.
+					are doing here. You will need to confirm every action. To get started, select the destination Build Team you
+					want to transfer some of the data (Showcase Images, Progress Areas, Members) to below.
 				</Alert>
 
 				<BuildTeamSelect
 					value={destinationTeam}
 					onChange={setDestinationTeam}
 					searchable
-					label="Destination Build Region"
-					description="Select the Build Region you want to transfer the data to."
+					label="Destination Build Team"
+					description="Select the Build Team you want to transfer the data to."
 				/>
 				<Button
 					mt="xl"
@@ -158,13 +150,13 @@ export function TransferStepper({ id }: { id: string }) {
 							),
 							labels: { confirm: 'Confirm', cancel: 'Cancel' },
 							onConfirm: () => {
-								if (!destinationTeam) return;
+								if (!destinationTeam) return
 
 								startTransition(() => {
-									transferTeamAction({ id, destinationId: destinationTeam, step: steps[activeStep].id });
-								});
+									transferTeamAction({ id, destinationId: destinationTeam, step: steps[activeStep].id })
+								})
 
-								setActiveStep(activeStep + 1);
+								setActiveStep(activeStep + 1)
 							},
 						})
 					}
@@ -200,26 +192,26 @@ export function TransferStepper({ id }: { id: string }) {
 				</Stepper>
 			</Box>
 		</SimpleGrid>
-	);
+	)
 }
 
 export function ChangeOwner({ id }: { id: string }) {
-	const [newOwner, setNewOwner] = useState<string | null>(null);
-	const [grantNewPermissions, setGrantNewPermissions] = useState(false);
-	const [removeOldPermissions, setRemoveOldPermissions] = useState(false);
+	const [newOwner, setNewOwner] = useState<string | null>(null)
+	const [grantNewPermissions, setGrantNewPermissions] = useState(false)
+	const [removeOldPermissions, setRemoveOldPermissions] = useState(false)
 
 	const [curentState, changeOwnerAction, isLoading] = useActionState(adminChangeTeamOwner, {
 		status: 'pending',
 		error: '',
-	});
+	})
 
 	return (
-		<Box maw="40%">
+		<Box maw={{ base: '100%', sm: '80%', md: '60%', xl: '40%' }}>
 			<Alert title="Warning" color="red" mb="md" icon={<IconExclamationCircle />}>
 				Actions performed on this page cause heavy data mutations. Please be careful of what you are doing here. Please
-				let the old and new owners know about the transfer of the Build Region.
+				let the old and new owners know about the transfer of the Build Team.
 			</Alert>
-			<UserSelect label="New Owner" onChange={setNewOwner} />
+			<UserSelect label="New Owner" onChange={(u) => setNewOwner(u?.id || null)} />
 			<Checkbox
 				label="Grant all permissions to new owner"
 				mt="md"
@@ -244,10 +236,10 @@ export function ChangeOwner({ id }: { id: string }) {
 						children: <Text size="sm">Are you sure you want to perform this action?</Text>,
 						labels: { confirm: 'Confirm', cancel: 'Cancel' },
 						onConfirm: () => {
-							if (!newOwner) return;
+							if (!newOwner) return
 							startTransition(() => {
-								changeOwnerAction({ id, newOwnerId: newOwner, grantNewPermissions, removeOldPermissions });
-							});
+								changeOwnerAction({ id, newOwnerId: newOwner, grantNewPermissions, removeOldPermissions })
+							})
 						},
 					})
 				}
@@ -259,5 +251,5 @@ export function ChangeOwner({ id }: { id: string }) {
 			</Text>
 			<CodeHighlight code={JSON.stringify(curentState, null, 2)} language="json" mb="md"></CodeHighlight>
 		</Box>
-	);
+	)
 }

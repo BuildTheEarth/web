@@ -1,13 +1,13 @@
-'use client';
+'use client'
 
-import { ActionIcon, TextInput } from '@mantine/core';
-import { IconExternalLink, IconLink } from '@tabler/icons-react';
+import { ActionIcon, TextInput } from '@mantine/core'
+import { IconExternalLink, IconLink } from '@tabler/icons-react'
 
-import { ApplicationQuestion } from '@/util/application';
-import Link from 'next/link';
+import { ApplicationQuestion } from '@/util/application'
+import Link from 'next/link'
 
 export interface UrlQuestionProps extends ApplicationQuestion {
-	additionalData: {};
+	additionalData: {}
 }
 
 function validation(props: UrlQuestionProps): (value: string) => void {
@@ -16,8 +16,8 @@ function validation(props: UrlQuestionProps): (value: string) => void {
 			value,
 		)
 			? false
-			: 'Not a valid URL';
-	};
+			: 'Not a valid URL'
+	}
 }
 
 const UrlQuestion = (props: UrlQuestionProps) => {
@@ -27,6 +27,7 @@ const UrlQuestion = (props: UrlQuestionProps) => {
 			description={props.subtitle}
 			placeholder={props.placeholder}
 			label={props.title}
+			name={props.id}
 			style={props.style}
 			onChange={(e) => props.onChange && props.onChange(e.target.value)}
 			error={props.error}
@@ -40,14 +41,15 @@ const UrlQuestion = (props: UrlQuestionProps) => {
 					</ActionIcon>
 				)
 			}
+			id={props.id}
 		/>
-	);
-};
+	)
+}
 
-const EditQuestion: any = undefined;
+const EditQuestion: any = undefined
 
-UrlQuestion.edit = EditQuestion;
-UrlQuestion.mockdata = {};
-UrlQuestion.validation = validation;
-UrlQuestion.icon = IconLink;
-export default UrlQuestion;
+UrlQuestion.edit = EditQuestion
+UrlQuestion.mockdata = {}
+UrlQuestion.validation = validation
+UrlQuestion.icon = IconLink
+export default UrlQuestion

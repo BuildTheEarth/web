@@ -1,10 +1,22 @@
 generator client {
+  provider = "prisma-client" // (or "prisma-client-js") 
+  output   = "../src/generated/prisma"
+
+  // Optional
+  engineType             = "client"
+  runtime                = "nodejs"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+generator client-js {
   provider = "prisma-client-js"
+  url      = env("DATABASE_URL")
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -13,8 +25,10 @@ model User {
   discordId         String?
   avatar            String?
   username          String?
-  minecraft         String?
-  reviewed          Application[]            @relation("reviewer")
+  minecraft             String?
+  onboardingCompletedAt DateTime?
+  onboardingDismissed   Boolean                  @default(false)
+  reviewed              Application[]            @relation("reviewer")
   applications      Application[]            @relation("user")
   createdBuildTeams BuildTeam[]              @relation("creator")
   claims            Claim[]                  @relation("owner")
@@ -47,6 +61,7 @@ model BuildTeam {
   webhook              String?
   allowApplications    Boolean?                      @default(true)
   color                String                        @default("#1098AD")
+  supportsBedrock      Boolean?                      @default(false)
   Application          Application[]
   applicationQuestions ApplicationQuestion[]         @relation("applicationQuestions")
   creator              User                          @relation("creator", fields: [creatorId], references: [id])
@@ -55,7 +70,6 @@ model BuildTeam {
   socials              Social[]                      @relation("socials")
   UserPermission       UserPermission[]
   members              User[]                        @relation("members")
-  CalendarEvent        CalendarEvent[]
   responseTemplate     ApplicationResponseTemplate[]
 }
 
@@ -206,18 +220,6 @@ model Upload {
   claimId   String?
 }
 
-model CalendarEvent {
-  id          String     @id @default(uuid())
-  name        String
-  description String?
-  city        String?
-  country     String?
-  start       DateTime
-  end         DateTime
-  discordLink String?
-  buildTeam   BuildTeam? @relation(fields: [buildTeamId], references: [id])
-  buildTeamId String?
-}
 
 model JsonStore {
   id   String @id @default(uuid())

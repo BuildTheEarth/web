@@ -1,9 +1,11 @@
-import { createTheme } from '@mantine/core';
+import { createTheme } from '@mantine/core'
 
 /**
  * Main Mantine Theme of the Website
  */
 export const theme = createTheme({
+	defaultRadius: 'sm',
+	fontWeights: { medium: '500' },
 	fontFamily:
 		'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif',
 	breakpoints: {
@@ -57,4 +59,4 @@ export const theme = createTheme({
 
 	// autoContrast: true,
 	// luminanceThreshold: 0.33,
-});
+})

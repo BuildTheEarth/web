@@ -1,13 +1,13 @@
-'use client';
+'use client'
 
-import { ActionIcon, Code, Group } from '@mantine/core';
+import { ActionIcon, Code, Group } from '@mantine/core'
 
-import Anchor from '@/components/core/Anchor';
-import { Contact } from '@repo/db';
-import { IconExternalLink } from '@tabler/icons-react';
-import { DataTable } from 'mantine-datatable';
-import Link from 'next/link';
-import { EditContactButton } from './interactivity';
+import Anchor from '@/components/core/Anchor'
+import type { Contact } from '@repo/db'
+import { IconExternalLink } from '@tabler/icons-react'
+import { DataTable } from 'mantine-datatable'
+import Link from 'next/link'
+import { EditContactButton } from './interactivity'
 
 export default function ContactsDatatable({ contacts, canEdit }: { contacts: Contact[]; canEdit?: boolean }) {
 	return (
@@ -21,8 +21,15 @@ export default function ContactsDatatable({ contacts, canEdit }: { contacts: Con
 				},
 				{ accessor: 'name' },
 				{ accessor: 'role' },
-				{ accessor: 'email', render: ({ email }) => <Anchor href={`mailto:${email}`}>{email}</Anchor> },
-				{ accessor: 'discord' },
+				{
+					accessor: 'email',
+					visibleMediaQuery: '(min-width: 64em)', // md
+					render: ({ email }) => <Anchor href={`mailto:${email}`}>{email}</Anchor>,
+				},
+				{
+					accessor: 'discord',
+					visibleMediaQuery: '(min-width: 64em)', // md
+				},
 				{
 					accessor: '',
 					title: '',
@@ -34,7 +41,7 @@ export default function ContactsDatatable({ contacts, canEdit }: { contacts: Con
 								size="sm"
 								variant="subtle"
 								color="cyan"
-								aria-label="View Question on Website"
+								aria-label="Open on Website"
 								component={Link}
 								href={`https://buildtheearth.net/contact#:~:text=${encodeURIComponent(contact.name)}`}
 								target="_blank"
@@ -48,5 +55,5 @@ export default function ContactsDatatable({ contacts, canEdit }: { contacts: Con
 			]}
 			records={contacts}
 		/>
-	);
+	)
 }

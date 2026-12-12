@@ -10,22 +10,22 @@
 	"main": "dist/index.js",
 	"types": "dist/index.d.ts",
 	"scripts": {
-		"generate:db": "prisma generate",
-		"migrate:db": "prisma migrate deploy",
-		"studio:db": "prisma studio",
-		"pull:db": "prisma db pull",
-		"up": "docker compose up -d",
-		"wait": "docker compose up wait-for-postgres",
+		"db:generate": "prisma generate",
+		"db:migrate": "prisma migrate",
+		"db:studio": "prisma studio",
+		"db:pull": "prisma db pull",
 		"env:copy": "cp .env.example .env",
-		"build": "tsc"
+		"build": "tsc -p tsconfig.build.json && node -e \"require('fs').writeFileSync('dist/package.json', '{\\\"type\\\":\\\"module\\\"}')\"",
+		"up": "docker compose up -d",
+		"wait": "docker compose up wait-for-postgres"
 	},
 	"dependencies": {
-		"@prisma/client": "5.21.1",
+		"@prisma/client": "^7.3.0",
 		"@repo/typescript-config": "*"
 	},
 	"devDependencies": {
-		"prisma": "5.21.1",
-		"typescript": "^5.6.3"
+		"prisma": "^7.3.0",
+		"typescript": "^5.8.3"
 	},
 	"exports": {
 		"types": "./src/index.ts",

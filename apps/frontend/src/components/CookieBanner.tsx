@@ -1,67 +1,36 @@
-import { Button, CloseButton, Group, Paper, Text } from '@mantine/core';
-import { AnimatePresence } from 'motion/react';
-import { useEffect, useState } from 'react';
+'use client'
 
-import { hasCookie } from 'cookies-next';
-import classes from '../styles/components/CookieBanner.module.css';
-import { MotionDiv } from './Motion';
+import { Button, CloseButton, Group, Paper, Text } from '@mantine/core'
+import classes from '@/styles/CookieBanner.module.css'
+import { useTranslations } from 'next-intl'
 
-export default function CookieBanner() {
-	const [showing, setShowing] = useState(false);
+interface CookieBannerProps {
+	onAccept: () => void
+	onDecline: () => void
+}
 
-	useEffect(() => {
-		setShowing(!hasCookie('mtm_cookie_consent'));
-	}, []);
-
-	const handleAcceptAll = () => {
-		//@ts-ignore
-		window._paq = window._paq || [];
-		//@ts-ignore
-		window._paq.push(['rememberCookieConsentGiven']);
-		setShowing(false);
-	};
-	const handleAcceptEssential = () => {
-		setShowing(false);
-	};
+export default function CookieBanner({ onAccept, onDecline }: CookieBannerProps) {
+	const t = useTranslations('common.cookieBanner')
 
 	return (
-		<AnimatePresence>
-			{showing && (
-				<MotionDiv
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					transition={{ delay: 0, duration: 0.4 }}
-					exit={{ opacity: 0 }}
-					className={classes.container}
-				>
-					<Paper withBorder p="lg" radius="md" shadow="md" className={classes.container}>
-						<Group justify="space-between" mb="xs">
-							<Text fz="md" fw={500}>
-								Allow cookies
-							</Text>
-							<CloseButton
-								mr={-9}
-								mt={-9}
-								size="sm"
-								onClick={() => setShowing(false)}
-								aria-label="Close Cookie Banner"
-							/>
-						</Group>
-						<Text c="dimmed" fz="xs">
-							On our website, we use cookies. You can opt to allow only essential cookies, such as authentication
-							cookies, or opt to include analytics cookies as well, enabling us to enhance your website experience.
-						</Text>
-						<Group justify="flex-end" mt="md">
-							<Button variant="outline" size="sm" onClick={handleAcceptEssential}>
-								Accept essential
-							</Button>
-							<Button variant="outline" size="sm" onClick={handleAcceptAll}>
-								Accept all
-							</Button>
-						</Group>
-					</Paper>
-				</MotionDiv>
-			)}
-		</AnimatePresence>
-	);
+		<Paper withBorder p="lg" shadow="md" className={classes.banner}>
+			<Group justify="space-between" mb="xs">
+				<Text fz="md" fw={500}>
+					{t('title')}
+				</Text>
+				<CloseButton mr={-9} mt={-9} onClick={onDecline} aria-label="Close cookie banner" />
+			</Group>
+			<Text c="dimmed" fz="xs">
+				{t('description')}
+			</Text>
+			<Group justify="flex-end" mt="md">
+				<Button variant="default" size="xs" onClick={onDecline}>
+					{t('decline')}
+				</Button>
+				<Button variant="outline" size="xs" onClick={onAccept}>
+					{t('accept')}
+				</Button>
+			</Group>
+		</Paper>
+	)
 }

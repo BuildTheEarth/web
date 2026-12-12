@@ -1,18 +1,22 @@
-import { Box, Title } from '@mantine/core';
+import { Title } from '@mantine/core'
 
-import { adminCheckUpload, adminDeleteUpload } from '@/actions/uploads';
-import { Protection } from '@/components/Protection';
-import prisma from '@/util/db';
-import UploadsDatatable from './datatable';
+import { adminCheckUpload, adminDeleteUpload } from '@/actions/uploads'
+import ContentWrapper from '@/components/core/ContentWrapper'
+import { Protection } from '@/components/Protection'
+import prisma from '@/util/db'
+import { Metadata } from 'next'
+import UploadsDatatable from './datatable'
 
-export default async function Page({
-	searchParams,
-}: {
-	searchParams: Promise<{ page: string | undefined; query: string | undefined }>;
-}) {
-	const page = (await searchParams).page;
-	const searchQuery = (await searchParams).query;
-	const uploadCount = await prisma.upload.count({});
+export const metadata: Metadata = {
+	title: 'Check Uploads',
+}
+export default async function Page({ searchParams }: { searchParams: Promise<{ page?: string; query?: string }> }) {
+	const page = (await searchParams).page
+	const uploadCount = await prisma.upload.count({
+		where: {
+			checked: false,
+		},
+	})
 	const uploads = await prisma.upload.findMany({
 		take: 50,
 		skip: (Number(page || '1') - 1) * 50,
@@ -27,12 +31,13 @@ export default async function Page({
 			height: true,
 			width: true,
 			name: true,
+			checked: true,
 		},
-	});
+	})
 
 	return (
 		<Protection requiredRole="review-uploads">
-			<Box mx="md" maw="90vw">
+			<ContentWrapper maw="90vw">
 				<Title order={1} mt="xl" mb="md">
 					Check Image Uploads
 				</Title>
@@ -42,7 +47,7 @@ export default async function Page({
 					onCheckAction={adminCheckUpload}
 					onDeleteAction={adminDeleteUpload}
 				/>
-			</Box>
+			</ContentWrapper>
 		</Protection>
-	);
+	)
 }

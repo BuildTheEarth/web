@@ -1,0 +1,493 @@
+{
+	"seo": {
+		"locale_long": "zh_TW",
+		"locale_short": "zh",
+		"locale_name": "中文",
+		"site_name": "BuildTheEarth",
+		"description": "在 Minecraft 中建造地球 - 加入全球最大的社群專案，在電玩遊戲 Minecraft 中重現我們的星球。",
+		"title": {
+			"template": "%s | BuildTheEarth",
+			"default": "在 Minecraft 中 1:1 建造地球 | BuildTheEarth"
+		},
+		"keywords": ["BuildTheEarth", "Minecraft", "BTE", "社群", "地球", "地圖", "Minecraft", "伺服器", "1:1", "全球"],
+		"og": {
+			"title": "BuildTheEarth",
+			"subtitle": "在 Minecraft 中重建地球"
+		}
+	},
+	"common": {
+		"pagination": {
+			"page": "第 {page} 頁",
+			"first": "首頁",
+			"last": "末頁",
+			"next": "下一頁",
+			"previous": "上一頁"
+		},
+		"search": {
+			"placeholder": "搜尋..."
+		},
+		"footer": {
+			"copyright": "© {year} BuildTheEarth"
+		},
+		"header": {
+			"cta": "開始使用",
+			"visit": "參觀",
+			"dashboard": "儀表板",
+			"account": "帳號",
+			"login": "登入",
+			"signup": "註冊",
+			"toggleNavigation": "切換導覽連結"
+		},
+		"links": {
+			"faq": "問答",
+			"download": "下載",
+			"teams": "團隊",
+			"contact": "聯繫",
+			"status": "狀態",
+			"gallery": "畫廊",
+			"map": "地圖",
+			"discord": "Discord"
+		},
+		"cookieBanner": {
+			"title": "Cookie 設定",
+			"description": "我們使用 Umami 收集匿名使用數據以改善我們的網站。您可以選擇接受或拒絕使用 Cookie。",
+			"accept": "接受",
+			"decline": "拒絕"
+		}
+	},
+	"home": {
+		"seo": {
+			"title": "在 Minecraft 中建造地球",
+			"description": "加入並協助 BuildTheEarth 以 1:1 的比例在 Minecraft 中重現這顆星球。"
+		},
+		"landing": {
+			"image": {
+				"alt": "法國城市的圓環，背景圖片"
+			},
+			"title": "在 Minecraft 中建造地球",
+			"cta": {
+				"label": "加入我們！",
+				"alt": "加入 BuildTheEarth 社群"
+			},
+			"arrowDown": {
+				"alt": "向下捲動以了解更多"
+			}
+		},
+		"whoWeAre": {
+			"title": "我們是誰",
+			"description": "BuildTheEarth 是一項社群專案，旨在電腦遊戲 Minecraft 中以 1:1 的比例完整重現地球上的每一棟建築，打造一個完整的虛擬世界。這個虛擬世界展示了我們星球上多元的文化與生活空間，並見證了人類攜手合作時所能實現的成就。我們與來自世界各地的建築師聯繫、分享並相互學習，以前所未有的方式探索地球。加入我們的全球社群，共同為這個世界注入生命力！",
+			"cta": "閱讀更多",
+			"ctaDiscord": "加入 Discord"
+		},
+		"whatWeHaveDone": {
+			"title": "我們的成果",
+			"buildings": "建築數量",
+			"area": "重現面積",
+			"users": "建築師"
+		},
+		"globalCommunity": {
+			"title": "我們的全球社群",
+			"description": "BuildTheEarth 由全球各地的區域建築團隊驅動，各團隊管理特定國家與地區的伺服器。許多建築師都是從重建自己的家園、學校或社區開始，進而建造大型地標。無須任何經驗 - 我們熱情的社群將為您提供教學、工具與指導，協助您逐步成長。",
+			"cta": "開始建設"
+		},
+		"explore": {
+			"title": "探索地球",
+			"description": "BuildTheEarth 的所有伺服器皆免費開放供訪客參觀。親身探索細緻重現的標誌性地標、繁華都市與自然景觀。您可以直接連線至各區域團隊伺服器，或在 Minecraft: Java 版加入中央中樞 buildtheearth.net 穿梭於各大精選建築之間。",
+			"cta": "探索伺服器"
+		},
+		"howToHelp": {
+			"title": "如何加入建設",
+			"description": "開始建設非常簡單。找到您想建設地區的建築團隊並加入其 Discord 伺服器。各團隊都設有簡單的新人流程，讓您熟悉縮放與投影工具。經驗豐富的建築師隨時會在 Discord 上為您解答問題並提供反饋。",
+			"step1": "尋找您的團隊",
+			"step2": "加入伺服器與 Discord",
+			"step3": "建造您的第一座建築"
+		},
+		"gallery": {
+			"subtitle": "我們迄今為止的旅程",
+			"alt": "BuildTheEarth 的作品展示畫廊",
+			"cta": "探索畫廊"
+		},
+		"mediaList": {
+			"title": "媒體報導",
+			"cta": "繼續閱讀",
+			"mainCta": "查看所有文章"
+		}
+	},
+	"notfound": {
+		"title": "找不到...",
+		"description": "您嘗試開啟的頁面不存在。您可能打錯網址，或者該頁面已移至其他網址。",
+		"cta": "返回"
+	},
+	"error": {
+		"title": "發生錯誤",
+		"description": "載入此頁面時發生未預期的錯誤，請稍後再試。"
+	},
+	"teams": {
+		"seo": {
+			"title": "建築團隊",
+			"description": "探索 BuildTheEarth 團隊，尋找您的地區，並加入 Minecraft 伺服器開始貢獻。"
+		},
+		"title": "建築團隊",
+		"description": [
+			"BuildTheEarth 被劃分為多個子團隊，分別建造世界上特定的國家或地區。",
+			"每個團隊都有各自的 Minecraft 伺服器，您可以加入並開始建造。"
+		],
+		"viewTeamOnMap": "在地圖上探索團隊",
+		"tooltip": {
+			"location": "該團隊建設的國家列表",
+			"members": "該團隊的成員數量"
+		},
+		"memberCount": "{count, plural, =0 {沒有成員} =1 {1 位成員} other {# 位成員}}",
+		"ownPage": {
+			"seo": {
+				"notFoundTitle": "找不到建築團隊",
+				"notFoundDescription": "您正在尋找的建築團隊不存在。",
+				"defaultOgImage": "/opengraph-image.png"
+			},
+			"notFoundFallback": "找不到建築團隊。",
+			"showcaseImageAlt": "展示圖片",
+			"overview": "簡介",
+			"details": "詳情",
+			"ip": "Minecraft IP",
+			"discord": "Discord 邀請",
+			"version": "Minecraft 版本",
+			"location": "{count, plural, =1 {個地點} other {個地點}}",
+			"moreLocations": "{list}, +{count}",
+			"members": "成員",
+			"recentImages": "最新圖片",
+			"noRecentImages": "{team} 尚未上傳任何圖片。",
+			"apply": "申請加入",
+			"joinServer": {
+				"label": "加入伺服器",
+				"step1": [
+					"1. 啟動 Minecraft",
+					"開啟啟動器。",
+					"在左側邊欄選擇 <i>Minecraft Java 版</i>。",
+					"點擊綠色的 <launcherButton>開始遊玩</launcherButton> 按鈕來啟動 Minecraft。",
+					"Minecraft 啟動後，在主選單上點擊 <button>多人遊戲</button>。"
+				],
+				"tip": "為了獲得最佳體驗，您可能需要將<link>您的遊戲版本更改為</link> <code>{version}</code>。",
+				"step2": [
+					"2. 新增伺服器",
+					"點擊右下角的 <button>新增伺服器</button>。",
+					"在 <b>伺服器名稱</b> 輸入一個給自己看的標籤（例如 <i>{name}</i>）。",
+					"在 <b>伺服器位址</b> 輸入 <code>{ip}</code> 並點擊 <button>完成</button>。",
+					"點擊列表中您剛剛新增的伺服器。",
+					"輸入 <code>/bt {slug}</code> 並按下 <kbd>ENTER</kbd>。"
+				],
+				"done": "<b>完成！</b> 您現在已在 {name} 的 Minecraft 伺服器上了。"
+			},
+			"locationsList": {
+				"label": "地點",
+				"description": "{buildTeam} 正在多個國家進行建設。您可以在下方找到完整的國家列表。如果您想在地圖上查看此列表，請點擊下方按鈕。",
+				"viewOnMap": "在地圖上查看"
+			}
+		}
+	},
+	"faq": {
+		"seo": {
+			"title": "常見問題",
+			"description": "獲得有關 BuildTheEarth 常見問題的解答，包括加入團隊、建築規則和社群詳情。"
+		},
+		"title": "常見問題",
+		"differentLanguageAlert": {
+			"title": "常見問題翻譯",
+			"description": "本頁列出的所有問題均以英文撰寫和回答。如果您需要獲得解答的協助，請在 Discord 上傳送訊息給我們。"
+		}
+	},
+	"contact": {
+		"seo": {
+			"title": "聯絡我們",
+			"description": "聯絡 BuildTheEarth 的社群管道、工作人員聯絡方式或申訴支援。"
+		},
+		"title": "聯絡我們",
+		"socialMedia": "社群媒體",
+		"staffContacts": "專案管理",
+		"appeals": {
+			"title": "停權申訴",
+			"description": "如果您希望對您在我們 Discord 伺服器上的停權提出申訴，請傳送電子郵件至 <mail></mail>。為了提交停權申訴，您必須包含您的 Discord 名稱和 ID、停權訊息的截圖以及您的申訴理由。不合理的申訴將被忽略。"
+		}
+	},
+	"get-started": {
+		"seo": {
+			"title": "開始建設",
+			"description": "了解如何尋找您的團隊，並開始在 BuildTheEarth 進行建設。"
+		},
+		"title": "開始建設",
+		"subtitle": "加入我們並為創作獻身，在 Minecraft 中以 1:1 的比例再現地球。",
+		"arrowDown": {
+			"alt": "向下捲動以了解更多關於如何開始的資訊"
+		},
+		"searchCountries": "搜尋國家...",
+		"content": {
+			"text": "BuildTheEarth 由多個<b>建築團隊</b>組成，每個團隊負責重現世界的不同地區。建築團隊通常專注於特定的<b>國家或大陸</b>，您能夠為您熱愛的地區做出貢獻。<br></br><br></br>沒有限制您可以加入哪個或多少個建築團隊，因此請隨意探索！<br></br><br></br>每個建築團隊都有各自的伺服器，讓您可以與其他建築師合作、參與活動並獲得支援。因此，並沒有單一的「申請流程」。<br></br>而是需要加入您感興趣的建築團隊的<b> Discord 伺服器</b>，依照他們的指示即可輕鬆開始。<br></br><br></br>您也可以加入我們的中樞伺服器 (Minecraft: <ip>buildtheearth.net</ip>, <discord>Discord</discord>) 以獲得協助並結識來自世界各地的其他建築師！"
+		},
+		"builderNotice": {
+			"builderTitle": "建築師專用帳號",
+			"builderDescription": "平台帳號專為希望認領地塊並加入建築團隊的建築師設計。純粹探索與參觀無需註冊。",
+			"signUp": "註冊為建築師",
+			"logIn": "登入",
+			"visitorTitle": "僅想參觀？無需帳號",
+			"visitorDescription": "您無需帳號即可自由探索！瀏覽我們的互動地圖、欣賞精選建築，或以訪客身分加入伺服器。",
+			"exploreMap": "探索地圖",
+			"visitServers": "參觀伺服器"
+		},
+		"joinServer": {
+			"title": "在 {country} 建設",
+			"description": "加入 {name} Minecraft 伺服器來協助建設這個地區！<br></br><br></br>別忘了透過下方的連結加入 Discord 伺服器！",
+			"ctaDiscord": "{name} Discord 伺服器",
+			"ctaHub": "中樞 Discord 伺服器",
+			"moreInformation": "更多資訊"
+		},
+		"visitCallout": {
+			"title": "只想參觀探索？",
+			"description": "如果您只想參觀我們的伺服器並欣賞我們的成果，請造訪我們的參觀頁面。",
+			"cta": "參觀 BuildTheEarth"
+		}
+	},
+	"visit": {
+		"seo": {
+			"title": "參觀 BuildTheEarth",
+			"description": "了解如何探索 Minecraft 伺服器並參觀全球 1:1 比例的建築。"
+		},
+		"title": "參觀 BuildTheEarth",
+		"subtitle": "瀏覽我們的全球社群在重現世界時所取得的令人難以置信的進展。",
+		"arrowDown": {
+			"alt": "向下捲動以了解更多關於參觀伺服器的資訊"
+		},
+		"searchCountries": "搜尋國家...",
+		"content": {
+			"text": "根據您想參觀的國家，有多個伺服器可供選擇。您可以在下方的方塊中搜尋國家。<br></br><br></br>您也可以加入我們的中央中樞伺服器 (Minecraft: <ip>buildtheearth.net</ip>, <discord>Discord</discord>) 在 Java 版上一站式探索多個互相連接的地區！<br></br><br></br>此外，您也可以透過查看畫廊或造訪我們的地圖頁面來探索我們的進度。",
+			"ctaGallery": "查看畫廊",
+			"ctaMap": "探索地圖頁面"
+		},
+		"joinServer": {
+			"title": "探索 {country}",
+			"description": "加入 {name} Minecraft 伺服器以探索該地區令人嘆為觀止的建築。<br></br><br></br>如果您在伺服器上需要導覽方面的協助，請隨時在 Discord 上與我們聯絡！",
+			"ctaDiscord": "加入 Discord 伺服器",
+			"ctaHub": "中樞 Discord 伺服器",
+			"moreInformation": "更多資訊"
+		},
+		"buildCallout": {
+			"title": "想與我們一起建設？",
+			"description": "如果您想在 Minecraft 中貢獻並協助重現世界，請尋找您的團隊並開始建設。",
+			"cta": "開始建設"
+		}
+	},
+	"outreach": {
+		"seo": {
+			"title": "推廣",
+			"description": "閱讀 BuildTheEarth 相關的媒體報導、新聞專題和推廣故事。"
+		},
+		"title": "推廣",
+		"articles": "文章與媒體",
+		"contact": {
+			"title": "媒體洽詢",
+			"description": "如有媒體洽詢、合作機會或任何其他與推廣事務相關的問題，請透過 <mail></mail> 與我們聯絡。我們期待您的來信！您也可以在各種<contact>社群媒體平台</contact>上找到我們。"
+		}
+	},
+	"our-progress": {
+		"title": "我們的進度",
+		"seo": {
+			"title": "我們的進度",
+			"description": "瀏覽 Build The Earth 至今所取得的成就以及我們接下來的目標。"
+		},
+		"meta": {
+			"title": "我們的進度",
+			"description": "瀏覽 Build The Earth 至今所取得的成就以及我們接下來的目標。"
+		},
+		"sections": {
+			"achievements": {
+				"title": "我們至今取得了什麼成就",
+				"description": "我們所呈現出的完成度乍看之下可能毫不起眼，但這個專案從來都不是為了追求百分比的競速。它是關於建立全球合作、保存地方特色，並共同為我們的世界創造一份可以長久留存的數位記錄。"
+			},
+			"progress": {
+				"title": "進度估算",
+				"description": "這些指標以地球總面積的比例呈現我們的進度，也提醒我們反思，這項任務關乎的是品質和社群，而不是速度。"
+			}
+		},
+		"stats": {
+			"builders": {
+				"label": "建築師",
+				"description": "在團隊中積極合作、指導新人，並在世界各地分享技術的人們。"
+			},
+			"buildings": {
+				"label": "已收錄的建築物",
+				"description": "一個不斷擴展的檔案庫，收錄以細心、研究與在地知識重現的真實世界建築。"
+			},
+			"area": {
+				"label": "覆蓋面積",
+				"description": "將不同大小的區域劃分為進度區域，以便團隊可以跨洲協調工作。"
+			}
+		},
+		"cards": {
+			"claimCompletion": {
+				"title": "進度區域完成度",
+				"description": "共有 {activeClaims} 個進行中的進度區域，其中有 {finishedClaims} 個被標記為已完成。"
+			},
+			"landCoverage": {
+				"title": "地球陸地覆蓋率",
+				"description": "地球陸地表面的進度 ({trackedAreaKm2} km²)。"
+			},
+			"totalCoverage": {
+				"title": "地球總面積覆蓋率",
+				"description": "地球總表面積的進度 ({trackedAreaKm2} km²)。"
+			}
+		},
+		"impact": {
+			"title": "低百分比，大影響力。",
+			"description": "BTE 不是一場衝向 100% 的競速。我們透過歷史背景、在地細節和數千小時的志工時數來建設城市。被細緻完成的即使只有一個街區，也足以教育、啟發和連結跨越國界的人們。"
+		}
+	},
+	"download": {
+		"title": "世界地圖下載",
+		"seo": {
+			"title": "世界地圖下載",
+			"description": "下載 BuildTheEarth 的 1:1 比例 Minecraft 世界地圖、結構圖與精選建築成果。"
+		},
+		"patreon": {
+			"title": "BuildTheEarth 世界地圖下載",
+			"description": "想要在單人模式下離線探索我們的建築？我們透過 Patreon 每月提供精選建築團隊的獨家世界存檔與結構圖下載。透過在 Patreon 或 Discord 上贊助專案，您可以立即造訪我們包含城市、地標與地區的可下載檔案庫，同時協助我們維護伺服器與專案營運。",
+			"cta": "在 Patreon 取得下載",
+			"ctaDiscord": "透過 Discord 加入",
+			"perks": {
+				"downloads": {
+					"title": "世界地圖下載",
+					"description": "每月取得精選建築團隊的新結構圖與完整世界存檔下載。"
+				},
+				"discord": {
+					"title": "贊助者專屬 Discord",
+					"description": "進入專屬 Discord 頻道，與其他贊助者和建築師交流。"
+				}
+			}
+		},
+		"teams": {
+			"title": "建築團隊下載與支援",
+			"description": "許多建築團隊擁有各自的地區下載、結構圖與 Patreon 頁面。由於下載與回饋項目因團隊而異，請造訪團隊頁面了解更多資訊。",
+			"cta": "查看建築團隊"
+		},
+		"build": {
+			"title": "想要親自參與建設？",
+			"description": "除了下載現成建築之外，您也可以加入團隊，親手在 Minecraft 中重現世界！加入建築團隊，立即開始建設您喜愛的地區。"
+		}
+	},
+	"gallery": {
+		"seo": {
+			"title": "展示畫廊",
+			"description": "探索 BuildTheEarth 的展示畫廊，欣賞來自世界各地的社群建築。"
+		}
+	},
+	"blog": {
+		"seo": {
+			"title": "部落格",
+			"description": "閱讀 BuildTheEarth 的新聞、更新和來自全球社群的故事。",
+			"defaultOgImage": "/opengraph-image.png"
+		},
+		"intro": "您是否曾好奇我們是如何建造我們的專案、幕後發生了什麼事，或是想隨時掌握我們的最新消息？那麼您就來對地方了！我們將分享我們在 Minecraft 中重現地球之旅的故事、更新和見解，帶您潛入一個充滿創造力、創新和社群精神的世界。",
+		"latestPosts": "最新貼文",
+		"thumbnailAlt": "封面縮圖",
+		"publishedOn": "發佈於 {date}",
+		"defaultAuthor": "BuildTheEarth",
+		"readMore": "閱讀更多"
+	},
+	"map": {
+		"controls": {
+			"hideLayer": "隱藏{layer}",
+			"showLayerFull": "顯示{layer}（完整）",
+			"showLayerPartial": "顯示{layer}（部分）",
+			"showLayer": "顯示{layer}",
+			"toggleLayer": "切換{layer}圖層",
+			"layers": {
+				"heatmap": "熱力圖",
+				"claims": "進度區域"
+			},
+			"zoomIn": "放大",
+			"zoomOut": "縮小",
+			"geolocate": "顯示我的位置",
+			"enterFullscreen": "進入全螢幕",
+			"exitFullscreen": "離開全螢幕"
+		},
+		"claim": {
+			"size": "面積",
+			"buildings": "建築數量",
+			"buildTeam": "建築團隊",
+			"owner": "擁有者",
+			"builders": "建築師",
+			"externallySynced": "此進度區域為外部同步，部分資訊可能無法顯示",
+			"imageAlt": "進度區域圖片 {id}",
+			"close": "關閉",
+			"title": "進度區域",
+			"unnamed": "未命名進度區域",
+			"loadError": "無法載入此進度區域。",
+			"retry": "重試",
+			"finished": "已完成",
+			"inProgress": "進行中",
+			"synced": "已同步",
+			"created": "建立日期",
+			"noOwner": "沒有擁有者",
+			"showAll": "顯示全部（{count}）",
+			"showLess": "顯示較少",
+			"moreDetails": "詳細資訊",
+			"address": "地址",
+			"copyLink": "複製連結",
+			"copyCoordinates": "複製座標",
+			"openInGoogleMaps": "在 Google 地圖中開啟",
+			"copiedTitle": "已複製",
+			"copiedMessage": "可貼到任何地方。",
+			"openInOpenStreetMap": "在 OpenStreetMap 中開啟",
+			"openInAppleMaps": "在 Apple 地圖中開啟"
+		},
+		"contextMenu": {
+			"noCoordinates": "沒有座標",
+			"copy": "複製",
+			"coordinates": "座標",
+			"blockCoordinates": "方塊座標",
+			"chunkCoordinates": "區塊座標",
+			"regionFile": "區域檔案名稱",
+			"open": "開啟",
+			"googleMaps": "Google Maps",
+			"bingMaps": "Bing Maps",
+			"openStreetMap": "OpenStreetMap",
+			"googleEarth": "Google Earth Web",
+			"copiedTitle": "已複製",
+			"copiedMessage": "可貼到任何地方。"
+		},
+		"chooser": {
+			"title": "此處有多個進度區域",
+			"unnamed": "未命名進度區域",
+			"size": "{size} m²"
+		},
+		"seo": {
+			"title": "進度地圖",
+			"description": "在互動式世界地圖上探索 BuildTheEarth 進行中和已完成的進度區域。"
+		},
+		"teams": {
+			"seo": {
+				"title": "建築團隊地圖",
+				"description": "探索 BuildTheEarth 團隊，尋找您要的地區，並加入 Minecraft 伺服器開始貢獻。"
+			},
+			"tooltip": {
+				"clickToView": "點擊查看團隊",
+				"clickToViewMultiple": "點擊查看團隊列表",
+				"clickForInfo": "點擊查看詳情"
+			},
+			"infoNotice": {
+				"title": "注: {country}",
+				"description": "您點擊的國家或地區目前沒有任何建築團隊進駐。我們正在解決這個問題，在此期間，如果您想幫忙，請考慮加入其他的建築團隊！",
+				"descriptionUs": "美國目前由多個建築團隊共同建設。如果您想幫忙，請考慮加入下列其中一個在美國進行建設的建築團隊："
+			}
+		}
+	},
+	"attribution": {
+		"translations": {
+			"longhitw": "LonghiTW"
+		}
+	},
+	"about-us": {
+		"seo": {
+			"title": "关于我们",
+			"description": "探索 BuildTheEarth 的历史、我们的关键里程碑以及迄今为止的历程。"
+		},
+		"link": "了解更多"
+	}
+}

@@ -41,7 +41,7 @@ const isoCountries: { [key: string]: string } = {
 	BQ: 'Bonaire, Saint Eustatius and Saba',
 	CM: 'Cameroon',
 	CA: 'Canada',
-	CV: 'Cape Verde',
+	CV: 'Cabo Verde',
 	KY: 'Cayman Islands',
 	CF: 'Central African Republic',
 	TD: 'Chad',
@@ -59,7 +59,7 @@ const isoCountries: { [key: string]: string } = {
 	HR: 'Croatia',
 	CU: 'Cuba',
 	CY: 'Cyprus',
-	CZ: 'Czech Republic',
+	CZ: 'Czechia',
 	DK: 'Denmark',
 	DJ: 'Djibouti',
 	DM: 'Dominica',
@@ -125,12 +125,12 @@ const isoCountries: { [key: string]: string } = {
 	LB: 'Lebanon',
 	LS: 'Lesotho',
 	LR: 'Liberia',
-	LY: 'Libyan Arab Jamahiriya',
+	LY: 'Libya',
 	LI: 'Liechtenstein',
 	LT: 'Lithuania',
 	LU: 'Luxembourg',
 	MO: 'Macao',
-	MK: 'Macedonia',
+	MK: 'North Macedonia',
 	MG: 'Madagascar',
 	MW: 'Malawi',
 	MY: 'Malaysia',
@@ -156,7 +156,6 @@ const isoCountries: { [key: string]: string } = {
 	NR: 'Nauru',
 	NP: 'Nepal',
 	NL: 'Netherlands',
-	AN: 'Netherlands Antilles',
 	NC: 'New Caledonia',
 	NZ: 'New Zealand',
 	NI: 'Nicaragua',
@@ -169,7 +168,7 @@ const isoCountries: { [key: string]: string } = {
 	OM: 'Oman',
 	PK: 'Pakistan',
 	PW: 'Palau',
-	PS: 'Palestinian Territory, Occupied',
+	PS: 'Palestine',
 	PA: 'Panama',
 	PG: 'Papua New Guinea',
 	PY: 'Paraguay',
@@ -185,7 +184,7 @@ const isoCountries: { [key: string]: string } = {
 	RU: 'Russia',
 	RW: 'Rwanda',
 	BL: 'Saint Barthelemy',
-	SH: 'Saint Helena',
+	SH: 'Saint Helena, Ascension and Tristan da Cunha',
 	KN: 'Saint Kitts And Nevis',
 	LC: 'Saint Lucia',
 	MF: 'Saint Martin',
@@ -211,7 +210,7 @@ const isoCountries: { [key: string]: string } = {
 	SD: 'Sudan',
 	SR: 'Suriname',
 	SJ: 'Svalbard And Jan Mayen',
-	SZ: 'Swaziland',
+	SZ: 'Eswatini',
 	SE: 'Sweden',
 	CH: 'Switzerland',
 	SY: 'Syrian Arab Republic',
@@ -225,7 +224,7 @@ const isoCountries: { [key: string]: string } = {
 	TO: 'Tonga',
 	TT: 'Trinidad And Tobago',
 	TN: 'Tunisia',
-	TR: 'Turkey',
+	TR: 'Türkiye',
 	TM: 'Turkmenistan',
 	TC: 'Turks And Caicos Islands',
 	TV: 'Tuvalu',
@@ -250,17 +249,93 @@ const isoCountries: { [key: string]: string } = {
 	GLB: 'Globe', // Not a country, but i need this!!!
 	OST: 'Overseas Territories', // !!
 	CDP: 'Crown Dependencies', // !!
-};
+	XK: 'Kosovo',
+	SS: 'South Sudan',
+	KP: 'North Korea',
+}
 
 export default function getCountryName(countryCode: string): string {
-	const code = countryCode.toUpperCase();
+	const code = countryCode.toUpperCase()
 	if (isoCountries.hasOwnProperty(code)) {
-		return isoCountries[code];
+		return isoCountries[code]
 	} else {
-		return 'Globe';
+		return 'Globe'
 	}
 }
 
 export function getCountryNames(countryCodes: string[]): string[] {
-	return countryCodes.map((code) => getCountryName(code));
+	return countryCodes.map((code) => getCountryName(code))
+}
+
+const LOOKUP_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'nl', 'pl', 'pt', 'cs', 'tr', 'ru', 'ja', 'zh']
+
+// Names that Intl.DisplayNames or Nominatim use but our ISO list or the locales above don't
+const COUNTRY_NAME_OVERRIDES: { [name: string]: string } = {
+	'czech republic': 'CZ',
+	turkey: 'TR',
+	burma: 'MM',
+	macedonia: 'MK',
+	swaziland: 'SZ',
+	'ivory coast': 'CI',
+	'east timor': 'TL',
+	'the netherlands': 'NL',
+	'the gambia': 'GM',
+	russia: 'RU',
+	vietnam: 'VN',
+}
+
+const normalizeCountryName = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase()
+
+const countryNameLookup: Map<string, string> = (() => {
+	const lookup = new Map<string, string>()
+	const codes = Object.keys(isoCountries).filter((code) => code.length === 2)
+
+	codes.forEach((code) => lookup.set(normalizeCountryName(isoCountries[code]), code))
+
+	LOOKUP_LOCALES.forEach((locale) => {
+		let displayNames: Intl.DisplayNames
+		try {
+			displayNames = new Intl.DisplayNames([locale], { type: 'region' })
+		} catch {
+			return
+		}
+		codes.forEach((code) => {
+			try {
+				const name = displayNames.of(code)
+				if (name && name !== code && !lookup.has(normalizeCountryName(name))) {
+					lookup.set(normalizeCountryName(name), code)
+				}
+			} catch {}
+		})
+	})
+
+	Object.entries(COUNTRY_NAME_OVERRIDES).forEach(([name, code]) => lookup.set(name, code))
+	return lookup
+})()
+
+/**
+ * Resolves a country name in any supported language to the canonical English name used in `isoCountries`.
+ * Returns `undefined` when the name is not a known country.
+ */
+export function normalizeCountryNameFromText(name: string): string | undefined {
+	const code = countryNameLookup.get(normalizeCountryName(name))
+	return code ? isoCountries[code] : undefined
+}
+
+/**
+ * Determines the country of a claim: the country at the end of its geocoded `osmName` if it is a real country,
+ * otherwise the primary country of its build team, otherwise 'Unknown'.
+ */
+export function resolveClaimCountry(osmName: string | null, teamLocation: string | null): string {
+	if (osmName) {
+		const parts = osmName.split(',')
+		const fromOsm = normalizeCountryNameFromText(parts[parts.length - 1])
+		if (fromOsm) return fromOsm
+	}
+
+	const primaryCode = teamLocation
+		?.split(',')
+		.map((c) => c.trim())
+		.filter(Boolean)[0]
+	return primaryCode ? getCountryName(primaryCode) : 'Unknown'
 }
