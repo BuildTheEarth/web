@@ -1,0 +1,65 @@
+info:
+  name: Health Check
+  type: http
+  seq: 1
+  tags:
+    - Utility
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/health"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: API is online
+    request:
+      url: "{{baseUrl}}/v2/health"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "status": "ok",
+              "timestamp": "2025-07-12T12:41:27.871Z"
+            }
+          }
+  - name: 500 Response
+    description: "Error: Internal Server Error"
+    request:
+      url: "{{baseUrl}}/v2/health"
+      method: GET
+    response:
+      status: 500
+      statusText: Internal Server Error
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 500,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Error: Internal Server Error",
+            "message": "Error: Internal Server Error"
+          }
+
+docs: Returns the health status of the API.

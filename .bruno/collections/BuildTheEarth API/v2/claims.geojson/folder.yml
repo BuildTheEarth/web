@@ -1,0 +1,6 @@
+info:
+  name: claims.geojson
+  type: folder
+
+request:
+  auth: inherit

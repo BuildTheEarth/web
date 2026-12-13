@@ -1,0 +1,43 @@
+info:
+  name: Deprecated API endpoints
+  type: http
+  seq: 1
+  tags:
+    - Utility
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/:path"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 410 Response
+    description: "Error: Gone"
+    request:
+      url: "{{baseUrl}}/api/v1/:path"
+      method: GET
+    response:
+      status: 410
+      statusText: Gone
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 410,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Error: Gone",
+            "message": "Error: Gone"
+          }
+
+docs: These endpoints are deprecated and will be removed in the future. Please use the new API version 2.

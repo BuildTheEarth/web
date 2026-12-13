@@ -1,0 +1,6 @@
+info:
+  name: claims
+  type: folder
+
+request:
+  auth: inherit

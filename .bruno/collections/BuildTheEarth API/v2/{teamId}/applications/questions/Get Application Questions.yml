@@ -1,0 +1,729 @@
+info:
+  name: Get Application Questions
+  type: http
+  seq: 1
+  tags:
+    - ApplicationQuestions
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId/applications/questions"
+  params:
+    - name: title
+      value: ""
+      type: query
+      description: Filter by title
+      disabled: true
+    - name: subtitle
+      value: ""
+      type: query
+      description: Filter by subtitle
+      disabled: true
+    - name: placeholder
+      value: ""
+      type: query
+      description: Filter by placeholder
+      disabled: true
+    - name: required
+      value: ""
+      type: query
+      description: Filter by required
+      disabled: true
+    - name: sort
+      value: ""
+      type: query
+      description: Filter by sort
+      disabled: true
+    - name: type
+      value: TEXT
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: SHORT_INPUT
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: LONG_INPUT
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: DROPDOWN
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: CITY
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: URL
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: MINECRAFT
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: SLIDER
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: IMAGE
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: type
+      value: CHECKBOX
+      type: query
+      description: Filter by type
+      disabled: true
+    - name: icon
+      value: ""
+      type: query
+      description: Filter by icon
+      disabled: true
+    - name: trial
+      value: ""
+      type: query
+      description: Filter by trial
+      disabled: true
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: The ID of the build team, or its slug when the slug query parameter is set.
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      description: Page number
+    - name: limit
+      value: "100"
+      type: query
+      description: Items per page (max 200)
+    - name: sortBy
+      value: title
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: id
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: subtitle
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: placeholder
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: required
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: sort
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: type
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: icon
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: trial
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: order
+      value: asc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: order
+      value: desc
+      type: query
+      description: Sort order
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: GET
+      params:
+        - name: title
+          value: ""
+          type: query
+          description: Filter by title
+          disabled: true
+        - name: subtitle
+          value: ""
+          type: query
+          description: Filter by subtitle
+          disabled: true
+        - name: placeholder
+          value: ""
+          type: query
+          description: Filter by placeholder
+          disabled: true
+        - name: required
+          value: ""
+          type: query
+          description: Filter by required
+          disabled: true
+        - name: sort
+          value: ""
+          type: query
+          description: Filter by sort
+          disabled: true
+        - name: type
+          value: TEXT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: SHORT_INPUT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: LONG_INPUT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: DROPDOWN
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: CITY
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: URL
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: MINECRAFT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: SLIDER
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: IMAGE
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: CHECKBOX
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: icon
+          value: ""
+          type: query
+          description: Filter by icon
+          disabled: true
+        - name: trial
+          value: ""
+          type: query
+          description: Filter by trial
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "100"
+          type: query
+          description: Items per page (max 200)
+        - name: sortBy
+          value: title
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: subtitle
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: placeholder
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: required
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: sort
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: type
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: icon
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: trial
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": [
+              []
+            ],
+            "meta": {
+              "page": 1,
+              "perPage": 10,
+              "totalItems": 100,
+              "totalPages": 10
+            }
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: GET
+      params:
+        - name: title
+          value: ""
+          type: query
+          description: Filter by title
+          disabled: true
+        - name: subtitle
+          value: ""
+          type: query
+          description: Filter by subtitle
+          disabled: true
+        - name: placeholder
+          value: ""
+          type: query
+          description: Filter by placeholder
+          disabled: true
+        - name: required
+          value: ""
+          type: query
+          description: Filter by required
+          disabled: true
+        - name: sort
+          value: ""
+          type: query
+          description: Filter by sort
+          disabled: true
+        - name: type
+          value: TEXT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: SHORT_INPUT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: LONG_INPUT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: DROPDOWN
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: CITY
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: URL
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: MINECRAFT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: SLIDER
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: IMAGE
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: CHECKBOX
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: icon
+          value: ""
+          type: query
+          description: Filter by icon
+          disabled: true
+        - name: trial
+          value: ""
+          type: query
+          description: Filter by trial
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "100"
+          type: query
+          description: Items per page (max 200)
+        - name: sortBy
+          value: title
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: subtitle
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: placeholder
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: required
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: sort
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: type
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: icon
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: trial
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: BuildTeam not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: GET
+      params:
+        - name: title
+          value: ""
+          type: query
+          description: Filter by title
+          disabled: true
+        - name: subtitle
+          value: ""
+          type: query
+          description: Filter by subtitle
+          disabled: true
+        - name: placeholder
+          value: ""
+          type: query
+          description: Filter by placeholder
+          disabled: true
+        - name: required
+          value: ""
+          type: query
+          description: Filter by required
+          disabled: true
+        - name: sort
+          value: ""
+          type: query
+          description: Filter by sort
+          disabled: true
+        - name: type
+          value: TEXT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: SHORT_INPUT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: LONG_INPUT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: DROPDOWN
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: CITY
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: URL
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: MINECRAFT
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: SLIDER
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: IMAGE
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: type
+          value: CHECKBOX
+          type: query
+          description: Filter by type
+          disabled: true
+        - name: icon
+          value: ""
+          type: query
+          description: Filter by icon
+          disabled: true
+        - name: trial
+          value: ""
+          type: query
+          description: Filter by trial
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "100"
+          type: query
+          description: Items per page (max 200)
+        - name: sortBy
+          value: title
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: subtitle
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: placeholder
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: required
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: sort
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: type
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: icon
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: trial
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "BuildTeam not found",
+            "message": "BuildTeam not found"
+          }
+
+docs: Returns the application questions of the team in the path, or of the currently authenticated team when no team is given. The prefixed form is public.

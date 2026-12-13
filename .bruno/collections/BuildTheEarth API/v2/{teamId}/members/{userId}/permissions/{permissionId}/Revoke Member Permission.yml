@@ -1,0 +1,144 @@
+info:
+  name: Revoke Member Permission
+  type: http
+  seq: 1
+  tags:
+    - Members
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions/:permissionId"
+  params:
+    - name: userId
+      value: ""
+      type: path
+    - name: permissionId
+      value: ""
+      type: path
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Permission revoked successfully.
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions/:permissionId"
+      method: DELETE
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: permissionId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "userId": "00000000-0000-0000-0000-000000000000",
+              "permissionId": "team.claim.list",
+              "buildTeamId": "00000000-0000-0000-0000-000000000000",
+              "permission": {
+                "id": "team.claim.list",
+                "description": "May list the claims of a team.",
+                "defaultValue": false,
+                "global": false
+              }
+            }
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions/:permissionId"
+      method: DELETE
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: permissionId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: Member or permission not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions/:permissionId"
+      method: DELETE
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: permissionId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Member or permission not found",
+            "message": "Member or permission not found"
+          }
+
+docs: Revokes one permission grant from the member. The ID is the one the permissions listing returns for the grant, not the key of the permission, so a team can only ever revoke what it granted itself.

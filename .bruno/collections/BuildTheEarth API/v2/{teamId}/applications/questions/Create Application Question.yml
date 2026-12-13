@@ -1,0 +1,177 @@
+info:
+  name: Create Application Question
+  type: http
+  seq: 2
+  tags:
+    - ApplicationQuestions
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v2/:teamId/applications/questions"
+  params:
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  body:
+    type: json
+    data: |-
+      {
+        "title": "What is your experience?",
+        "subtitle": "Tell us about your past projects and roles.",
+        "placeholder": "",
+        "required": true,
+        "type": "TEXT",
+        "icon": "briefcase",
+        "additionalData": {},
+        "sort": 1,
+        "trial": false
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Question created successfully.
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "title": "What is your experience?",
+            "subtitle": "Tell us about your past projects and roles.",
+            "placeholder": "",
+            "required": true,
+            "type": "TEXT",
+            "icon": "briefcase",
+            "additionalData": {},
+            "sort": 1,
+            "trial": false
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "title": "What is your experience?",
+              "subtitle": "Tell us about your past projects and roles.",
+              "placeholder": "",
+              "required": true,
+              "type": "TEXT",
+              "icon": "briefcase",
+              "additionalData": {},
+              "buildTeamId": "00000000-0000-0000-0000-000000000000",
+              "sort": 1,
+              "trial": false
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "title": "What is your experience?",
+            "subtitle": "Tell us about your past projects and roles.",
+            "placeholder": "",
+            "required": true,
+            "type": "TEXT",
+            "icon": "briefcase",
+            "additionalData": {},
+            "sort": 1,
+            "trial": false
+          }
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "title": "What is your experience?",
+            "subtitle": "Tell us about your past projects and roles.",
+            "placeholder": "",
+            "required": true,
+            "type": "TEXT",
+            "icon": "briefcase",
+            "additionalData": {},
+            "sort": 1,
+            "trial": false
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+
+docs: Creates a new application question for the currently authenticated team.

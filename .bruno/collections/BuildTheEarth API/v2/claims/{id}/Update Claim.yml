@@ -1,0 +1,398 @@
+info:
+  name: Update Claim
+  type: http
+  seq: 2
+  tags:
+    - Claims
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v2/claims/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+    - name: external
+      value: ""
+      type: query
+      description: Read the ID as an externalId.
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  body:
+    type: json
+    data: |-
+      {
+        "area": [
+          "-73.9857, 40.7484",
+          "-73.9847, 40.7484",
+          "-73.9847, 40.7474",
+          "-73.9857, 40.7474"
+        ],
+        "name": "Empire State Building",
+        "description": "",
+        "finished": false,
+        "active": true,
+        "externalId": "team-internal-42",
+        "buildings": 12,
+        "city": "New York",
+        "owner": {
+          "id": "00000000-0000-0000-0000-000000000000",
+          "ssoId": "00000000-0000-0000-0000-000000000000",
+          "discordId": "123456789012345678",
+          "minecraft": "Notch"
+        },
+        "builders": [
+          {
+            "id": "00000000-0000-0000-0000-000000000000",
+            "ssoId": "00000000-0000-0000-0000-000000000000",
+            "discordId": "123456789012345678",
+            "minecraft": "Notch"
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/claims/:id"
+      method: PUT
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: external
+          value: ""
+          type: query
+          description: Read the ID as an externalId.
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "area": [
+              "-73.9857, 40.7484",
+              "-73.9847, 40.7484",
+              "-73.9847, 40.7474",
+              "-73.9857, 40.7474"
+            ],
+            "name": "Empire State Building",
+            "description": "",
+            "finished": false,
+            "active": true,
+            "externalId": "team-internal-42",
+            "buildings": 12,
+            "city": "New York",
+            "owner": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "ssoId": "00000000-0000-0000-0000-000000000000",
+              "discordId": "123456789012345678",
+              "minecraft": "Notch"
+            },
+            "builders": [
+              {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "ssoId": "00000000-0000-0000-0000-000000000000",
+                "discordId": "123456789012345678",
+                "minecraft": "Notch"
+              }
+            ]
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "ownerId": "00000000-0000-0000-0000-000000000000",
+              "area": [
+                "-73.9857, 40.7484",
+                "-73.9847, 40.7484",
+                "-73.9847, 40.7474",
+                "-73.9857, 40.7484"
+              ],
+              "center": "-73.9852, 40.7479",
+              "size": 12045,
+              "active": true,
+              "finished": false,
+              "buildTeamId": "00000000-0000-0000-0000-000000000000",
+              "name": "Empire State Building",
+              "createdAt": "2025-04-19T16:45:18.767Z",
+              "externalId": "team-internal-42",
+              "description": {},
+              "buildings": 12,
+              "city": "New York",
+              "osmName": "Empire State Building, 350, 5th Avenue, Manhattan, New York",
+              "_count": {
+                "builders": 3,
+                "images": 2
+              },
+              "images": [
+                {
+                  "id": "00000000-0000-0000-0000-000000000000",
+                  "name": "d1f4c0b8f9a24d4f",
+                  "hash": "data:image/png;base64,iVBORw0KGgo=",
+                  "width": 1920,
+                  "height": 1080,
+                  "checked": false,
+                  "createdAt": "2025-04-19T16:45:18.767Z"
+                }
+              ],
+              "owner": {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "ssoId": "00000000-0000-0000-0000-000000000000",
+                "discordId": "123456789012345678",
+                "minecraft": "Notch",
+                "username": "notch",
+                "avatar": "https://example.com/avatar.png"
+              },
+              "builders": [
+                {
+                  "id": "00000000-0000-0000-0000-000000000000",
+                  "ssoId": "00000000-0000-0000-0000-000000000000",
+                  "discordId": "123456789012345678",
+                  "minecraft": "Notch",
+                  "username": "notch",
+                  "avatar": "https://example.com/avatar.png"
+                }
+              ],
+              "buildTeam": {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "name": "Build Team Name",
+                "location": "Country",
+                "slug": "build-team-slug",
+                "icon": "https://example.com/icon.png",
+                "allowBuilderClaim": true
+              }
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/claims/:id"
+      method: PUT
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: external
+          value: ""
+          type: query
+          description: Read the ID as an externalId.
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "area": [
+              "-73.9857, 40.7484",
+              "-73.9847, 40.7484",
+              "-73.9847, 40.7474",
+              "-73.9857, 40.7474"
+            ],
+            "name": "Empire State Building",
+            "description": "",
+            "finished": false,
+            "active": true,
+            "externalId": "team-internal-42",
+            "buildings": 12,
+            "city": "New York",
+            "owner": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "ssoId": "00000000-0000-0000-0000-000000000000",
+              "discordId": "123456789012345678",
+              "minecraft": "Notch"
+            },
+            "builders": [
+              {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "ssoId": "00000000-0000-0000-0000-000000000000",
+                "discordId": "123456789012345678",
+                "minecraft": "Notch"
+              }
+            ]
+          }
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/claims/:id"
+      method: PUT
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: external
+          value: ""
+          type: query
+          description: Read the ID as an externalId.
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "area": [
+              "-73.9857, 40.7484",
+              "-73.9847, 40.7484",
+              "-73.9847, 40.7474",
+              "-73.9857, 40.7474"
+            ],
+            "name": "Empire State Building",
+            "description": "",
+            "finished": false,
+            "active": true,
+            "externalId": "team-internal-42",
+            "buildings": 12,
+            "city": "New York",
+            "owner": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "ssoId": "00000000-0000-0000-0000-000000000000",
+              "discordId": "123456789012345678",
+              "minecraft": "Notch"
+            },
+            "builders": [
+              {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "ssoId": "00000000-0000-0000-0000-000000000000",
+                "discordId": "123456789012345678",
+                "minecraft": "Notch"
+              }
+            ]
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: Claim not found
+    request:
+      url: "{{baseUrl}}/v2/claims/:id"
+      method: PUT
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: external
+          value: ""
+          type: query
+          description: Read the ID as an externalId.
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "area": [
+              "-73.9857, 40.7484",
+              "-73.9847, 40.7484",
+              "-73.9847, 40.7474",
+              "-73.9857, 40.7474"
+            ],
+            "name": "Empire State Building",
+            "description": "",
+            "finished": false,
+            "active": true,
+            "externalId": "team-internal-42",
+            "buildings": 12,
+            "city": "New York",
+            "owner": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "ssoId": "00000000-0000-0000-0000-000000000000",
+              "discordId": "123456789012345678",
+              "minecraft": "Notch"
+            },
+            "builders": [
+              {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "ssoId": "00000000-0000-0000-0000-000000000000",
+                "discordId": "123456789012345678",
+                "minecraft": "Notch"
+              }
+            ]
+          }
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Claim not found",
+            "message": "Claim not found"
+          }
+
+docs: Updates the claim with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the claim carries in the team system instead.

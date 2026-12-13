@@ -1,0 +1,6 @@
+info:
+  name: modpack
+  type: folder
+
+request:
+  auth: inherit

@@ -1,0 +1,434 @@
+info:
+  name: Get Socials
+  type: http
+  seq: 1
+  tags:
+    - Socials
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId/socials"
+  params:
+    - name: name
+      value: ""
+      type: query
+      description: Filter by name
+      disabled: true
+    - name: icon
+      value: ""
+      type: query
+      description: Filter by icon
+      disabled: true
+    - name: url
+      value: ""
+      type: query
+      description: Filter by url
+      disabled: true
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: The ID of the build team, or its slug when the slug query parameter is set.
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      description: Page number
+    - name: limit
+      value: "100"
+      type: query
+      description: Items per page (max 200)
+    - name: sortBy
+      value: id
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: name
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: icon
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: url
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: order
+      value: asc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: order
+      value: desc
+      type: query
+      description: Sort order
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: GET
+      params:
+        - name: name
+          value: ""
+          type: query
+          description: Filter by name
+          disabled: true
+        - name: icon
+          value: ""
+          type: query
+          description: Filter by icon
+          disabled: true
+        - name: url
+          value: ""
+          type: query
+          description: Filter by url
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "100"
+          type: query
+          description: Items per page (max 200)
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: icon
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: url
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": [
+              []
+            ],
+            "meta": {
+              "page": 1,
+              "perPage": 10,
+              "totalItems": 100,
+              "totalPages": 10
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: GET
+      params:
+        - name: name
+          value: ""
+          type: query
+          description: Filter by name
+          disabled: true
+        - name: icon
+          value: ""
+          type: query
+          description: Filter by icon
+          disabled: true
+        - name: url
+          value: ""
+          type: query
+          description: Filter by url
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "100"
+          type: query
+          description: Items per page (max 200)
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: icon
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: url
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: GET
+      params:
+        - name: name
+          value: ""
+          type: query
+          description: Filter by name
+          disabled: true
+        - name: icon
+          value: ""
+          type: query
+          description: Filter by icon
+          disabled: true
+        - name: url
+          value: ""
+          type: query
+          description: Filter by url
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "100"
+          type: query
+          description: Items per page (max 200)
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: icon
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: url
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: BuildTeam not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: GET
+      params:
+        - name: name
+          value: ""
+          type: query
+          description: Filter by name
+          disabled: true
+        - name: icon
+          value: ""
+          type: query
+          description: Filter by icon
+          disabled: true
+        - name: url
+          value: ""
+          type: query
+          description: Filter by url
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "100"
+          type: query
+          description: Items per page (max 200)
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: icon
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: url
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "BuildTeam not found",
+            "message": "BuildTeam not found"
+          }
+
+docs: Returns the social links of the team in the path, or of the currently authenticated team when no team is given. The prefixed form is public.

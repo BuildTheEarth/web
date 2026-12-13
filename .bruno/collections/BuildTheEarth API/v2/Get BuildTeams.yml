@@ -1,0 +1,307 @@
+info:
+  name: Get BuildTeams
+  type: http
+  seq: 1
+  tags:
+    - BuildTeams
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2"
+  params:
+    - name: name
+      value: ""
+      type: query
+      description: Filter by name
+      disabled: true
+    - name: location
+      value: ""
+      type: query
+      description: Filter by location
+      disabled: true
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+    - name: version
+      value: ""
+      type: query
+      description: Filter by version
+      disabled: true
+    - name: allowApplications
+      value: ""
+      type: query
+      description: Filter by allowApplications
+      disabled: true
+    - name: allowBuilderClaim
+      value: ""
+      type: query
+      description: Filter by allowBuilderClaim
+      disabled: true
+    - name: allowTrial
+      value: ""
+      type: query
+      description: Filter by allowTrial
+      disabled: true
+    - name: sortBy
+      value: members
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: name
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: location
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: slug
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: createdAt
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: order
+      value: asc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: order
+      value: desc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      description: Page number
+    - name: limit
+      value: "20"
+      type: query
+      description: Items per page (max 100)
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2"
+      method: GET
+      params:
+        - name: name
+          value: ""
+          type: query
+          description: Filter by name
+          disabled: true
+        - name: location
+          value: ""
+          type: query
+          description: Filter by location
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: version
+          value: ""
+          type: query
+          description: Filter by version
+          disabled: true
+        - name: allowApplications
+          value: ""
+          type: query
+          description: Filter by allowApplications
+          disabled: true
+        - name: allowBuilderClaim
+          value: ""
+          type: query
+          description: Filter by allowBuilderClaim
+          disabled: true
+        - name: allowTrial
+          value: ""
+          type: query
+          description: Filter by allowTrial
+          disabled: true
+        - name: sortBy
+          value: members
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: location
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: slug
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": [
+              []
+            ],
+            "meta": {
+              "page": 1,
+              "perPage": 10,
+              "totalItems": 100,
+              "totalPages": 10
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2"
+      method: GET
+      params:
+        - name: name
+          value: ""
+          type: query
+          description: Filter by name
+          disabled: true
+        - name: location
+          value: ""
+          type: query
+          description: Filter by location
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: version
+          value: ""
+          type: query
+          description: Filter by version
+          disabled: true
+        - name: allowApplications
+          value: ""
+          type: query
+          description: Filter by allowApplications
+          disabled: true
+        - name: allowBuilderClaim
+          value: ""
+          type: query
+          description: Filter by allowBuilderClaim
+          disabled: true
+        - name: allowTrial
+          value: ""
+          type: query
+          description: Filter by allowTrial
+          disabled: true
+        - name: sortBy
+          value: members
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: location
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: slug
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+
+docs: Returns every build team, biggest first by default. Public, and never includes a team secret.

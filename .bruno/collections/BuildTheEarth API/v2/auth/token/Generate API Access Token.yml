@@ -1,0 +1,85 @@
+info:
+  name: Generate API Access Token
+  type: http
+  seq: 1
+  tags:
+    - Auth
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v2/auth/token"
+  body:
+    type: json
+    data: |-
+      {
+        "buildTeamId": "buildTeamId123",
+        "token": "secureToken456"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/auth/token"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "buildTeamId": "buildTeamId123",
+            "token": "secureToken456"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "access_token": "ey......"
+            }
+          }
+  - name: 401 Response
+    description: "Error: Unauthorized"
+    request:
+      url: "{{baseUrl}}/v2/auth/token"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "buildTeamId": "buildTeamId123",
+            "token": "secureToken456"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Error: Unauthorized",
+            "message": "Error: Unauthorized"
+          }
+
+docs: Generates an API access token for a BuildTeam using its ID and token.

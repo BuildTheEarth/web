@@ -1,0 +1,6 @@
+info:
+  name: socials
+  type: folder
+
+request:
+  auth: inherit

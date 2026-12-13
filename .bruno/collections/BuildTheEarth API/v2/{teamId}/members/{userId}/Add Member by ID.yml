@@ -1,0 +1,128 @@
+info:
+  name: Add Member by ID
+  type: http
+  seq: 2
+  tags:
+    - Members
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v2/:teamId/members/:userId"
+  params:
+    - name: userId
+      value: ""
+      type: path
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "ssoId": "00000000-0000-0000-0000-000000000000",
+              "discordId": "123456789012345678",
+              "minecraft": "Notch",
+              "username": "notch",
+              "avatar": "https://example.com/avatar.png"
+            }
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: User not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "User not found",
+            "message": "User not found"
+          }
+
+docs: Makes sure the user with the given ID is a member of the currently authenticated team, and answers the member either way. A user row is shared by every team, so there is nothing about it a single team may edit; this route puts the membership itself, which is idempotent and safe for a tool that syncs its roster repeatedly.

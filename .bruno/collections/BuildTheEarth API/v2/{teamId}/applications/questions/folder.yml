@@ -1,0 +1,6 @@
+info:
+  name: questions
+  type: folder
+
+request:
+  auth: inherit

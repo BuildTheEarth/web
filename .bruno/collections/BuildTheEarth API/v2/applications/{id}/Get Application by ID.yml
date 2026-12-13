@@ -1,0 +1,132 @@
+info:
+  name: Get Application by ID
+  type: http
+  seq: 1
+  tags:
+    - Applications
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/applications/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/applications/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "buildteamId": "00000000-0000-0000-0000-000000000000",
+              "userId": "00000000-0000-0000-0000-000000000000",
+              "reviewerId": "00000000-0000-0000-0000-000000000000",
+              "status": "ACCEPTED",
+              "createdAt": "2025-04-19T16:45:18.767Z",
+              "reviewedAt": "2025-04-19T16:45:18.767Z",
+              "reason": "User failed interview stage",
+              "claimId": "00000000-0000-0000-0000-000000000000",
+              "trial": false
+            }
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/applications/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: Application not found
+    request:
+      url: "{{baseUrl}}/v2/applications/:id"
+      method: GET
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Application not found",
+            "message": "Application not found"
+          }
+
+docs: Returns the application with the specified ID, if it belongs to the currently authenticated team.

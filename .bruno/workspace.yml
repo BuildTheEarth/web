@@ -1,0 +1,16 @@
+opencollection: 1.0.0
+info:
+  name: "BuildTheEarth"
+  type: workspace
+
+collections:
+  - name: "BuildTheEarth API v2"
+    path: "collections/api-v2"
+  - name: "BuildTheEarth API"
+    path: "collections/BuildTheEarth API"
+
+specs:
+  - name: "BuildTheEarth API"
+    path: "../apps/api-v2/openapi.json"
+
+docs: ''

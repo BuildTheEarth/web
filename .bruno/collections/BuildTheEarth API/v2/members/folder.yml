@@ -1,0 +1,6 @@
+info:
+  name: members
+  type: folder
+
+request:
+  auth: inherit

@@ -1,0 +1,309 @@
+info:
+  name: Get Claims
+  type: http
+  seq: 1
+  tags:
+    - Claims
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/claims"
+  params:
+    - name: finished
+      value: ""
+      type: query
+      description: Filter by finished
+      disabled: true
+    - name: active
+      value: ""
+      type: query
+      description: Filter by active
+      disabled: true
+    - name: team
+      value: ""
+      type: query
+      description: Filter by team
+      disabled: true
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: The ID of the build team, or its slug when the slug query parameter is set.
+      disabled: true
+    - name: sortBy
+      value: name
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: city
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: createdAt
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: size
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: buildings
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: finished
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: active
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: order
+      value: asc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: order
+      value: desc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      description: Page number
+    - name: limit
+      value: "20"
+      type: query
+      description: Items per page (max 100)
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/claims"
+      method: GET
+      params:
+        - name: finished
+          value: ""
+          type: query
+          description: Filter by finished
+          disabled: true
+        - name: active
+          value: ""
+          type: query
+          description: Filter by active
+          disabled: true
+        - name: team
+          value: ""
+          type: query
+          description: Filter by team
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: city
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: size
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: buildings
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: finished
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: active
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": [
+              []
+            ],
+            "meta": {
+              "page": 1,
+              "perPage": 10,
+              "totalItems": 100,
+              "totalPages": 10
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/claims"
+      method: GET
+      params:
+        - name: finished
+          value: ""
+          type: query
+          description: Filter by finished
+          disabled: true
+        - name: active
+          value: ""
+          type: query
+          description: Filter by active
+          disabled: true
+        - name: team
+          value: ""
+          type: query
+          description: Filter by team
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: sortBy
+          value: name
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: city
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: size
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: buildings
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: finished
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: active
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+
+docs: Returns the claims of the team in the path or in the team filter. Falls back to the authenticated team when neither is given, and to every team when there is no token either.

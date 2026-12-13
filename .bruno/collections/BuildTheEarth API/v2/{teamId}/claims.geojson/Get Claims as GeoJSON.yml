@@ -1,0 +1,132 @@
+info:
+  name: Get Claims as GeoJSON
+  type: http
+  seq: 1
+  tags:
+    - Claims
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId/claims.geojson"
+  params:
+    - name: finished
+      value: ""
+      type: query
+      description: Filter by finished
+      disabled: true
+    - name: active
+      value: ""
+      type: query
+      description: Filter by active
+      disabled: true
+    - name: props
+      value: ""
+      type: query
+      description: Filter by props
+      disabled: true
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: The ID of the build team, or its slug when the slug query parameter is set.
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: A GeoJSON FeatureCollection of the matching claims.
+    request:
+      url: "{{baseUrl}}/v2/:teamId/claims.geojson"
+      method: GET
+      params:
+        - name: finished
+          value: ""
+          type: query
+          description: Filter by finished
+          disabled: true
+        - name: active
+          value: ""
+          type: query
+          description: Filter by active
+          disabled: true
+        - name: props
+          value: ""
+          type: query
+          description: Filter by props
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/claims.geojson"
+      method: GET
+      params:
+        - name: finished
+          value: ""
+          type: query
+          description: Filter by finished
+          disabled: true
+        - name: active
+          value: ""
+          type: query
+          description: Filter by active
+          disabled: true
+        - name: props
+          value: ""
+          type: query
+          description: Filter by props
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+
+docs: Returns the claims of the team in the path, or of every team when no team is given, as a GeoJSON FeatureCollection. Answers raw GeoJSON rather than the standard envelope, so the URL can be handed straight to a map client.

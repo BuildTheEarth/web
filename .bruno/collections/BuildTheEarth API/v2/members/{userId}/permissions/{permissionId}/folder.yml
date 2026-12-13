@@ -1,0 +1,6 @@
+info:
+  name: "{permissionId}"
+  type: folder
+
+request:
+  auth: inherit

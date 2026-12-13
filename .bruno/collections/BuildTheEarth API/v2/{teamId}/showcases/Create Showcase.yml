@@ -1,0 +1,325 @@
+info:
+  name: Create Showcase
+  type: http
+  seq: 2
+  tags:
+    - Showcases
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v2/:teamId/showcases"
+  params:
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  body:
+    type: multipart-form
+    data:
+      - name: title
+        type: text
+        value: Empire State Building
+        description: The title of the showcase.
+      - name: city
+        type: text
+        value: New York
+        description: The city the showcase was built in.
+      - name: createdAt
+        type: text
+        value: 2025-04-19T16:45:18.767Z
+        description: The timestamp when the showcase was created. Defaults to the current time.
+      - name: uploadId
+        type: text
+        value: 00000000-0000-0000-0000-000000000000
+        description: An existing upload to link this showcase to, instead of sending a new image. Mutually exclusive with the image file.
+      - name: image
+        type: file
+        value: []
+        description: The image of the showcase. Mutually exclusive with uploadId.
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Showcase created successfully.
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: multipart-form
+        data:
+          - name: title
+            type: text
+            value: Empire State Building
+            description: The title of the showcase.
+          - name: city
+            type: text
+            value: New York
+            description: The city the showcase was built in.
+          - name: createdAt
+            type: text
+            value: 2025-04-19T16:45:18.767Z
+            description: The timestamp when the showcase was created. Defaults to the current time.
+          - name: uploadId
+            type: text
+            value: 00000000-0000-0000-0000-000000000000
+            description: An existing upload to link this showcase to, instead of sending a new image. Mutually exclusive with the image file.
+          - name: image
+            type: file
+            value: []
+            description: The image of the showcase. Mutually exclusive with uploadId.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "title": "Showcase Title",
+              "city": "New York",
+              "approved": false,
+              "createdAt": "2025-04-19T16:45:18.767Z",
+              "buildTeamId": "00000000-0000-0000-0000-000000000000",
+              "uploadId": "00000000-0000-0000-0000-000000000000",
+              "image": {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "name": "d1f4c0b8f9a24d4f",
+                "hash": "data:image/png;base64,iVBORw0KGgo=",
+                "width": 1920,
+                "height": 1080,
+                "checked": false,
+                "createdAt": "2025-04-19T16:45:18.767Z"
+              },
+              "buildTeam": {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "name": "Build Team Name",
+                "location": "Country",
+                "slug": "build-team-slug",
+                "icon": "https://example.com/icon.png"
+              }
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: multipart-form
+        data:
+          - name: title
+            type: text
+            value: Empire State Building
+            description: The title of the showcase.
+          - name: city
+            type: text
+            value: New York
+            description: The city the showcase was built in.
+          - name: createdAt
+            type: text
+            value: 2025-04-19T16:45:18.767Z
+            description: The timestamp when the showcase was created. Defaults to the current time.
+          - name: uploadId
+            type: text
+            value: 00000000-0000-0000-0000-000000000000
+            description: An existing upload to link this showcase to, instead of sending a new image. Mutually exclusive with the image file.
+          - name: image
+            type: file
+            value: []
+            description: The image of the showcase. Mutually exclusive with uploadId.
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: multipart-form
+        data:
+          - name: title
+            type: text
+            value: Empire State Building
+            description: The title of the showcase.
+          - name: city
+            type: text
+            value: New York
+            description: The city the showcase was built in.
+          - name: createdAt
+            type: text
+            value: 2025-04-19T16:45:18.767Z
+            description: The timestamp when the showcase was created. Defaults to the current time.
+          - name: uploadId
+            type: text
+            value: 00000000-0000-0000-0000-000000000000
+            description: An existing upload to link this showcase to, instead of sending a new image. Mutually exclusive with the image file.
+          - name: image
+            type: file
+            value: []
+            description: The image of the showcase. Mutually exclusive with uploadId.
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: Upload not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: multipart-form
+        data:
+          - name: title
+            type: text
+            value: Empire State Building
+            description: The title of the showcase.
+          - name: city
+            type: text
+            value: New York
+            description: The city the showcase was built in.
+          - name: createdAt
+            type: text
+            value: 2025-04-19T16:45:18.767Z
+            description: The timestamp when the showcase was created. Defaults to the current time.
+          - name: uploadId
+            type: text
+            value: 00000000-0000-0000-0000-000000000000
+            description: An existing upload to link this showcase to, instead of sending a new image. Mutually exclusive with the image file.
+          - name: image
+            type: file
+            value: []
+            description: The image of the showcase. Mutually exclusive with uploadId.
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Upload not found",
+            "message": "Upload not found"
+          }
+  - name: 413 Response
+    description: Payload Too Large
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: POST
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: multipart-form
+        data:
+          - name: title
+            type: text
+            value: Empire State Building
+            description: The title of the showcase.
+          - name: city
+            type: text
+            value: New York
+            description: The city the showcase was built in.
+          - name: createdAt
+            type: text
+            value: 2025-04-19T16:45:18.767Z
+            description: The timestamp when the showcase was created. Defaults to the current time.
+          - name: uploadId
+            type: text
+            value: 00000000-0000-0000-0000-000000000000
+            description: An existing upload to link this showcase to, instead of sending a new image. Mutually exclusive with the image file.
+          - name: image
+            type: file
+            value: []
+            description: The image of the showcase. Mutually exclusive with uploadId.
+    response:
+      status: 413
+      statusText: Payload Too Large
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 413,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Payload Too Large",
+            "message": "Payload Too Large"
+          }
+
+docs: Creates a new showcase for the currently authenticated team. Send the image as multipart/form-data, or reference an existing upload with uploadId.

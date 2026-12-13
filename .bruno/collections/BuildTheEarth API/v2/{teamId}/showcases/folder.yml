@@ -1,0 +1,6 @@
+info:
+  name: showcases
+  type: folder
+
+request:
+  auth: inherit

@@ -1,0 +1,200 @@
+info:
+  name: Get BuildTeam
+  type: http
+  seq: 2
+  tags:
+    - BuildTeams
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId"
+  params:
+    - name: teamId
+      value: ""
+      type: path
+      description: The ID of the build team, or its slug when the slug query parameter is set.
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+    - name: members
+      value: ""
+      type: query
+      description: Filter by members
+      disabled: true
+    - name: showcases
+      value: ""
+      type: query
+      description: Filter by showcases
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId"
+      method: GET
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: members
+          value: ""
+          type: query
+          description: Filter by members
+          disabled: true
+        - name: showcases
+          value: ""
+          type: query
+          description: Filter by showcases
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Build The Earth Germany",
+              "slug": "bte-germany",
+              "icon": "https://example.com/icon.png",
+              "backgroundImage": "https://example.com/background.png",
+              "invite": "https://discord.gg/buildtheearth",
+              "about": "",
+              "location": "Germany",
+              "ip": "buildtheearth.net;eu.buildtheearth.net",
+              "version": "1.12.2",
+              "color": "#1098AD",
+              "creatorId": "00000000-0000-0000-0000-000000000000",
+              "createdAt": "2025-04-19T16:45:18.767Z",
+              "acceptionMessage": "",
+              "rejectionMessage": "",
+              "trialMessage": "",
+              "allowTrial": false,
+              "allowApplications": true,
+              "allowBuilderClaim": true,
+              "instantAccept": false,
+              "_count": {
+                "members": 412,
+                "showcases": 37,
+                "claims": 1284
+              },
+              "socials": [
+                {
+                  "id": "00000000-0000-0000-0000-000000000000",
+                  "name": "Discord",
+                  "icon": "brand-discord",
+                  "url": "https://discord.gg/buildtheearth"
+                }
+              ],
+              "webhook": "https://example.com/hooks/buildtheearth"
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId"
+      method: GET
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: members
+          value: ""
+          type: query
+          description: Filter by members
+          disabled: true
+        - name: showcases
+          value: ""
+          type: query
+          description: Filter by showcases
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 404 Response
+    description: BuildTeam not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId"
+      method: GET
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: members
+          value: ""
+          type: query
+          description: Filter by members
+          disabled: true
+        - name: showcases
+          value: ""
+          type: query
+          description: Filter by showcases
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "BuildTeam not found",
+            "message": "BuildTeam not found"
+          }
+
+docs: Returns the build team in the path. Public, but a team authenticated as itself also gets the webhook URL it configured.

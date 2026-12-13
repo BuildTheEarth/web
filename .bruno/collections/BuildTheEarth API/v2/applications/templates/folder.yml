@@ -1,0 +1,6 @@
+info:
+  name: templates
+  type: folder
+
+request:
+  auth: inherit

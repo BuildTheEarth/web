@@ -1,0 +1,69 @@
+info:
+  name: Verify API Access Token
+  type: http
+  seq: 1
+  tags:
+    - Auth
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/auth"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/auth"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "sub": "00000000-0000-0000-0000-000000000000",
+              "id": "00000000-0000-0000-0000-000000000000",
+              "slug": "example-slug",
+              "iat": 1700000000
+            }
+          }
+  - name: 401 Response
+    description: "Error: Unauthorized"
+    request:
+      url: "{{baseUrl}}/v2/auth"
+      method: GET
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Error: Unauthorized",
+            "message": "Error: Unauthorized"
+          }
+
+docs: Verifies the API access token and returns the BuildTeam profile.

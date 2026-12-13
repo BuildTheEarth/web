@@ -1,0 +1,50 @@
+info:
+  name: Get Modpack BuildTeams
+  type: http
+  seq: 1
+  tags:
+    - BuildTeams
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/modpack"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/modpack"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Build The Earth Germany",
+              "ip": [
+                "buildtheearth.net",
+                "eu.buildtheearth.net"
+              ],
+              "version": "1.12.2",
+              "invite": "https://discord.gg/buildtheearth"
+            }
+          }
+
+docs: Returns what the Minecraft modpack needs about every build team, keyed by team ID. Unpaginated, because the modpack loads it once and looks teams up by ID.

@@ -1,0 +1,45 @@
+info:
+  name: API Version
+  type: http
+  seq: 1
+  tags:
+    - Utility
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/version"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/version"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "version": "2.0.0",
+              "apiVersion": "v2",
+              "name": "api-v2"
+            }
+          }
+
+docs: Returns the current version of the API.

@@ -1,0 +1,35 @@
+opencollection: 1.0.0
+
+info:
+  name: BuildTheEarth API
+  version: "1"
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+docs:
+  content: The BuildTheEarth API is a RESTful API that provides access to the BuildTheEarth project data and services.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    openapi:
+      - sourceUrl: ../../../apps/api-v2/openapi.json
+        groupBy: path
+        authPlacement: request
+        requestNameSource: summary
+        lastSyncDate: 2026-12-13T19:15:29.889Z
+        specHash: fb6f07c5087ee26cb8ecd564e86d814b
+        autoCheck: true
+        autoCheckInterval: 5

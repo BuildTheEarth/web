@@ -1,0 +1,101 @@
+info:
+  name: Get Modpack BuildTeam
+  type: http
+  seq: 1
+  tags:
+    - BuildTeams
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId/modpack"
+  params:
+    - name: teamId
+      value: ""
+      type: path
+      description: The ID of the build team, or its slug when the slug query parameter is set.
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/modpack"
+      method: GET
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "name": "Build The Earth Germany",
+              "ip": [
+                "buildtheearth.net",
+                "eu.buildtheearth.net"
+              ],
+              "version": "1.12.2",
+              "invite": "https://discord.gg/buildtheearth"
+            }
+          }
+  - name: 404 Response
+    description: BuildTeam not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/modpack"
+      method: GET
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "BuildTeam not found",
+            "message": "BuildTeam not found"
+          }
+
+docs: Returns what the Minecraft modpack needs about the build team in the path.
