@@ -20,8 +20,16 @@ import { useClipboard } from '@mantine/hooks'
 import { openConfirmModal } from '@mantine/modals'
 import { showNotification } from '@mantine/notifications'
 import { RichTextEditor, useRichTextEditorContext } from '@mantine/tiptap'
-import type { Application, ApplicationResponseTemplate, ApplicationStatus } from '@repo/db'
-import { IconCheck, IconDots, IconExternalLink, IconId, IconTemplate, IconX } from '@tabler/icons-react'
+import type { Application, ApplicationResponseTemplate, ApplicationStatus, User } from '@repo/db'
+import {
+	IconBrandDiscord,
+	IconCheck,
+	IconDots,
+	IconExternalLink,
+	IconId,
+	IconTemplate,
+	IconX,
+} from '@tabler/icons-react'
 import Highlight from '@tiptap/extension-highlight'
 import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
@@ -33,7 +41,12 @@ import StarterKit from '@tiptap/starter-kit'
 import { Fragment } from 'react'
 import { Markdown } from 'tiptap-markdown'
 
-export function EditMenu({ application }: { application: Application; slug?: string }) {
+export function EditMenu({
+	application,
+}: {
+	application: Application & { user?: Pick<User, 'ssoId' | 'discordId'> | null }
+	slug?: string
+}) {
 	const clipboard = useClipboard({ timeout: 500 })
 
 	return (
@@ -51,13 +64,22 @@ export function EditMenu({ application }: { application: Application; slug?: str
 				>
 					Copy ID
 				</MenuItem>
-				{application.userId && (
+				{application.user?.ssoId && (
 					<MenuItem
 						leftSection={<IconId style={{ width: rem(14), height: rem(14) }} />}
 						aria-label="Copy SSO ID"
-						onClick={() => clipboard.copy(application.userId)}
+						onClick={() => clipboard.copy(application.user?.ssoId)}
 					>
 						Copy SSO ID
+					</MenuItem>
+				)}
+				{application.user?.discordId && (
+					<MenuItem
+						leftSection={<IconBrandDiscord style={{ width: rem(14), height: rem(14) }} />}
+						aria-label="Copy Discord ID"
+						onClick={() => clipboard.copy(application.user?.discordId)}
+					>
+						Copy Discord ID
 					</MenuItem>
 				)}
 			</MenuDropdown>
