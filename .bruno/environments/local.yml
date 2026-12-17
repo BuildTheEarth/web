@@ -8,26 +8,24 @@ variables:
     description: BuildTeam UUID of the token's team
   - name: claimId
     value: 00000000-0000-0000-0000-000000000000
-    description: ""
   - name: showcaseId
     value: 00000000-0000-0000-0000-000000000000
-    description: ""
   - name: socialId
     value: 00000000-0000-0000-0000-000000000000
-    description: ""
   - name: questionId
     value: 00000000-0000-0000-0000-000000000000
-    description: ""
   - name: templateId
     value: 00000000-0000-0000-0000-000000000000
-    description: ""
   - name: applicationId
     value: 00000000-0000-0000-0000-000000000000
-    description: ""
   - name: userId
     value: 00000000-0000-0000-0000-000000000000
-    description: ""
   - secret: true
     name: teamToken
+    description: ''
   - secret: true
     name: accessToken
+    description: ''
+  - secret: true
+    name: token
+    description: ''
