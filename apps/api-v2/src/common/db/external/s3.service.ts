@@ -1,12 +1,12 @@
-import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common'
+import { ConfigService } from '@nestjs/config'
 
 /**
  * Default endpoint of the BuildTheEarth CDN, which fronts the S3 compatible
  * storage the v1 API already writes to.
  */
-export const DEFAULT_S3_ENDPOINT = 'https://cdn.buildtheearth.net';
+export const DEFAULT_S3_ENDPOINT = 'https://cdn.buildtheearth.net'
 
 /**
  * Thin wrapper around the object storage that holds user uploads.
@@ -17,20 +17,21 @@ export const DEFAULT_S3_ENDPOINT = 'https://cdn.buildtheearth.net';
  */
 @Injectable()
 export class S3Service {
-	private readonly logger = new Logger(S3Service.name);
-	private readonly client: S3Client | null = null;
-	private readonly uploadBucket: string | undefined;
+	private readonly logger = new Logger(S3Service.name)
+	private readonly client: S3Client | null = null
+	private readonly bucket: string | undefined
+	private readonly uploadFolder: string | undefined
 
 	constructor(private readonly configService: ConfigService) {
-		const accessKeyId = this.configService.get<string>('AWS_ACCESS_KEY');
-		const secretAccessKey = this.configService.get<string>('AWS_SECRET_KEY');
-		const region = this.configService.get<string>('AWS_REGION');
+		const accessKeyId = this.configService.get<string>('AWS_ACCESS_KEY')
+		const secretAccessKey = this.configService.get<string>('AWS_SECRET_KEY')
+		const region = this.configService.get<string>('AWS_REGION')
+		this.bucket = this.configService.get<string>('AWS_BUCKET_NAME')
+		this.uploadFolder = this.configService.get<string>('AWS_UPLOAD_FOLDER_NAME')?.replace(/^\/+|\/+$/g, '')
 
-		this.uploadBucket = this.configService.get<string>('AWS_UPLOAD_BUCKET_NAME');
-
-		if (!accessKeyId || !secretAccessKey || !region || !this.uploadBucket) {
-			this.logger.warn('AWS configuration is missing. S3Service will reject every request.');
-			return;
+		if (!accessKeyId || !secretAccessKey || !region || !this.bucket || !this.uploadFolder) {
+			this.logger.warn('AWS configuration is missing. S3Service will reject every request.')
+			return
 		}
 
 		this.client = new S3Client({
@@ -38,57 +39,62 @@ export class S3Service {
 			region,
 			endpoint: this.configService.get<string>('AWS_ENDPOINT') ?? DEFAULT_S3_ENDPOINT,
 			forcePathStyle: true,
-		});
+		})
 	}
 
 	/**
 	 * Whether the service has enough configuration to talk to the bucket.
 	 */
 	get isConfigured(): boolean {
-		return this.client !== null;
+		return this.client !== null
 	}
 
 	/**
-	 * Writes an object to the upload bucket.
-	 * @param key Key to store the object under.
+	 * Writes an object to the upload folder of the bucket.
+	 * @param key Key to store the object under, relative to the upload folder.
 	 * @param body Raw bytes of the object.
 	 * @param contentType MIME type reported to clients that fetch the object.
 	 * @throws ServiceUnavailableException if the service is not configured.
 	 */
 	async putObject(key: string, body: Buffer, contentType: string): Promise<void> {
-		const client = this.requireClient();
+		const client = this.requireClient()
 
 		await client.send(
 			new PutObjectCommand({
-				Bucket: this.uploadBucket,
-				Key: key,
+				Bucket: this.bucket,
+				Key: this.objectKey(key),
 				Body: body,
 				ContentType: contentType,
 			}),
-		);
+		)
 	}
 
 	/**
-	 * Removes an object from the upload bucket.
-	 * @param key Key the object is stored under.
+	 * Removes an object from the upload folder of the bucket.
+	 * @param key Key the object is stored under, relative to the upload folder.
 	 * @throws ServiceUnavailableException if the service is not configured.
 	 */
 	async deleteObject(key: string): Promise<void> {
-		const client = this.requireClient();
+		const client = this.requireClient()
 
 		await client.send(
 			new DeleteObjectCommand({
-				Bucket: this.uploadBucket,
-				Key: key,
+				Bucket: this.bucket,
+				Key: this.objectKey(key),
 			}),
-		);
+		)
+	}
+
+	/** Prefixes a key with the upload folder. */
+	private objectKey(key: string): string {
+		return `${this.uploadFolder}/${key}`
 	}
 
 	private requireClient(): S3Client {
 		if (!this.client) {
-			throw new ServiceUnavailableException('File storage is not configured');
+			throw new ServiceUnavailableException('File storage is not configured')
 		}
 
-		return this.client;
+		return this.client
 	}
 }
