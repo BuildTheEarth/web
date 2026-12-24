@@ -8,6 +8,7 @@ import { SyncClaimOsmTask } from './claims/syncClaimOsm.task'
 import { SendDiscordDmTask } from './discord/sendDm.task'
 import { SendDiscordLogTask } from './discord/sendLog.task'
 import { SyncDiscordRolesTask } from './discord/syncDiscordRoles.task'
+import { SyncDiscordTeamRolesTask } from './discord/syncDiscordTeamRoles.task'
 import { RevalidateWebsitePageTask } from './website/revalidatePage.task'
 
 export type TaskConstructor = new () => BaseTask
@@ -28,4 +29,5 @@ register(PurgeVerificationsTask)
 register(RemindApplicationsTask)
 register(SyncClaimOsmTask)
 register(SyncDiscordRolesTask)
+register(SyncDiscordTeamRolesTask)
 register(RevalidateWebsitePageTask)

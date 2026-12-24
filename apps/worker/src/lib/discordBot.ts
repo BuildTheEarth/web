@@ -36,6 +36,8 @@ export enum DiscordBotEmojis {
 	APPROVED = 'APPROVED',
 }
 
+export type DiscordTeamRoleKey = 'TEAM_OWNER' | 'BUILD_TEAM_STAFF'
+
 export const discordBotMessageMessageSchema = z.object({
 	title: z.string(),
 	emoji: z.nativeEnum(DiscordBotEmojis),
@@ -112,4 +114,53 @@ export async function updateBuilderRole(discordId: string, isBuilder: boolean): 
 		console.error(e)
 		return false
 	}
+}
+
+export async function modifyDiscordRoles(
+	discordId: string,
+	add: boolean,
+	roles: DiscordTeamRoleKey[],
+): Promise<{
+	notFound: boolean
+	modified: string[]
+	failed: { roleKey: string; error: string }[]
+}> {
+	const res = await fetch(process.env.DISCORD_BOT_API_URL + '/api/v1/role/' + discordId, {
+		method: 'POST',
+		headers: {
+			'Content-Type': 'application/json',
+			Authorization: `Bearer ${process.env.DISCORD_BOT_SECRET}`,
+		},
+		body: JSON.stringify({ add, roles }),
+	})
+
+	if (res.status === 404) {
+		return { notFound: true, modified: [], failed: [] }
+	}
+
+	if (!res.ok) {
+		const text = await res.text().catch(() => '')
+		throw new Error(`Status ${res.status} - ${text}`)
+	}
+
+	const json = (await res.json()) as {
+		results?: {
+			main?: { success?: string[]; failure?: { roleKey: string; error: string }[] }
+			staff?: { success?: string[]; failure?: { roleKey: string; error: string }[] }
+		}
+	}
+
+	const servers = [json.results?.main, json.results?.staff]
+
+	const modified = new Set(servers.flatMap((s) => s?.success ?? []))
+
+	const failed = roles
+		.filter((role) => !modified.has(role))
+		.map((role) => ({
+			roleKey: role,
+			error:
+				servers.flatMap((s) => s?.failure ?? []).find((f) => f.roleKey === role)?.error ?? 'Not modified by the bot',
+		}))
+
+	return { notFound: false, modified: [...modified], failed }
 }
