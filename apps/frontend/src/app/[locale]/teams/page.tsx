@@ -128,7 +128,7 @@ export default async function Page({
 												<Tooltip label={t('tooltip.location')}>
 													<IconPin size={16} />
 												</Tooltip>
-												{element.location.length > 2 ? (
+												{location.length > 2 ? (
 													<Tooltip label={location.slice(2).join(', ')}>
 														<Text size="xs" c="dimmed">
 															{location.slice(0, 2).join(', ')} +{location.length - 2}
