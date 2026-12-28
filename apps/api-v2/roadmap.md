@@ -147,7 +147,7 @@ del /applications/templates/[tempId]
 
 ( \
 ✅ get /areas/images \
-del /areas/[areaId]/images/[imgId] \
+✅ del /areas/[areaId]/images/[imgId] \
 )
 
 ## Showcases

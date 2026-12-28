@@ -1,0 +1,6 @@
+info:
+  name: images
+  type: folder
+
+request:
+  auth: inherit

@@ -2,6 +2,7 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/common/db/prisma.service';
 import { WorkerJob } from 'src/common/queue/jobs';
 import { QueueService } from 'src/common/queue/queue.service';
+import { UploadsService } from 'src/common/uploads/uploads.service';
 import { AreasService, MAX_IMPORT_AREAS } from 'src/sections/areas/areas.service';
 
 describe('AreasService', () => {
@@ -49,7 +50,7 @@ describe('AreasService', () => {
 		};
 		queueService = { dispatch: jest.fn().mockResolvedValue(true), dispatchAll: jest.fn().mockResolvedValue(0) };
 
-		areasService = new AreasService(prismaService as unknown as PrismaService, queueService as unknown as QueueService);
+		areasService = new AreasService(prismaService as unknown as PrismaService, queueService as unknown as QueueService, {} as UploadsService);
 	});
 
 	describe('findAll', () => {

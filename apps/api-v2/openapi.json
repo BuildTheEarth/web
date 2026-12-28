@@ -4726,6 +4726,214 @@
 				"tags": ["Areas"]
 			}
 		},
+		"/v2/areas/{id}/images/{imageId}": {
+			"delete": {
+				"description": "Removes the image from the area with the given ID if that area belongs to the currently authenticated team. The image itself is deleted with it, unless a showcase still uses it. With external set, the area ID is read as the one the area carries in the team system instead.",
+				"operationId": "AreasController_deleteImage[0]_v2",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "imageId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "external",
+						"required": false,
+						"in": "query",
+						"description": "Read the area ID as an externalId.",
+						"schema": {
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "teamId",
+						"required": false,
+						"in": "path",
+						"description": "Must be the authenticated team when given.",
+						"schema": {}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Image deleted successfully.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/AreaImageDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Image not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Image not found",
+									"message": "Image not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"bearer": []
+					}
+				],
+				"summary": "Delete Area Image",
+				"tags": ["Areas"]
+			}
+		},
+		"/v2/{teamId}/areas/{id}/images/{imageId}": {
+			"delete": {
+				"description": "Removes the image from the area with the given ID if that area belongs to the currently authenticated team. The image itself is deleted with it, unless a showcase still uses it. With external set, the area ID is read as the one the area carries in the team system instead.",
+				"operationId": "AreasController_deleteImage[1]_v2",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "imageId",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "external",
+						"required": false,
+						"in": "query",
+						"description": "Read the area ID as an externalId.",
+						"schema": {
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "teamId",
+						"required": false,
+						"in": "path",
+						"description": "Must be the authenticated team when given.",
+						"schema": {}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Image deleted successfully.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/AreaImageDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Image not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Image not found",
+									"message": "Image not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"bearer": []
+					}
+				],
+				"summary": "Delete Area Image",
+				"tags": ["Areas"]
+			}
+		},
 		"/v2/showcases": {
 			"get": {
 				"description": "Returns the showcases of the team in the path, or of every team when no team is given. Both forms are public.",

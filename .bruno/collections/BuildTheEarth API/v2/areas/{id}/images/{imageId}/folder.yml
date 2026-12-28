@@ -1,0 +1,6 @@
+info:
+  name: "{imageId}"
+  type: folder
+
+request:
+  auth: inherit
