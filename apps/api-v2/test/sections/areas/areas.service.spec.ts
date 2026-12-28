@@ -197,15 +197,12 @@ describe('AreasService', () => {
 			expect(queueService.dispatch).toHaveBeenCalledWith(WorkerJob.SyncAreaOsm, { claimId: 'area-1' });
 		});
 
-		it('should announce the creation to the team webhook and the Discord log', async () => {
+		it('should announce the creation to the Discord log but not to the team webhook', async () => {
 			prismaService.claim.create.mockResolvedValue(areaRow());
 
 			await areasService.create({ area }, 'team-123');
 
-			expect(queueService.dispatch).toHaveBeenCalledWith(
-				WorkerJob.BuildTeamWebhook,
-				expect.objectContaining({ type: 'CLAIM_CREATE', destination: [{ id: 'team-123' }] }),
-			);
+			expect(queueService.dispatch).not.toHaveBeenCalledWith(WorkerJob.BuildTeamWebhook, expect.anything());
 			expect(queueService.dispatch).toHaveBeenCalledWith(WorkerJob.SendDiscordLog, expect.any(Object));
 		});
 
@@ -276,10 +273,7 @@ describe('AreasService', () => {
 			await areasService.update('area-1', false, { name: 'Updated' }, 'team-123');
 
 			expect(queueService.dispatch).not.toHaveBeenCalledWith(WorkerJob.SyncAreaOsm, expect.anything());
-			expect(queueService.dispatch).toHaveBeenCalledWith(
-				WorkerJob.BuildTeamWebhook,
-				expect.objectContaining({ type: 'CLAIM_UPDATE' }),
-			);
+			expect(queueService.dispatch).not.toHaveBeenCalledWith(WorkerJob.BuildTeamWebhook, expect.anything());
 		});
 
 		it('should re-run the OpenStreetMap sync when the outline changed', async () => {
@@ -311,10 +305,7 @@ describe('AreasService', () => {
 			const result = await areasService.delete('area-1', false, 'team-123');
 
 			expect(prismaService.claim.delete).toHaveBeenCalledWith({ where: { id: 'area-1' } });
-			expect(queueService.dispatch).toHaveBeenCalledWith(
-				WorkerJob.BuildTeamWebhook,
-				expect.objectContaining({ type: 'CLAIM_DELETE' }),
-			);
+			expect(queueService.dispatch).not.toHaveBeenCalledWith(WorkerJob.BuildTeamWebhook, expect.anything());
 			expect(queueService.dispatch).not.toHaveBeenCalledWith(WorkerJob.SyncAreaOsm, expect.anything());
 			expect(result).toEqual(areaRow());
 		});
@@ -366,10 +357,7 @@ describe('AreasService', () => {
 			await areasService.importMany([{ area, externalId: 'a' }], 'team-123');
 
 			expect(queueService.dispatch).toHaveBeenCalledWith(WorkerJob.SyncAreaOsm, { claimId: 'area-1' });
-			expect(queueService.dispatch).toHaveBeenCalledWith(
-				WorkerJob.BuildTeamWebhook,
-				expect.objectContaining({ type: 'CLAIM_CREATE' }),
-			);
+			expect(queueService.dispatch).not.toHaveBeenCalledWith(WorkerJob.BuildTeamWebhook, expect.anything());
 		});
 
 		it('should leave areas that are not part of the payload untouched', async () => {

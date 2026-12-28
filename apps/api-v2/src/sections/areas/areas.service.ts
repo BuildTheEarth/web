@@ -4,7 +4,7 @@ import { PrismaService } from 'src/common/db/prisma.service'
 import { FilterParams } from 'src/common/decorators/filter.decorator'
 import { PaginationParams } from 'src/common/decorators/pagination.decorator'
 import { SortingParams } from 'src/common/decorators/sorting.decorator'
-import { BuildTeamWebhookEvent, WorkerJob } from 'src/common/queue/jobs'
+import { WorkerJob } from 'src/common/queue/jobs'
 import { QueueService } from 'src/common/queue/queue.service'
 import { AreaUserRefDto, CreateAreaDto } from './dto/create.area.dto'
 import { ImportAreaDto } from './dto/import.area.dto'
@@ -43,6 +43,9 @@ const BUILD_TEAM_SELECT = {
 	icon: true,
 	allowBuilderClaim: true,
 } as const
+
+/** What happened to an area, as the staff Discord log words it. */
+type AreaChange = 'created' | 'updated' | 'deleted'
 
 @Injectable()
 export class AreasService {
@@ -237,7 +240,7 @@ export class AreasService {
 			},
 		})
 
-		await this.announce(BuildTeamWebhookEvent.AreaCreate, area, buildTeamId)
+		await this.announce('created', area)
 
 		return area
 	}
@@ -322,15 +325,7 @@ export class AreasService {
 		)
 
 		await Promise.all(
-			areas.map((area) =>
-				this.announce(
-					existingByExternalId.has(area.externalId)
-						? BuildTeamWebhookEvent.AreaUpdate
-						: BuildTeamWebhookEvent.AreaCreate,
-					area,
-					buildTeamId,
-				),
-			),
+			areas.map((area) => this.announce(existingByExternalId.has(area.externalId) ? 'updated' : 'created', area)),
 		)
 
 		return {
@@ -379,7 +374,7 @@ export class AreasService {
 
 		// Only worth re-deriving when the outline moved; the counts and the geocoded
 		// name are properties of the outline, not of the rest of the area.
-		await this.announce(BuildTeamWebhookEvent.AreaUpdate, updated, buildTeamId, Boolean(dto.area))
+		await this.announce('updated', updated, Boolean(dto.area))
 
 		return updated
 	}
@@ -403,7 +398,7 @@ export class AreasService {
 
 		await this.prisma.claim.delete({ where: { id: area.id } })
 
-		await this.announce(BuildTeamWebhookEvent.AreaDelete, area, buildTeamId, false)
+		await this.announce('deleted', area, false)
 
 		return area
 	}
@@ -423,22 +418,20 @@ export class AreasService {
 
 	/**
 	 * Tells the outside world that an area changed, without making the request wait
-	 * for any of it: the team's webhook, the staff Discord log, and — when the
-	 * outline changed — the OpenStreetMap sync that fills in the derived columns.
+	 * for any of it: the staff Discord log, and — when the outline changed — the
+	 * OpenStreetMap sync that fills in the derived columns.
+	 *
+	 * The team's own webhook is left out on purpose. Every change made here comes
+	 * from the team's token, so an event would only echo its own request back, and a
+	 * handler that writes what it receives would loop.
 	 */
 	private async announce(
-		event: BuildTeamWebhookEvent,
+		change: AreaChange,
 		area: { id: string; name: string; finished: boolean; active: boolean; createdAt: Date },
-		buildTeamId: string,
 		syncOsm = true,
 	) {
 		await Promise.all([
-			this.queue.dispatch(WorkerJob.BuildTeamWebhook, {
-				type: event,
-				data: area,
-				destination: [{ id: buildTeamId }],
-			}),
-			this.queue.dispatch(WorkerJob.SendDiscordLog, this.discordLogFor(event, area)),
+			this.queue.dispatch(WorkerJob.SendDiscordLog, this.discordLogFor(change, area)),
 			...(syncOsm ? [this.queue.dispatch(WorkerJob.SyncAreaOsm, { claimId: area.id })] : []),
 		])
 	}
@@ -448,22 +441,16 @@ export class AreasService {
 	 * the one v1 posted.
 	 */
 	private discordLogFor(
-		event: BuildTeamWebhookEvent,
+		change: AreaChange,
 		area: { id: string; name: string; finished: boolean; active: boolean; createdAt: Date },
 	): Record<string, unknown> {
-		const titles: Partial<Record<BuildTeamWebhookEvent, string>> = {
-			[BuildTeamWebhookEvent.AreaCreate]: 'Area created',
-			[BuildTeamWebhookEvent.AreaUpdate]: 'Area updated',
-			[BuildTeamWebhookEvent.AreaDelete]: 'Area deleted',
-		}
-
 		return {
 			username: 'Areas',
 			embeds: [
 				{
 					title: area.name || area.id,
 					url: `${process.env.FRONTEND_URL ?? ''}/map?claim=${area.id}`,
-					author: { name: titles[event] ?? 'Area changed' },
+					author: { name: `Area ${change}` },
 					fields: [
 						{ name: 'Finished', value: area.finished ? '✅' : '❌', inline: true },
 						{ name: 'Active', value: area.active ? '✅' : '❌', inline: true },
