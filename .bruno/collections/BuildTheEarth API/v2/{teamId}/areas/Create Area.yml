@@ -35,14 +35,16 @@ http:
           "id": "00000000-0000-0000-0000-000000000000",
           "ssoId": "00000000-0000-0000-0000-000000000000",
           "discordId": "123456789012345678",
-          "minecraft": "Notch"
+          "minecraft": "Notch",
+          "username": "notch"
         },
         "builders": [
           {
             "id": "00000000-0000-0000-0000-000000000000",
             "ssoId": "00000000-0000-0000-0000-000000000000",
             "discordId": "123456789012345678",
-            "minecraft": "Notch"
+            "minecraft": "Notch",
+            "username": "notch"
           }
         ]
       }
@@ -90,14 +92,16 @@ examples:
               "id": "00000000-0000-0000-0000-000000000000",
               "ssoId": "00000000-0000-0000-0000-000000000000",
               "discordId": "123456789012345678",
-              "minecraft": "Notch"
+              "minecraft": "Notch",
+              "username": "notch"
             },
             "builders": [
               {
                 "id": "00000000-0000-0000-0000-000000000000",
                 "ssoId": "00000000-0000-0000-0000-000000000000",
                 "discordId": "123456789012345678",
-                "minecraft": "Notch"
+                "minecraft": "Notch",
+                "username": "notch"
               }
             ]
           }
@@ -209,14 +213,16 @@ examples:
               "id": "00000000-0000-0000-0000-000000000000",
               "ssoId": "00000000-0000-0000-0000-000000000000",
               "discordId": "123456789012345678",
-              "minecraft": "Notch"
+              "minecraft": "Notch",
+              "username": "notch"
             },
             "builders": [
               {
                 "id": "00000000-0000-0000-0000-000000000000",
                 "ssoId": "00000000-0000-0000-0000-000000000000",
                 "discordId": "123456789012345678",
-                "minecraft": "Notch"
+                "minecraft": "Notch",
+                "username": "notch"
               }
             ]
           }
@@ -268,14 +274,16 @@ examples:
               "id": "00000000-0000-0000-0000-000000000000",
               "ssoId": "00000000-0000-0000-0000-000000000000",
               "discordId": "123456789012345678",
-              "minecraft": "Notch"
+              "minecraft": "Notch",
+              "username": "notch"
             },
             "builders": [
               {
                 "id": "00000000-0000-0000-0000-000000000000",
                 "ssoId": "00000000-0000-0000-0000-000000000000",
                 "discordId": "123456789012345678",
-                "minecraft": "Notch"
+                "minecraft": "Notch",
+                "username": "notch"
               }
             ]
           }
@@ -327,14 +335,16 @@ examples:
               "id": "00000000-0000-0000-0000-000000000000",
               "ssoId": "00000000-0000-0000-0000-000000000000",
               "discordId": "123456789012345678",
-              "minecraft": "Notch"
+              "minecraft": "Notch",
+              "username": "notch"
             },
             "builders": [
               {
                 "id": "00000000-0000-0000-0000-000000000000",
                 "ssoId": "00000000-0000-0000-0000-000000000000",
                 "discordId": "123456789012345678",
-                "minecraft": "Notch"
+                "minecraft": "Notch",
+                "username": "notch"
               }
             ]
           }

@@ -54,6 +54,12 @@ export class AreaUserRefDto {
 	@IsNotEmpty()
 	@IsOptional()
 	minecraft?: string;
+
+	@ApiPropertyOptional({ example: 'notch', description: 'The BuildTheEarth username of the user.' })
+	@IsString()
+	@IsNotEmpty()
+	@IsOptional()
+	username?: string;
 }
 
 export class CreateAreaDto {

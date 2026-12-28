@@ -10199,6 +10199,11 @@
 						"type": "string",
 						"example": "Notch",
 						"description": "The Minecraft name of the user."
+					},
+					"username": {
+						"type": "string",
+						"example": "notch",
+						"description": "The BuildTheEarth username of the user."
 					}
 				}
 			},
