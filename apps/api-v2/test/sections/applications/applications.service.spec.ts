@@ -89,10 +89,7 @@ describe('ApplicationsService', () => {
 			prismaService.user.findUnique.mockResolvedValue({ id: 'user-1' });
 			prismaService.application.create.mockResolvedValue({ id: 'application-1' });
 
-			await applicationsService.create(
-				{ userId: 'user-1', createdAt: '2020-05-04T00:00:00.000Z' } as any,
-				'team-123',
-			);
+			await applicationsService.create({ userId: 'user-1', createdAt: '2020-05-04T00:00:00.000Z' } as any, 'team-123');
 
 			expect(prismaService.application.create).toHaveBeenCalledWith({
 				data: expect.objectContaining({ createdAt: '2020-05-04T00:00:00.000Z' }),
@@ -136,6 +133,7 @@ describe('ApplicationsService', () => {
 
 	describe('review', () => {
 		it('should update the application with a terminal status and reviewedAt timestamp', async () => {
+			prismaService.user.findUnique.mockResolvedValue({ id: 'reviewer-1' });
 			prismaService.application.updateMany.mockResolvedValue({ count: 1 });
 			prismaService.application.findUnique.mockResolvedValue({ id: 'application-1' });
 

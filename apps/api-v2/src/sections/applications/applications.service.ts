@@ -66,16 +66,13 @@ export class ApplicationsService {
 	 * @param createApplicationDto - Data transfer object for creating an application.
 	 * @param buildteamId - ID of the build team to associate with the application.
 	 * @returns The created application.
+	 * @throws BadRequestException if the user or the reviewer does not exist.
 	 */
 	async create(createApplicationDto: CreateApplicationDto, buildteamId: string) {
-		// TODO inject the userService to check if the user exists
-		const userExists = await this.prisma.user.findUnique({
-			where: { id: createApplicationDto.userId },
-		});
-
-		if (!userExists) {
-			throw new BadRequestException('User does not exist');
-		}
+		await Promise.all([
+			this.requireUser(createApplicationDto.userId, 'User does not exist'),
+			this.requireUser(createApplicationDto.reviewerId, 'Reviewer does not exist'),
+		]);
 
 		const applicationData: ApplicationDto = {
 			id: randomUUID(),
@@ -120,11 +117,12 @@ export class ApplicationsService {
 	 * @param reviewApplicationDto The data transfer object containing the review details (status, reviewerId, reason, etc.).
 	 * @param buildteamId ID of the team the application has to belong to.
 	 * @returns The updated application.
+	 * @throws BadRequestException if the reviewer does not exist.
 	 * @throws NotFoundException if the application does not exist or belongs to another team.
 	 */
 	async review(id: string, reviewApplicationDto: ReviewApplicationDto, buildteamId: string) {
-		// TODO inject the userService to check if the reviewer exists (if reviewerId is provided)
 		const reviewerId = reviewApplicationDto.reviewerId ?? null;
+		await this.requireUser(reviewerId, 'Reviewer does not exist');
 
 		const status = reviewApplicationDto.status ?? ApplicationStatus.REVIEWING;
 
@@ -150,5 +148,24 @@ export class ApplicationsService {
 		}
 
 		return await this.prisma.application.findUnique({ where: { id } });
+	}
+
+	/**
+	 * Makes sure a user named in a request body exists, so that a bad ID is reported
+	 * to the caller instead of failing on the foreign key.
+	 * @param id ID of the user, or nothing when the caller did not name one.
+	 * @param message Message of the exception.
+	 * @throws BadRequestException if no such user exists.
+	 */
+	private async requireUser(id: string | null | undefined, message: string) {
+		if (!id) {
+			return;
+		}
+
+		const user = await this.prisma.user.findUnique({ where: { id }, select: { id: true } });
+
+		if (!user) {
+			throw new BadRequestException(message);
+		}
 	}
 }
