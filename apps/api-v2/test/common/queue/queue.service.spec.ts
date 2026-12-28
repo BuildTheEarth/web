@@ -28,7 +28,7 @@ describe('QueueService', () => {
 		it('should drop jobs instead of throwing, so a write is never undone by a missing queue', async () => {
 			const queueService = new QueueService();
 
-			await expect(queueService.dispatch(WorkerJob.SyncClaimOsm, { claimId: 'claim-1' })).resolves.toBe(false);
+			await expect(queueService.dispatch(WorkerJob.SyncAreaOsm, { claimId: 'area-1' })).resolves.toBe(false);
 			expect(add).not.toHaveBeenCalled();
 		});
 
@@ -47,8 +47,8 @@ describe('QueueService', () => {
 		it('should add the job under its worker task name', async () => {
 			const queueService = new QueueService();
 
-			await expect(queueService.dispatch(WorkerJob.SyncClaimOsm, { claimId: 'claim-1' })).resolves.toBe(true);
-			expect(add).toHaveBeenCalledWith('SYNC_CLAIM_OSM', { claimId: 'claim-1' });
+			await expect(queueService.dispatch(WorkerJob.SyncAreaOsm, { claimId: 'area-1' })).resolves.toBe(true);
+			expect(add).toHaveBeenCalledWith('SYNC_CLAIM_OSM', { claimId: 'area-1' });
 		});
 
 		it('should report a failure rather than propagate it', async () => {
@@ -62,10 +62,10 @@ describe('QueueService', () => {
 			add.mockResolvedValueOnce({}).mockRejectedValueOnce(new Error('redis is down')).mockResolvedValueOnce({});
 			const queueService = new QueueService();
 
-			const queued = await queueService.dispatchAll(WorkerJob.SyncClaimOsm, [
-				{ claimId: 'claim-1' },
-				{ claimId: 'claim-2' },
-				{ claimId: 'claim-3' },
+			const queued = await queueService.dispatchAll(WorkerJob.SyncAreaOsm, [
+				{ claimId: 'area-1' },
+				{ claimId: 'area-2' },
+				{ claimId: 'area-3' },
 			]);
 
 			expect(queued).toBe(2);

@@ -178,7 +178,7 @@ export class ShowcasesController {
 	@ApiOperation({
 		summary: 'Delete Showcase',
 		description:
-			'Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless a claim or another showcase still uses it.',
+			'Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless an area or another showcase still uses it.',
 	})
 	@ApiParam({ name: 'teamId', required: false, description: 'Must be the authenticated team when given.' })
 	@ApiResponse({ status: 200, description: 'Showcase deleted successfully.' })

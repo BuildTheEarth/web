@@ -1,0 +1,6 @@
+info:
+  name: areas.geojson
+  type: folder
+
+request:
+  auth: inherit

@@ -18,7 +18,7 @@ const DEFAULT_JOB_OPTIONS = {
 /**
  * Hands work that does not belong in a request to `apps/worker`.
  *
- * Anything slow or externally dependent — reverse geocoding a claim, delivering
+ * Anything slow or externally dependent — reverse geocoding an area, delivering
  * a webhook, posting to Discord — is queued rather than awaited, so a request
  * never waits on a third party and a third party being down never fails a write
  * that already succeeded.

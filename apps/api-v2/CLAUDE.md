@@ -39,7 +39,7 @@ Only `apps/api-v2` has tests (Jest + ts-jest). There is no turbo `test` task, so
 
 ```bash
 yarn ws api-v2 test                                   # all specs
-yarn ws api-v2 test test/sections/claims              # by path
+yarn ws api-v2 test test/sections/areas              # by path
 yarn ws api-v2 test -t "should apply pagination"      # single test by name
 yarn ws api-v2 test:watch
 yarn ws api-v2 test:cov

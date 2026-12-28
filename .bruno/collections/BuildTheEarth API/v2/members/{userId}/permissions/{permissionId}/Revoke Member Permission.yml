@@ -68,7 +68,7 @@ examples:
               "buildTeamId": "00000000-0000-0000-0000-000000000000",
               "permission": {
                 "id": "team.claim.list",
-                "description": "May list the claims of a team.",
+                "description": "May list the areas of a team.",
                 "defaultValue": false,
                 "global": false
               }
