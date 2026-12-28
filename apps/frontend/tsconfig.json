@@ -8,6 +8,7 @@
 		],
 		"baseUrl": ".",
 		"paths": {
+			"@repo/shared/*": ["../../packages/shared/src/*"],
 			"@/*": ["./src/*"],
 			// "@/components/*": ["src/components/*"],
 			// "@/typings/*": ["typings/*"],

@@ -77,6 +77,7 @@ export default async function Page({
 					id: true,
 					username: true,
 					ssoId: true,
+					minecraft: true,
 				},
 			},
 			reviewer: {

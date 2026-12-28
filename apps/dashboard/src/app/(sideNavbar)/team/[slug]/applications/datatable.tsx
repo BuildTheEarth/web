@@ -53,6 +53,7 @@ export default function ApplicationsDatatable({
 			id: string
 			username: string | null
 			ssoId: string
+			minecraft: string | null
 		}
 		reviewer: {
 			id: string
@@ -88,7 +89,7 @@ export default function ApplicationsDatatable({
 				{
 					accessor: 'user',
 					render: ({ user }) => {
-						return <UserDisplay user={{ id: user.id, username: user.username || '', ssoId: user.ssoId }} noAnchor />
+						return <UserDisplay user={user} noAnchor />
 					},
 				},
 				{

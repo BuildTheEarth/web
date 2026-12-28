@@ -163,13 +163,13 @@ export const getStatisticsData = async (filter: StatsFilter) => {
 	const sizeDistribution = Object.entries(sizeRanges).map(([name, value]) => ({ name, value }))
 
 	const builderStats: {
-		[key: string]: { claims: number; buildings: number; size: number }
+		[key: string]: { minecraft: string | null; claims: number; buildings: number; size: number }
 	} = {}
 	claims.forEach((c) => {
 		const name = c.owner?.username || 'Unknown Builder'
 
 		if (!builderStats[name]) {
-			builderStats[name] = { claims: 0, buildings: 0, size: 0 }
+			builderStats[name] = { minecraft: c.owner?.minecraft ?? null, claims: 0, buildings: 0, size: 0 }
 		}
 
 		builderStats[name].claims++
