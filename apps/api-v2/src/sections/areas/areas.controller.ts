@@ -1,4 +1,17 @@
-import { Body, Controller, Delete, Get, Param, ParseArrayPipe, Post, Put, Query, Req } from '@nestjs/common';
+import {
+	applyDecorators,
+	Body,
+	Controller,
+	Delete,
+	Get,
+	Param,
+	ParseArrayPipe,
+	Post,
+	Put,
+	Query,
+	Req,
+	UseInterceptors,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
 import { Request } from 'express';
 import {
@@ -22,6 +35,23 @@ import { AreaDto, AreaImageDto } from './dto/area.dto';
 import { CreateAreaDto } from './dto/create.area.dto';
 import { ImportAreaDto } from './dto/import.area.dto';
 import { UpdateAreaDto } from './dto/update.area.dto';
+import { CoordinateTypeInterceptor } from './interceptors/coordinate-type.interceptor';
+import { CoordinateType } from './util/coordinates';
+
+const COORD_TYPE_DESCRIPTION =
+	'The format of the sent area. string: "lng, lat; lng, lat". object: [{lat, lng}] or [{lat, lon}]. stringarray: ["lng, lat"]. array: [["lng", "lat"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.';
+
+/** Lets a route take its outline in any of the formats v1 accepted. */
+const AcceptsCoordinateType = () =>
+	applyDecorators(
+		UseInterceptors(CoordinateTypeInterceptor),
+		ApiQuery({
+			name: 'coordType',
+			required: false,
+			enum: CoordinateType,
+			description: COORD_TYPE_DESCRIPTION,
+		}),
+	);
 
 /**
  * Every route is registered twice: once bare, and once behind a `:teamId`
@@ -183,6 +213,7 @@ export class AreasController {
 	 */
 	@Post(['areas', ':teamId/areas'])
 	@ApiBearerAuth()
+	@AcceptsCoordinateType()
 	@ApiOperation({
 		summary: 'Create Area',
 		description:
@@ -202,6 +233,7 @@ export class AreasController {
 	 */
 	@Post(['areas/import', ':teamId/areas/import'])
 	@ApiBearerAuth()
+	@AcceptsCoordinateType()
 	@ApiOperation({
 		summary: 'Import Areas',
 		description: `Creates and updates areas of the currently authenticated team in one request, matched on externalId. Areas of the team that are not part of the payload are left untouched. At most ${MAX_IMPORT_AREAS} areas can be sent at once.`,
@@ -225,6 +257,7 @@ export class AreasController {
 	 */
 	@Put(['areas/:id', ':teamId/areas/:id'])
 	@ApiBearerAuth()
+	@AcceptsCoordinateType()
 	@ApiOperation({
 		summary: 'Update Area',
 		description:
