@@ -10,7 +10,7 @@ import { ResponseInterceptor } from 'src/common/interceptors/response.intercepto
 
 /**
  * BuildTeamsController owns `/` and `/:teamId`, and that wildcard matches any
- * top level path — `/claims`, `/socials`, `/health` and the rest included. The
+ * top level path — `/areas`, `/socials`, `/health` and the rest included. The
  * only thing keeping those apart is registration order, which nothing but a
  * request through the real router can check, so it is checked here.
  */
@@ -78,7 +78,7 @@ describe('build team routes', () => {
 
 	describe('the root wildcard does not swallow other sections', () => {
 		it.each([
-			['/v2/claims', 'claim'],
+			['/v2/areas', 'claim'],
 			['/v2/socials', 'social'],
 		])('routes %s to its own controller, not to a build team', async (path, model) => {
 			await request(app.getHttpServer()).get(path).set('Authorization', `Bearer ${token}`).expect(200);

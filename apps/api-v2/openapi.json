@@ -2636,7 +2636,7 @@
 				"tags": ["Applications"]
 			},
 			"put": {
-				"description": "Review and update an application (set status, reason, claim, etc) of the currently authenticated team.",
+				"description": "Review and update an application (set status, reason, area, etc) of the currently authenticated team.",
 				"operationId": "ApplicationsController_reviewApplication[0]_v2",
 				"parameters": [
 					{
@@ -2835,7 +2835,7 @@
 				"tags": ["Applications"]
 			},
 			"put": {
-				"description": "Review and update an application (set status, reason, claim, etc) of the currently authenticated team.",
+				"description": "Review and update an application (set status, reason, area, etc) of the currently authenticated team.",
 				"operationId": "ApplicationsController_reviewApplication[1]_v2",
 				"parameters": [
 					{
@@ -3060,10 +3060,10 @@
 				"tags": ["Auth"]
 			}
 		},
-		"/v2/claims.geojson": {
+		"/v2/areas.geojson": {
 			"get": {
-				"description": "Returns the claims of the team in the path, or of every team when no team is given, as a GeoJSON FeatureCollection. Answers raw GeoJSON rather than the standard envelope, so the URL can be handed straight to a map client.",
-				"operationId": "ClaimsController_findAllGeoJson[0]_v2",
+				"description": "Returns the areas of the team in the path, or of every team when no team is given, as a GeoJSON FeatureCollection. Answers raw GeoJSON rather than the standard envelope, so the URL can be handed straight to a map client.",
+				"operationId": "AreasController_findAllGeoJson[0]_v2",
 				"parameters": [
 					{
 						"name": "finished",
@@ -3115,7 +3115,7 @@
 				],
 				"responses": {
 					"200": {
-						"description": "A GeoJSON FeatureCollection of the matching claims."
+						"description": "A GeoJSON FeatureCollection of the matching areas."
 					},
 					"400": {
 						"description": "Bad Request",
@@ -3135,14 +3135,14 @@
 						}
 					}
 				},
-				"summary": "Get Claims as GeoJSON",
-				"tags": ["Claims"]
+				"summary": "Get Areas as GeoJSON",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/{teamId}/claims.geojson": {
+		"/v2/{teamId}/areas.geojson": {
 			"get": {
-				"description": "Returns the claims of the team in the path, or of every team when no team is given, as a GeoJSON FeatureCollection. Answers raw GeoJSON rather than the standard envelope, so the URL can be handed straight to a map client.",
-				"operationId": "ClaimsController_findAllGeoJson[1]_v2",
+				"description": "Returns the areas of the team in the path, or of every team when no team is given, as a GeoJSON FeatureCollection. Answers raw GeoJSON rather than the standard envelope, so the URL can be handed straight to a map client.",
+				"operationId": "AreasController_findAllGeoJson[1]_v2",
 				"parameters": [
 					{
 						"name": "finished",
@@ -3194,7 +3194,7 @@
 				],
 				"responses": {
 					"200": {
-						"description": "A GeoJSON FeatureCollection of the matching claims."
+						"description": "A GeoJSON FeatureCollection of the matching areas."
 					},
 					"400": {
 						"description": "Bad Request",
@@ -3214,14 +3214,14 @@
 						}
 					}
 				},
-				"summary": "Get Claims as GeoJSON",
-				"tags": ["Claims"]
+				"summary": "Get Areas as GeoJSON",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/claims/images": {
+		"/v2/areas/images": {
 			"get": {
-				"description": "Lists the images attached to the authenticated team's claims, newest first.",
-				"operationId": "ClaimsController_findAllImages[0]_v2",
+				"description": "Lists the images attached to the authenticated team's areas, newest first.",
+				"operationId": "AreasController_findAllImages[0]_v2",
 				"parameters": [
 					{
 						"name": "checked",
@@ -3278,7 +3278,7 @@
 												"data": {
 													"type": "array",
 													"items": {
-														"$ref": "#/components/schemas/ClaimImageDto"
+														"$ref": "#/components/schemas/AreaImageDto"
 													}
 												}
 											}
@@ -3328,14 +3328,14 @@
 						"bearer": []
 					}
 				],
-				"summary": "Get Claim Images",
-				"tags": ["Claims"]
+				"summary": "Get Area Images",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/{teamId}/claims/images": {
+		"/v2/{teamId}/areas/images": {
 			"get": {
-				"description": "Lists the images attached to the authenticated team's claims, newest first.",
-				"operationId": "ClaimsController_findAllImages[1]_v2",
+				"description": "Lists the images attached to the authenticated team's areas, newest first.",
+				"operationId": "AreasController_findAllImages[1]_v2",
 				"parameters": [
 					{
 						"name": "checked",
@@ -3392,7 +3392,7 @@
 												"data": {
 													"type": "array",
 													"items": {
-														"$ref": "#/components/schemas/ClaimImageDto"
+														"$ref": "#/components/schemas/AreaImageDto"
 													}
 												}
 											}
@@ -3442,14 +3442,14 @@
 						"bearer": []
 					}
 				],
-				"summary": "Get Claim Images",
-				"tags": ["Claims"]
+				"summary": "Get Area Images",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/claims": {
+		"/v2/areas": {
 			"get": {
-				"description": "Returns the claims of the team in the path or in the team filter. Falls back to the authenticated team when neither is given, and to every team when there is no token either.",
-				"operationId": "ClaimsController_findAll[0]_v2",
+				"description": "Returns the areas of the team in the path or in the team filter. Falls back to the authenticated team when neither is given, and to every team when there is no token either.",
+				"operationId": "AreasController_findAll[0]_v2",
 				"parameters": [
 					{
 						"name": "finished",
@@ -3556,7 +3556,7 @@
 												"data": {
 													"type": "array",
 													"items": {
-														"$ref": "#/components/schemas/ClaimDto"
+														"$ref": "#/components/schemas/AreaDto"
 													}
 												}
 											}
@@ -3589,12 +3589,12 @@
 						"bearer": []
 					}
 				],
-				"summary": "Get Claims",
-				"tags": ["Claims"]
+				"summary": "Get Areas",
+				"tags": ["Areas"]
 			},
 			"post": {
-				"description": "Creates a claim for the currently authenticated team. The building count and the geocoded location are filled in afterwards by the worker, so they are absent from the response.",
-				"operationId": "ClaimsController_create[0]_v2",
+				"description": "Creates an area for the currently authenticated team. The building count and the geocoded location are filled in afterwards by the worker, so they are absent from the response.",
+				"operationId": "AreasController_create[0]_v2",
 				"parameters": [
 					{
 						"name": "teamId",
@@ -3609,14 +3609,14 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/CreateClaimDto"
+								"$ref": "#/components/schemas/CreateAreaDto"
 							}
 						}
 					}
 				},
 				"responses": {
 					"200": {
-						"description": "Claim created successfully.",
+						"description": "Area created successfully.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -3627,7 +3627,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -3693,14 +3693,14 @@
 						"bearer": []
 					}
 				],
-				"summary": "Create Claim",
-				"tags": ["Claims"]
+				"summary": "Create Area",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/{teamId}/claims": {
+		"/v2/{teamId}/areas": {
 			"get": {
-				"description": "Returns the claims of the team in the path or in the team filter. Falls back to the authenticated team when neither is given, and to every team when there is no token either.",
-				"operationId": "ClaimsController_findAll[1]_v2",
+				"description": "Returns the areas of the team in the path or in the team filter. Falls back to the authenticated team when neither is given, and to every team when there is no token either.",
+				"operationId": "AreasController_findAll[1]_v2",
 				"parameters": [
 					{
 						"name": "finished",
@@ -3807,7 +3807,7 @@
 												"data": {
 													"type": "array",
 													"items": {
-														"$ref": "#/components/schemas/ClaimDto"
+														"$ref": "#/components/schemas/AreaDto"
 													}
 												}
 											}
@@ -3840,12 +3840,12 @@
 						"bearer": []
 					}
 				],
-				"summary": "Get Claims",
-				"tags": ["Claims"]
+				"summary": "Get Areas",
+				"tags": ["Areas"]
 			},
 			"post": {
-				"description": "Creates a claim for the currently authenticated team. The building count and the geocoded location are filled in afterwards by the worker, so they are absent from the response.",
-				"operationId": "ClaimsController_create[1]_v2",
+				"description": "Creates an area for the currently authenticated team. The building count and the geocoded location are filled in afterwards by the worker, so they are absent from the response.",
+				"operationId": "AreasController_create[1]_v2",
 				"parameters": [
 					{
 						"name": "teamId",
@@ -3860,14 +3860,14 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/CreateClaimDto"
+								"$ref": "#/components/schemas/CreateAreaDto"
 							}
 						}
 					}
 				},
 				"responses": {
 					"200": {
-						"description": "Claim created successfully.",
+						"description": "Area created successfully.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -3878,7 +3878,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -3944,14 +3944,14 @@
 						"bearer": []
 					}
 				],
-				"summary": "Create Claim",
-				"tags": ["Claims"]
+				"summary": "Create Area",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/claims/{id}": {
+		"/v2/areas/{id}": {
 			"get": {
-				"description": "Returns the claim with the given ID. With external set, the ID is read as the one the claim carries in its own team system instead.",
-				"operationId": "ClaimsController_findOne[0]_v2",
+				"description": "Returns the area with the given ID. With external set, the ID is read as the one the area carries in its own team system instead.",
+				"operationId": "AreasController_findOne[0]_v2",
 				"parameters": [
 					{
 						"name": "id",
@@ -3974,7 +3974,7 @@
 						"name": "builders",
 						"required": false,
 						"in": "query",
-						"description": "Embed the builders of the claim.",
+						"description": "Embed the builders of the area.",
 						"schema": {
 							"type": "boolean"
 						}
@@ -3983,7 +3983,7 @@
 						"name": "teamId",
 						"required": false,
 						"in": "path",
-						"description": "Ignored; the claim ID already identifies the team.",
+						"description": "Ignored; the area ID already identifies the team.",
 						"schema": {}
 					}
 				],
@@ -4000,7 +4000,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -4010,7 +4010,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4020,19 +4020,19 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
 					}
 				},
-				"summary": "Get Claim",
-				"tags": ["Claims"]
+				"summary": "Get Area",
+				"tags": ["Areas"]
 			},
 			"put": {
-				"description": "Updates the claim with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the claim carries in the team system instead.",
-				"operationId": "ClaimsController_update[0]_v2",
+				"description": "Updates the area with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the area carries in the team system instead.",
+				"operationId": "AreasController_update[0]_v2",
 				"parameters": [
 					{
 						"name": "id",
@@ -4064,7 +4064,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/UpdateClaimDto"
+								"$ref": "#/components/schemas/UpdateAreaDto"
 							}
 						}
 					}
@@ -4082,7 +4082,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -4126,7 +4126,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4136,8 +4136,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
@@ -4148,12 +4148,12 @@
 						"bearer": []
 					}
 				],
-				"summary": "Update Claim",
-				"tags": ["Claims"]
+				"summary": "Update Area",
+				"tags": ["Areas"]
 			},
 			"delete": {
-				"description": "Deletes the claim with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the claim carries in the team system instead.",
-				"operationId": "ClaimsController_delete[0]_v2",
+				"description": "Deletes the area with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the area carries in the team system instead.",
+				"operationId": "AreasController_delete[0]_v2",
 				"parameters": [
 					{
 						"name": "id",
@@ -4182,7 +4182,7 @@
 				],
 				"responses": {
 					"200": {
-						"description": "Claim deleted successfully.",
+						"description": "Area deleted successfully.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4193,7 +4193,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -4220,7 +4220,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4230,8 +4230,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
@@ -4242,14 +4242,14 @@
 						"bearer": []
 					}
 				],
-				"summary": "Delete Claim",
-				"tags": ["Claims"]
+				"summary": "Delete Area",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/{teamId}/claims/{id}": {
+		"/v2/{teamId}/areas/{id}": {
 			"get": {
-				"description": "Returns the claim with the given ID. With external set, the ID is read as the one the claim carries in its own team system instead.",
-				"operationId": "ClaimsController_findOne[1]_v2",
+				"description": "Returns the area with the given ID. With external set, the ID is read as the one the area carries in its own team system instead.",
+				"operationId": "AreasController_findOne[1]_v2",
 				"parameters": [
 					{
 						"name": "id",
@@ -4272,7 +4272,7 @@
 						"name": "builders",
 						"required": false,
 						"in": "query",
-						"description": "Embed the builders of the claim.",
+						"description": "Embed the builders of the area.",
 						"schema": {
 							"type": "boolean"
 						}
@@ -4281,7 +4281,7 @@
 						"name": "teamId",
 						"required": false,
 						"in": "path",
-						"description": "Ignored; the claim ID already identifies the team.",
+						"description": "Ignored; the area ID already identifies the team.",
 						"schema": {}
 					}
 				],
@@ -4298,7 +4298,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -4308,7 +4308,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4318,19 +4318,19 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
 					}
 				},
-				"summary": "Get Claim",
-				"tags": ["Claims"]
+				"summary": "Get Area",
+				"tags": ["Areas"]
 			},
 			"put": {
-				"description": "Updates the claim with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the claim carries in the team system instead.",
-				"operationId": "ClaimsController_update[1]_v2",
+				"description": "Updates the area with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the area carries in the team system instead.",
+				"operationId": "AreasController_update[1]_v2",
 				"parameters": [
 					{
 						"name": "id",
@@ -4362,7 +4362,7 @@
 					"content": {
 						"application/json": {
 							"schema": {
-								"$ref": "#/components/schemas/UpdateClaimDto"
+								"$ref": "#/components/schemas/UpdateAreaDto"
 							}
 						}
 					}
@@ -4380,7 +4380,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -4424,7 +4424,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4434,8 +4434,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
@@ -4446,12 +4446,12 @@
 						"bearer": []
 					}
 				],
-				"summary": "Update Claim",
-				"tags": ["Claims"]
+				"summary": "Update Area",
+				"tags": ["Areas"]
 			},
 			"delete": {
-				"description": "Deletes the claim with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the claim carries in the team system instead.",
-				"operationId": "ClaimsController_delete[1]_v2",
+				"description": "Deletes the area with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the area carries in the team system instead.",
+				"operationId": "AreasController_delete[1]_v2",
 				"parameters": [
 					{
 						"name": "id",
@@ -4480,7 +4480,7 @@
 				],
 				"responses": {
 					"200": {
-						"description": "Claim deleted successfully.",
+						"description": "Area deleted successfully.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4491,7 +4491,7 @@
 										{
 											"properties": {
 												"data": {
-													"$ref": "#/components/schemas/ClaimDto"
+													"$ref": "#/components/schemas/AreaDto"
 												}
 											}
 										}
@@ -4518,7 +4518,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4528,8 +4528,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
@@ -4540,14 +4540,14 @@
 						"bearer": []
 					}
 				],
-				"summary": "Delete Claim",
-				"tags": ["Claims"]
+				"summary": "Delete Area",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/claims/import": {
+		"/v2/areas/import": {
 			"post": {
-				"description": "Creates and updates claims of the currently authenticated team in one request, matched on externalId. Claims of the team that are not part of the payload are left untouched. At most 100 claims can be sent at once.",
-				"operationId": "ClaimsController_importClaims[0]_v2",
+				"description": "Creates and updates areas of the currently authenticated team in one request, matched on externalId. Areas of the team that are not part of the payload are left untouched. At most 100 areas can be sent at once.",
+				"operationId": "AreasController_importAreas[0]_v2",
 				"parameters": [
 					{
 						"name": "teamId",
@@ -4564,7 +4564,7 @@
 							"schema": {
 								"type": "array",
 								"items": {
-									"$ref": "#/components/schemas/ImportClaimDto"
+									"$ref": "#/components/schemas/ImportAreaDto"
 								}
 							}
 						}
@@ -4572,7 +4572,7 @@
 				},
 				"responses": {
 					"201": {
-						"description": "The imported claims, with how many were created and how many updated."
+						"description": "The imported areas, with how many were created and how many updated."
 					},
 					"400": {
 						"description": "Bad Request",
@@ -4609,7 +4609,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4619,8 +4619,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
@@ -4631,14 +4631,14 @@
 						"bearer": []
 					}
 				],
-				"summary": "Import Claims",
-				"tags": ["Claims"]
+				"summary": "Import Areas",
+				"tags": ["Areas"]
 			}
 		},
-		"/v2/{teamId}/claims/import": {
+		"/v2/{teamId}/areas/import": {
 			"post": {
-				"description": "Creates and updates claims of the currently authenticated team in one request, matched on externalId. Claims of the team that are not part of the payload are left untouched. At most 100 claims can be sent at once.",
-				"operationId": "ClaimsController_importClaims[1]_v2",
+				"description": "Creates and updates areas of the currently authenticated team in one request, matched on externalId. Areas of the team that are not part of the payload are left untouched. At most 100 areas can be sent at once.",
+				"operationId": "AreasController_importAreas[1]_v2",
 				"parameters": [
 					{
 						"name": "teamId",
@@ -4655,7 +4655,7 @@
 							"schema": {
 								"type": "array",
 								"items": {
-									"$ref": "#/components/schemas/ImportClaimDto"
+									"$ref": "#/components/schemas/ImportAreaDto"
 								}
 							}
 						}
@@ -4663,7 +4663,7 @@
 				},
 				"responses": {
 					"201": {
-						"description": "The imported claims, with how many were created and how many updated."
+						"description": "The imported areas, with how many were created and how many updated."
 					},
 					"400": {
 						"description": "Bad Request",
@@ -4700,7 +4700,7 @@
 						}
 					},
 					"404": {
-						"description": "Claim not found",
+						"description": "Area not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4710,8 +4710,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Claim not found",
-									"message": "Claim not found"
+									"error": "Area not found",
+									"message": "Area not found"
 								}
 							}
 						}
@@ -4722,8 +4722,8 @@
 						"bearer": []
 					}
 				],
-				"summary": "Import Claims",
-				"tags": ["Claims"]
+				"summary": "Import Areas",
+				"tags": ["Areas"]
 			}
 		},
 		"/v2/showcases": {
@@ -5508,7 +5508,7 @@
 				"tags": ["Showcases"]
 			},
 			"delete": {
-				"description": "Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless a claim or another showcase still uses it.",
+				"description": "Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless an area or another showcase still uses it.",
 				"operationId": "ShowcasesController_deleteShowcase[0]_v2",
 				"parameters": [
 					{
@@ -5689,7 +5689,7 @@
 				"tags": ["Showcases"]
 			},
 			"delete": {
-				"description": "Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless a claim or another showcase still uses it.",
+				"description": "Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless an area or another showcase still uses it.",
 				"operationId": "ShowcasesController_deleteShowcase[1]_v2",
 				"parameters": [
 					{
@@ -9763,7 +9763,7 @@
 						"type": "object",
 						"example": "00000000-0000-0000-0000-000000000000",
 						"nullable": true,
-						"description": "The ID of the claim associated with the application, if any."
+						"description": "The ID of the area associated with the application, if any."
 					},
 					"trial": {
 						"type": "boolean",
@@ -9830,7 +9830,7 @@
 						"example": "00000000-0000-0000-0000-000000000000",
 						"nullable": true,
 						"default": null,
-						"description": "The ID of the claim associated with the application, if any."
+						"description": "The ID of the area associated with the application, if any."
 					},
 					"trial": {
 						"type": "boolean",
@@ -9872,7 +9872,7 @@
 						"type": "object",
 						"example": "00000000-0000-0000-0000-000000000000",
 						"nullable": true,
-						"description": "The ID of the claim associated with the application, if any."
+						"description": "The ID of the area associated with the application, if any."
 					},
 					"trial": {
 						"type": "boolean",
@@ -9927,7 +9927,7 @@
 				},
 				"required": ["sub", "id", "slug", "iat"]
 			},
-			"ClaimImageDto": {
+			"AreaImageDto": {
 				"type": "object",
 				"properties": {
 					"id": {
@@ -9968,23 +9968,23 @@
 				},
 				"required": ["id", "name", "hash"]
 			},
-			"ClaimCountDto": {
+			"AreaCountDto": {
 				"type": "object",
 				"properties": {
 					"builders": {
 						"type": "number",
 						"example": 3,
-						"description": "The number of builders on this claim."
+						"description": "The number of builders on this area."
 					},
 					"images": {
 						"type": "number",
 						"example": 2,
-						"description": "The number of images attached to this claim."
+						"description": "The number of images attached to this area."
 					}
 				},
 				"required": ["builders", "images"]
 			},
-			"ClaimUserDto": {
+			"AreaUserDto": {
 				"type": "object",
 				"properties": {
 					"id": {
@@ -10020,7 +10020,7 @@
 				},
 				"required": ["id", "ssoId"]
 			},
-			"ClaimBuildTeamDto": {
+			"AreaBuildTeamDto": {
 				"type": "object",
 				"properties": {
 					"id": {
@@ -10051,27 +10051,27 @@
 					"allowBuilderClaim": {
 						"type": "object",
 						"example": true,
-						"description": "Whether the team lets its builders create claims."
+						"description": "Whether the team lets its builders create areas."
 					}
 				},
 				"required": ["id", "name", "location", "slug", "icon"]
 			},
-			"ClaimDto": {
+			"AreaDto": {
 				"type": "object",
 				"properties": {
 					"id": {
 						"type": "string",
 						"example": "00000000-0000-0000-0000-000000000000",
-						"description": "The unique ID of the claim."
+						"description": "The unique ID of the area."
 					},
 					"ownerId": {
 						"type": "object",
 						"example": "00000000-0000-0000-0000-000000000000",
-						"description": "The ID of the user who owns the claim."
+						"description": "The ID of the user who owns the area."
 					},
 					"area": {
 						"example": ["-73.9857, 40.7484", "-73.9847, 40.7484", "-73.9847, 40.7474", "-73.9857, 40.7484"],
-						"description": "The outline of the claim as \"lng, lat\" points.",
+						"description": "The outline of the area as \"lng, lat\" points.",
 						"type": "array",
 						"items": {
 							"type": "string"
@@ -10080,17 +10080,17 @@
 					"center": {
 						"type": "object",
 						"example": "-73.9852, 40.7479",
-						"description": "The centre of the claim’s bounding box, as a \"lng, lat\" point."
+						"description": "The centre of the area’s bounding box, as a \"lng, lat\" point."
 					},
 					"size": {
 						"type": "number",
 						"example": 12045,
-						"description": "The area of the claim in square metres."
+						"description": "The size of the area in square metres."
 					},
 					"active": {
 						"type": "boolean",
 						"example": true,
-						"description": "Whether the claim is currently being built on."
+						"description": "Whether the area is currently being built on."
 					},
 					"finished": {
 						"type": "boolean",
@@ -10100,22 +10100,22 @@
 					"buildTeamId": {
 						"type": "string",
 						"example": "00000000-0000-0000-0000-000000000000",
-						"description": "The ID of the build team this claim belongs to."
+						"description": "The ID of the build team this area belongs to."
 					},
 					"name": {
 						"type": "string",
 						"example": "Empire State Building",
-						"description": "The name of the claim."
+						"description": "The name of the area."
 					},
 					"createdAt": {
 						"type": "string",
 						"example": "2025-04-19T16:45:18.767Z",
-						"description": "When the claim was created."
+						"description": "When the area was created."
 					},
 					"externalId": {
 						"type": "object",
 						"example": "team-internal-42",
-						"description": "The ID this claim has in its team's own system."
+						"description": "The ID this area has in its team's own system."
 					},
 					"description": {
 						"type": "object",
@@ -10124,60 +10124,60 @@
 					"buildings": {
 						"type": "number",
 						"example": 12,
-						"description": "The number of buildings in the claim, counted from OpenStreetMap by the worker."
+						"description": "The number of buildings in the area, counted from OpenStreetMap by the worker."
 					},
 					"city": {
 						"type": "object",
 						"example": "New York",
-						"description": "The city the claim is in."
+						"description": "The city the area is in."
 					},
 					"osmName": {
 						"type": "object",
 						"example": "Empire State Building, 350, 5th Avenue, Manhattan, New York",
-						"description": "The full OpenStreetMap name of the claim location."
+						"description": "The full OpenStreetMap name of the area location."
 					},
 					"_count": {
-						"description": "How many builders and images this claim has.",
+						"description": "How many builders and images this area has.",
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/ClaimCountDto"
+								"$ref": "#/components/schemas/AreaCountDto"
 							}
 						]
 					},
 					"images": {
-						"description": "The images attached to this claim.",
+						"description": "The images attached to this area.",
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/ClaimImageDto"
+							"$ref": "#/components/schemas/AreaImageDto"
 						}
 					},
 					"owner": {
-						"description": "The user who owns the claim.",
+						"description": "The user who owns the area.",
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/ClaimUserDto"
+								"$ref": "#/components/schemas/AreaUserDto"
 							}
 						]
 					},
 					"builders": {
-						"description": "The users building on the claim.",
+						"description": "The users building on the area.",
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/ClaimUserDto"
+							"$ref": "#/components/schemas/AreaUserDto"
 						}
 					},
 					"buildTeam": {
-						"description": "The build team this claim belongs to.",
+						"description": "The build team this area belongs to.",
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/ClaimBuildTeamDto"
+								"$ref": "#/components/schemas/AreaBuildTeamDto"
 							}
 						]
 					}
 				},
 				"required": ["id", "area", "size", "active", "finished", "buildTeamId", "name", "createdAt", "buildings"]
 			},
-			"ClaimUserRefDto": {
+			"AreaUserRefDto": {
 				"type": "object",
 				"properties": {
 					"id": {
@@ -10202,12 +10202,12 @@
 					}
 				}
 			},
-			"CreateClaimDto": {
+			"CreateAreaDto": {
 				"type": "object",
 				"properties": {
 					"area": {
 						"example": ["-73.9857, 40.7484", "-73.9847, 40.7484", "-73.9847, 40.7474", "-73.9857, 40.7474"],
-						"description": "The outline of the claim as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
+						"description": "The outline of the area as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
 						"type": "array",
 						"items": {
 							"type": "string"
@@ -10216,7 +10216,7 @@
 					"name": {
 						"type": "string",
 						"example": "Empire State Building",
-						"description": "The name of the claim."
+						"description": "The name of the area."
 					},
 					"description": {
 						"type": "string",
@@ -10230,47 +10230,47 @@
 					"active": {
 						"type": "boolean",
 						"example": true,
-						"description": "Whether the claim is currently being built on."
+						"description": "Whether the area is currently being built on."
 					},
 					"externalId": {
 						"type": "string",
 						"example": "team-internal-42",
-						"description": "The ID this claim has in the team's own system. Must be unique across all claims."
+						"description": "The ID this area has in the team's own system. Must be unique across all areas."
 					},
 					"buildings": {
 						"type": "number",
 						"example": 12,
-						"description": "The number of buildings in the claim. Counted from OpenStreetMap in the background when omitted."
+						"description": "The number of buildings in the area. Counted from OpenStreetMap in the background when omitted."
 					},
 					"city": {
 						"type": "string",
 						"example": "New York",
-						"description": "The city the claim is in. Reverse geocoded in the background when omitted."
+						"description": "The city the area is in. Reverse geocoded in the background when omitted."
 					},
 					"owner": {
-						"description": "The user who owns the claim.",
+						"description": "The user who owns the area.",
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/ClaimUserRefDto"
+								"$ref": "#/components/schemas/AreaUserRefDto"
 							}
 						]
 					},
 					"builders": {
-						"description": "The users building on the claim. At most 20.",
+						"description": "The users building on the area. At most 20.",
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/ClaimUserRefDto"
+							"$ref": "#/components/schemas/AreaUserRefDto"
 						}
 					}
 				},
 				"required": ["area"]
 			},
-			"ImportClaimDto": {
+			"ImportAreaDto": {
 				"type": "object",
 				"properties": {
 					"area": {
 						"example": ["-73.9857, 40.7484", "-73.9847, 40.7484", "-73.9847, 40.7474", "-73.9857, 40.7474"],
-						"description": "The outline of the claim as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
+						"description": "The outline of the area as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
 						"type": "array",
 						"items": {
 							"type": "string"
@@ -10279,7 +10279,7 @@
 					"name": {
 						"type": "string",
 						"example": "Empire State Building",
-						"description": "The name of the claim."
+						"description": "The name of the area."
 					},
 					"description": {
 						"type": "string",
@@ -10293,47 +10293,47 @@
 					"active": {
 						"type": "boolean",
 						"example": true,
-						"description": "Whether the claim is currently being built on."
+						"description": "Whether the area is currently being built on."
 					},
 					"buildings": {
 						"type": "number",
 						"example": 12,
-						"description": "The number of buildings in the claim. Counted from OpenStreetMap in the background when omitted."
+						"description": "The number of buildings in the area. Counted from OpenStreetMap in the background when omitted."
 					},
 					"city": {
 						"type": "string",
 						"example": "New York",
-						"description": "The city the claim is in. Reverse geocoded in the background when omitted."
+						"description": "The city the area is in. Reverse geocoded in the background when omitted."
 					},
 					"owner": {
-						"description": "The user who owns the claim.",
+						"description": "The user who owns the area.",
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/ClaimUserRefDto"
+								"$ref": "#/components/schemas/AreaUserRefDto"
 							}
 						]
 					},
 					"builders": {
-						"description": "The users building on the claim. At most 20.",
+						"description": "The users building on the area. At most 20.",
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/ClaimUserRefDto"
+							"$ref": "#/components/schemas/AreaUserRefDto"
 						}
 					},
 					"externalId": {
 						"type": "string",
 						"example": "team-internal-42",
-						"description": "The ID this claim has in the team's own system. Existing claims with this ID are updated."
+						"description": "The ID this area has in the team's own system. Existing areas with this ID are updated."
 					}
 				},
 				"required": ["area", "externalId"]
 			},
-			"UpdateClaimDto": {
+			"UpdateAreaDto": {
 				"type": "object",
 				"properties": {
 					"area": {
 						"example": ["-73.9857, 40.7484", "-73.9847, 40.7484", "-73.9847, 40.7474", "-73.9857, 40.7474"],
-						"description": "The outline of the claim as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
+						"description": "The outline of the area as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
 						"type": "array",
 						"items": {
 							"type": "string"
@@ -10342,7 +10342,7 @@
 					"name": {
 						"type": "string",
 						"example": "Empire State Building",
-						"description": "The name of the claim."
+						"description": "The name of the area."
 					},
 					"description": {
 						"type": "string",
@@ -10356,36 +10356,36 @@
 					"active": {
 						"type": "boolean",
 						"example": true,
-						"description": "Whether the claim is currently being built on."
+						"description": "Whether the area is currently being built on."
 					},
 					"externalId": {
 						"type": "string",
 						"example": "team-internal-42",
-						"description": "The ID this claim has in the team's own system. Must be unique across all claims."
+						"description": "The ID this area has in the team's own system. Must be unique across all areas."
 					},
 					"buildings": {
 						"type": "number",
 						"example": 12,
-						"description": "The number of buildings in the claim. Counted from OpenStreetMap in the background when omitted."
+						"description": "The number of buildings in the area. Counted from OpenStreetMap in the background when omitted."
 					},
 					"city": {
 						"type": "string",
 						"example": "New York",
-						"description": "The city the claim is in. Reverse geocoded in the background when omitted."
+						"description": "The city the area is in. Reverse geocoded in the background when omitted."
 					},
 					"owner": {
-						"description": "The user who owns the claim.",
+						"description": "The user who owns the area.",
 						"allOf": [
 							{
-								"$ref": "#/components/schemas/ClaimUserRefDto"
+								"$ref": "#/components/schemas/AreaUserRefDto"
 							}
 						]
 					},
 					"builders": {
-						"description": "The users building on the claim. At most 20.",
+						"description": "The users building on the area. At most 20.",
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/ClaimUserRefDto"
+							"$ref": "#/components/schemas/AreaUserRefDto"
 						}
 					}
 				}
@@ -10641,7 +10641,7 @@
 					},
 					"description": {
 						"type": "string",
-						"example": "May list the claims of a team.",
+						"example": "May list the areas of a team.",
 						"description": "What the permission allows."
 					},
 					"defaultValue": {
@@ -10882,7 +10882,7 @@
 					"claims": {
 						"type": "number",
 						"example": 1284,
-						"description": "The number of claims of the team."
+						"description": "The number of areas of the team."
 					}
 				},
 				"required": ["members", "showcases", "claims"]
@@ -11005,7 +11005,7 @@
 					"allowBuilderClaim": {
 						"type": "object",
 						"example": true,
-						"description": "Whether the team lets its builders create claims."
+						"description": "Whether the team lets its builders create areas."
 					},
 					"instantAccept": {
 						"type": "object",
@@ -11130,7 +11130,7 @@
 					"allowBuilderClaim": {
 						"type": "boolean",
 						"example": true,
-						"description": "Whether the team lets its builders create claims."
+						"description": "Whether the team lets its builders create areas."
 					},
 					"instantAccept": {
 						"type": "boolean",

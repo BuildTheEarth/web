@@ -133,21 +133,21 @@ del /applications/templates/[tempId]
 ✅ put /socials/[soId] \
 ✅ del /socials/[soId] \
 
-## Claims
+## Areas
 
-✅ get /claims \
-✅ get /[teamId]/claims \
-✅ get /claims/[claimId]?external={bool} \
-✅ post /claims \
-✅ post /claims/import \
-✅ put /claims/[claimId]?external={bool} \
-✅ del /claims/[claimId]?external={bool} \
-✅ get /claims.geojson \
-✅ get /[teamId]/claims.geojson \
+✅ get /areas \
+✅ get /[teamId]/areas \
+✅ get /areas/[areaId]?external={bool} \
+✅ post /areas \
+✅ post /areas/import \
+✅ put /areas/[areaId]?external={bool} \
+✅ del /areas/[areaId]?external={bool} \
+✅ get /areas.geojson \
+✅ get /[teamId]/areas.geojson \
 
 ( \
-✅ get /claims/images \
-del /claims/[claimId]/images/[imgId] \
+✅ get /areas/images \
+del /areas/[areaId]/images/[imgId] \
 )
 
 ## Showcases

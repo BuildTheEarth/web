@@ -122,7 +122,7 @@ export class ApplicationsController {
 	@ApiOperation({
 		summary: 'Review Application',
 		description:
-			'Review and update an application (set status, reason, claim, etc) of the currently authenticated team.',
+			'Review and update an application (set status, reason, area, etc) of the currently authenticated team.',
 	})
 	@ApiDefaultResponse(ApplicationDto, { description: 'Success' })
 	@ApiErrorResponse({ status: 401, description: 'Unauthorized' })

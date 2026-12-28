@@ -70,7 +70,7 @@ export class UploadsService {
 	/**
 	 * Deletes an upload and the object behind it, unless something still points at it.
 	 *
-	 * Uploads are shared: the same row can back a claim image as well as any number
+	 * Uploads are shared: the same row can back an area image as well as any number
 	 * of showcases, so removing one showcase must not pull the image out from under
 	 * the others.
 	 * @param uploadId ID of the upload to remove.

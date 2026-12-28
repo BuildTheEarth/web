@@ -105,7 +105,7 @@ export class UpdateBuildTeamDto {
 	@IsOptional()
 	allowApplications?: boolean;
 
-	@ApiPropertyOptional({ example: true, description: 'Whether the team lets its builders create claims.' })
+	@ApiPropertyOptional({ example: true, description: 'Whether the team lets its builders create areas.' })
 	@IsBoolean()
 	@IsOptional()
 	allowBuilderClaim?: boolean;

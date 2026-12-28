@@ -24,7 +24,7 @@ import { UpdateBuildTeamDto } from './dto/update.buildteam.dto';
  * A build team is the resource the whole API is scoped by, so its routes sit at
  * the root: `/` is the list and `/:teamId` is one team.
  *
- * That makes `:teamId` a single segment wildcard, which would match `/claims`,
+ * That makes `:teamId` a single segment wildcard, which would match `/areas`,
  * `/socials`, `/applications`, `/auth`, `/health` and every other top level
  * route just as well. Express matches in registration order, so BuildTeamsModule
  * has to stay last in AppModule's imports, and `modpack` has to be declared

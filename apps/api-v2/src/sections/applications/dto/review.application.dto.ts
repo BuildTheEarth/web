@@ -42,7 +42,7 @@ export class ReviewApplicationDto {
 	@ApiPropertyOptional({
 		example: '00000000-0000-0000-0000-000000000000',
 		nullable: true,
-		description: 'The ID of the claim associated with the application, if any.',
+		description: 'The ID of the area associated with the application, if any.',
 	})
 	@IsOptional()
 	@IsUUID()
