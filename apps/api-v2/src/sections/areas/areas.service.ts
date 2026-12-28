@@ -6,6 +6,7 @@ import { PaginationParams } from 'src/common/decorators/pagination.decorator'
 import { SortingParams } from 'src/common/decorators/sorting.decorator'
 import { WorkerJob } from 'src/common/queue/jobs'
 import { QueueService } from 'src/common/queue/queue.service'
+import { UploadsService } from 'src/common/uploads/uploads.service'
 import { AreaUserRefDto, CreateAreaDto } from './dto/create.area.dto'
 import { ImportAreaDto } from './dto/import.area.dto'
 import { UpdateAreaDto } from './dto/update.area.dto'
@@ -52,6 +53,7 @@ export class AreasService {
 	constructor(
 		private readonly prisma: PrismaService,
 		private readonly queue: QueueService,
+		private readonly uploads: UploadsService,
 	) {}
 
 	/**
@@ -401,6 +403,32 @@ export class AreasService {
 		await this.announce('deleted', area, false)
 
 		return area
+	}
+
+	/**
+	 * Removes an image from an area of the given team, and deletes it unless a
+	 * showcase still uses it.
+	 * @param id The area ID, or its externalId when external is set.
+	 * @param external Whether id is an externalId rather than an area ID.
+	 * @param imageId ID of the image to remove.
+	 * @param buildTeamId ID of the team the area has to belong to.
+	 * @returns The removed image.
+	 * @throws NotFoundException if the area has no such image or belongs to another team.
+	 */
+	async deleteImage(id: string, external: boolean, imageId: string, buildTeamId: string) {
+		const image = await this.prisma.upload.findFirst({
+			where: { id: imageId, Claim: external ? { externalId: id, buildTeamId } : { id, buildTeamId } },
+			select: { ...IMAGE_SELECT, checked: true },
+		})
+
+		if (!image) {
+			throw new NotFoundException('Image not found')
+		}
+
+		await this.prisma.upload.update({ where: { id: image.id }, data: { Claim: { disconnect: true } } })
+		await this.uploads.deleteIfUnreferenced(image.id)
+
+		return image
 	}
 
 	/**

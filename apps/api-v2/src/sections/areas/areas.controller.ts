@@ -302,6 +302,30 @@ export class AreasController {
 	}
 
 	/**
+	 * Deletes an image of an area of the currently authenticated team.
+	 */
+	@Delete(['areas/:id/images/:imageId', ':teamId/areas/:id/images/:imageId'])
+	@ApiBearerAuth()
+	@ApiOperation({
+		summary: 'Delete Area Image',
+		description:
+			'Removes the image from the area with the given ID if that area belongs to the currently authenticated team. The image itself is deleted with it, unless a showcase still uses it. With external set, the area ID is read as the one the area carries in the team system instead.',
+	})
+	@ApiParam({ name: 'teamId', required: false, description: 'Must be the authenticated team when given.' })
+	@ApiQuery({ name: 'external', required: false, type: Boolean, description: 'Read the area ID as an externalId.' })
+	@ApiDefaultResponse(AreaImageDto, { description: 'Image deleted successfully.' })
+	@ApiErrorResponse({ status: 401, description: 'Unauthorized' })
+	@ApiErrorResponse({ status: 404, description: 'Image not found' })
+	async deleteImage(
+		@Param('id') id: string,
+		@Param('imageId') imageId: string,
+		@TeamScope() buildTeamId: string,
+		@Query('external') external?: string,
+	): ControllerResponse {
+		return await this.areasService.deleteImage(id, external === 'true', imageId, buildTeamId);
+	}
+
+	/**
 	 * Resolves a team named in a path segment or filter into an area where clause.
 	 */
 	private teamWhere(team: string | undefined, useSlug: boolean) {
