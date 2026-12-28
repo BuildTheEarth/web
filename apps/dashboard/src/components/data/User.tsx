@@ -15,7 +15,7 @@ export function UserAvatar({
 	const name = user.username || user.minecraft || undefined
 
 	return (
-		<Avatar color="initials" name={name} src={head} alt={name} radius={head ? 'sm' : undefined} {...props}>
+		<Avatar color="initials" name={name} src={head} alt={name} {...props}>
 			{(name || user.ssoId || '?')[0].toUpperCase()}
 		</Avatar>
 	)

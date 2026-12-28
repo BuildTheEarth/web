@@ -10,7 +10,7 @@ export function UserDisplay({
 
 	return (
 		<Group gap="sm" key={user.id || user.ssoId} c="dark.0" td="none">
-			<Avatar color="initials" name={user.username!} src={head} radius={head ? 'sm' : undefined} size={30}>
+			<Avatar color="initials" name={user.username!} src={head} size={30}>
 				{(user.username || user.ssoId!)[0].toUpperCase()}
 			</Avatar>
 			<Text fz="sm" fw={500}>
