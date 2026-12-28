@@ -1,5 +1,6 @@
 import { ApplicationsService } from 'src/sections/applications/applications.service';
 import { PrismaService } from 'src/common/db/prisma.service';
+import { QueueService } from 'src/common/queue/queue.service';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { ApplicationStatus } from '@repo/db';
 
@@ -33,7 +34,10 @@ describe('ApplicationsService', () => {
 				findUnique: jest.fn(),
 			},
 		};
-		applicationsService = new ApplicationsService(prismaService as unknown as PrismaService);
+		applicationsService = new ApplicationsService(
+			prismaService as unknown as PrismaService,
+			{ dispatch: jest.fn().mockResolvedValue(true) } as unknown as QueueService,
+		);
 	});
 
 	describe('findAll', () => {
@@ -89,10 +93,7 @@ describe('ApplicationsService', () => {
 			prismaService.user.findUnique.mockResolvedValue({ id: 'user-1' });
 			prismaService.application.create.mockResolvedValue({ id: 'application-1' });
 
-			await applicationsService.create(
-				{ userId: 'user-1', createdAt: '2020-05-04T00:00:00.000Z' } as any,
-				'team-123',
-			);
+			await applicationsService.create({ userId: 'user-1', createdAt: '2020-05-04T00:00:00.000Z' } as any, 'team-123');
 
 			expect(prismaService.application.create).toHaveBeenCalledWith({
 				data: expect.objectContaining({ createdAt: '2020-05-04T00:00:00.000Z' }),
