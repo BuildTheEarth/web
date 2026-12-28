@@ -3,15 +3,44 @@ import { PrismaService } from 'src/common/db/prisma.service';
 import { FilterParams } from 'src/common/decorators/filter.decorator';
 import { PaginationParams } from 'src/common/decorators/pagination.decorator';
 import { SortingParams } from 'src/common/decorators/sorting.decorator';
+import { BuildTeamWebhookEvent, WorkerJob } from 'src/common/queue/jobs';
+import { QueueService } from 'src/common/queue/queue.service';
 import { CreateApplicationDto } from './dto/create.application.dto';
 import { ApplicationDto } from './dto/application.dto';
 import { randomUUID } from 'crypto';
 import { ApplicationStatus } from '@repo/db';
 import { ReviewApplicationDto } from './dto/review.application.dto';
 
+/** The user columns an application webhook describes the applicant and the reviewer by. */
+const WEBHOOK_USER_SELECT = { id: true, discordId: true, username: true, minecraft: true } as const;
+
+/**
+ * The relations the worker needs to build the body of an application webhook, the
+ * same ones v1 sent. The build team is selected column by column because its row
+ * carries the API token and webhook URL.
+ */
+const WEBHOOK_INCLUDE = {
+	ApplicationAnswer: { include: { question: true } },
+	buildteam: {
+		select: {
+			id: true,
+			name: true,
+			slug: true,
+			acceptionMessage: true,
+			rejectionMessage: true,
+			trialMessage: true,
+		},
+	},
+	user: { select: WEBHOOK_USER_SELECT },
+	reviewer: { select: WEBHOOK_USER_SELECT },
+} as const;
+
 @Injectable()
 export class ApplicationsService {
-	constructor(private readonly prisma: PrismaService) {}
+	constructor(
+		private readonly prisma: PrismaService,
+		private readonly queue: QueueService,
+	) {}
 
 	/**
 	 * Finds all applications based on pagination, sorting, and filtering parameters.
@@ -63,6 +92,9 @@ export class ApplicationsService {
 
 	/**
 	 * Creates a new application.
+	 *
+	 * Sends no APPLICATION_SEND webhook: that event tells a team about an application
+	 * submitted on the website, while this one was created by the team itself.
 	 * @param createApplicationDto - Data transfer object for creating an application.
 	 * @param buildteamId - ID of the build team to associate with the application.
 	 * @returns The created application.
@@ -112,7 +144,8 @@ export class ApplicationsService {
 	}
 
 	/**
-	 * Reviews an application by updating its status, reviewer, and other relevant fields.
+	 * Reviews an application by updating its status, reviewer, and other relevant fields,
+	 * and sends the reviewed application to the team's webhook.
 	 * @param id The ID of the application to review.
 	 * @param reviewApplicationDto The data transfer object containing the review details (status, reviewerId, reason, etc.).
 	 * @param buildteamId ID of the team the application has to belong to.
@@ -147,7 +180,22 @@ export class ApplicationsService {
 			throw new NotFoundException('Application not found');
 		}
 
-		return await this.prisma.application.findUnique({ where: { id } });
+		const reviewed = await this.prisma.application.findUnique({ where: { id }, include: WEBHOOK_INCLUDE });
+
+		if (!reviewed) {
+			throw new NotFoundException('Application not found');
+		}
+
+		await this.queue.dispatch(WorkerJob.BuildTeamWebhook, {
+			type: BuildTeamWebhookEvent.Application,
+			data: reviewed,
+			destination: [{ id: buildteamId }],
+		});
+
+		// The relations were only loaded for the webhook and are not part of the response.
+		const { ApplicationAnswer, buildteam, user, reviewer, ...application } = reviewed;
+
+		return application;
 	}
 
 	/**
