@@ -46,7 +46,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
 					],
 				}
 			: undefined,
-		include: { creator: { select: { id: true, username: true, ssoId: true } } },
+		include: { creator: { select: { id: true, username: true, ssoId: true, minecraft: true } } },
 		omit: {
 			webhook: true,
 			token: true,

@@ -63,7 +63,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 	const team = await prisma.buildTeam.findFirst({
 		where: { slug },
 		include: {
-			creator: { select: { id: true, username: true, ssoId: true } },
+			creator: { select: { id: true, username: true, ssoId: true, minecraft: true } },
 			UserPermission: {
 				where: { user: { ssoId: session?.user.id } },
 				select: {

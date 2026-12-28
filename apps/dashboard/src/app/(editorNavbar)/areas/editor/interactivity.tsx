@@ -367,7 +367,7 @@ export function ClaimBuildersModal({
 				)}
 				{builders.map((b) => (
 					<Group key={b.id} justify="space-between" wrap="nowrap">
-						<UserDisplay user={{ id: b.id, username: b.username || b.minecraft }} noAnchor />
+						<UserDisplay user={{ id: b.id, username: b.username || b.minecraft, minecraft: b.minecraft }} noAnchor />
 						<ActionIcon
 							variant="subtle"
 							color="red"
