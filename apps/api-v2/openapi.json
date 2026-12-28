@@ -3602,6 +3602,26 @@
 						"in": "path",
 						"description": "Must be the authenticated team when given.",
 						"schema": {}
+					},
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -3853,6 +3873,26 @@
 						"in": "path",
 						"description": "Must be the authenticated team when given.",
 						"schema": {}
+					},
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -4057,6 +4097,26 @@
 						"in": "path",
 						"description": "Must be the authenticated team when given.",
 						"schema": {}
+					},
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -4355,6 +4415,26 @@
 						"in": "path",
 						"description": "Must be the authenticated team when given.",
 						"schema": {}
+					},
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -4555,6 +4635,26 @@
 						"in": "path",
 						"description": "Must be the authenticated team when given.",
 						"schema": {}
+					},
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {
@@ -4646,6 +4746,26 @@
 						"in": "path",
 						"description": "Must be the authenticated team when given.",
 						"schema": {}
+					},
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
 					}
 				],
 				"requestBody": {

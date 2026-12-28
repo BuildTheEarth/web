@@ -9,6 +9,11 @@ http:
   method: PUT
   url: "{{baseUrl}}/v2/:teamId/areas/:id"
   params:
+    - name: coordType
+      value: stringarray
+      type: query
+      description: "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use."
+      disabled: true
     - name: id
       value: ""
       type: path
@@ -72,6 +77,11 @@ examples:
       url: "{{baseUrl}}/v2/:teamId/areas/:id"
       method: PUT
       params:
+        - name: coordType
+          value: stringarray
+          type: query
+          description: "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use."
+          disabled: true
         - name: id
           value: ""
           type: path
@@ -199,6 +209,11 @@ examples:
       url: "{{baseUrl}}/v2/:teamId/areas/:id"
       method: PUT
       params:
+        - name: coordType
+          value: stringarray
+          type: query
+          description: "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use."
+          disabled: true
         - name: id
           value: ""
           type: path
@@ -266,6 +281,11 @@ examples:
       url: "{{baseUrl}}/v2/:teamId/areas/:id"
       method: PUT
       params:
+        - name: coordType
+          value: stringarray
+          type: query
+          description: "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use."
+          disabled: true
         - name: id
           value: ""
           type: path
@@ -333,6 +353,11 @@ examples:
       url: "{{baseUrl}}/v2/:teamId/areas/:id"
       method: PUT
       params:
+        - name: coordType
+          value: stringarray
+          type: query
+          description: "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use."
+          disabled: true
         - name: id
           value: ""
           type: path
