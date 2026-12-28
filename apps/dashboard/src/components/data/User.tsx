@@ -3,10 +3,6 @@ import { minecraftHeadUrl } from '@repo/shared/utils/minecraft'
 
 import Link from 'next/link'
 
-/**
- * Avatar of a user: the head of their Minecraft skin, or their initial when no Minecraft name is known or the head
- * cannot be loaded.
- */
 export function UserAvatar({
 	user,
 	...props
