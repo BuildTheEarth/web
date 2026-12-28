@@ -49,7 +49,7 @@ const MODPACK_SELECT = {
 	invite: true,
 } as const;
 
-/** How many members, showcases and claims a team has. */
+/** How many members, showcases and areas a team has. */
 const COUNT_SELECT = { select: { members: true, showcases: true, claims: true } } as const;
 
 /**

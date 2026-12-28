@@ -18,7 +18,7 @@ _Avoid_: Claim, plot, zone, land, parcel
 The map that displays all progress areas and their status.
 _Avoid_: Claim map
 
-_Legacy naming_: the code, database and public API intentionally keep the old name "claim" (Prisma `Claim`, `/claims` routes, `claim*` identifiers). Anything called `claim` in code means a Progress Area.
+_Legacy naming_: the code, database and v1 API intentionally keep the old name "claim" (Prisma `Claim`, `/claims` routes, `claim*` identifiers). API v2 calls them areas (`/areas` routes, `area*` identifiers), except for database fields, queue jobs and webhook events, which keep "claim" there too. Anything called `claim` in code means a Progress Area.
 
 ### Content & Media Assets
 

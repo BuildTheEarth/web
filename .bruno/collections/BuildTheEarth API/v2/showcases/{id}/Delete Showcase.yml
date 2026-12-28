@@ -110,4 +110,4 @@ examples:
             "message": "Showcase not found"
           }
 
-docs: Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless a claim or another showcase still uses it.
+docs: Deletes the showcase with the given ID if it belongs to the currently authenticated team. The image is removed with it, unless an area or another showcase still uses it.

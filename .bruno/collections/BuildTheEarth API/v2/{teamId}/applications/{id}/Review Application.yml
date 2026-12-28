@@ -214,4 +214,4 @@ examples:
             "message": "Application not found"
           }
 
-docs: Review and update an application (set status, reason, claim, etc) of the currently authenticated team.
+docs: Review and update an application (set status, reason, area, etc) of the currently authenticated team.

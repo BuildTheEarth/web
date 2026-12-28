@@ -137,6 +137,7 @@ describe('ApplicationsService', () => {
 
 	describe('review', () => {
 		it('should update the application with a terminal status and reviewedAt timestamp', async () => {
+			prismaService.user.findUnique.mockResolvedValue({ id: 'reviewer-1' });
 			prismaService.application.updateMany.mockResolvedValue({ count: 1 });
 			prismaService.application.findUnique.mockResolvedValue({ id: 'application-1' });
 
@@ -147,7 +148,7 @@ describe('ApplicationsService', () => {
 					reviewerId: 'reviewer-1',
 					reviewedAt: '2026-01-01T00:00:00.000Z',
 					reason: 'ok',
-					claimId: 'claim-1',
+					claimId: 'area-1',
 					trial: true,
 				} as any,
 				'team-123',
@@ -160,7 +161,7 @@ describe('ApplicationsService', () => {
 					status: ApplicationStatus.ACCEPTED,
 					reviewedAt: '2026-01-01T00:00:00.000Z',
 					reason: 'ok',
-					claimId: 'claim-1',
+					claimId: 'area-1',
 					trial: true,
 				},
 			});

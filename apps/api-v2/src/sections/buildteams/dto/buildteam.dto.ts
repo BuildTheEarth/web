@@ -7,7 +7,7 @@ export class BuildTeamCountDto {
 	@ApiProperty({ example: 37, description: 'The number of showcases of the team.' })
 	showcases: number;
 
-	@ApiProperty({ example: 1284, description: 'The number of claims of the team.' })
+	@ApiProperty({ example: 1284, description: 'The number of areas of the team.' })
 	claims: number;
 }
 
@@ -89,7 +89,7 @@ export class BuildTeamDto {
 	@ApiPropertyOptional({ example: true, description: 'Whether the team accepts applications at all.' })
 	allowApplications: boolean | null;
 
-	@ApiPropertyOptional({ example: true, description: 'Whether the team lets its builders create claims.' })
+	@ApiPropertyOptional({ example: true, description: 'Whether the team lets its builders create areas.' })
 	allowBuilderClaim: boolean | null;
 
 	@ApiPropertyOptional({ example: false, description: 'Whether applications are accepted without review.' })

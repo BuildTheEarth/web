@@ -24,7 +24,7 @@ export class PermissionDto {
 	@ApiProperty({ example: 'team.claim.list', description: 'The key of the permission.' })
 	id: string;
 
-	@ApiProperty({ example: 'May list the claims of a team.', description: 'What the permission allows.' })
+	@ApiProperty({ example: 'May list the areas of a team.', description: 'What the permission allows.' })
 	description: string;
 
 	@ApiProperty({ example: false, description: 'Whether every user has this permission by default.' })

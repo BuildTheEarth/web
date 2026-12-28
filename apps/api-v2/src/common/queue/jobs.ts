@@ -6,12 +6,15 @@
  * declared here. Every job below has a matching task in
  * `apps/worker/src/tasks/`, and its payload mirrors that task's Zod schema — a
  * change on either side has to be made on both.
+ *
+ * The worker, the dashboard and the webhooks teams consume still call an area a
+ * "claim", so the values and payload fields here keep that name.
  */
-export const EVENT_QUEUE_NAME = 'EventQueue';
+export const EVENT_QUEUE_NAME = 'EventQueue'
 
 export enum WorkerJob {
-	/** Fills in a claim's center, building count and geocoded location. */
-	SyncClaimOsm = 'SYNC_CLAIM_OSM',
+	/** Fills in an area's center, building count and geocoded location. */
+	SyncAreaOsm = 'SYNC_CLAIM_OSM',
 	/** Delivers an event to the webhook URLs of the given build teams. */
 	BuildTeamWebhook = 'BUILDTEAM_WEBHOOK',
 	/** Posts a message to the staff-only Discord logging channel. */
@@ -30,9 +33,9 @@ export enum WorkerJob {
 export enum BuildTeamWebhookEvent {
 	Application = 'APPLICATION',
 	ApplicationSend = 'APPLICATION_SEND',
-	ClaimCreate = 'CLAIM_CREATE',
-	ClaimUpdate = 'CLAIM_UPDATE',
-	ClaimDelete = 'CLAIM_DELETE',
+	AreaCreate = 'CLAIM_CREATE',
+	AreaUpdate = 'CLAIM_UPDATE',
+	AreaDelete = 'CLAIM_DELETE',
 	MemberAdd = 'MEMBER_ADD',
 	MemberRemove = 'MEMBER_REMOVE',
 }
@@ -41,23 +44,23 @@ export enum BuildTeamWebhookEvent {
  * A webhook destination. The worker resolves a team by ID or slug and reads its
  * stored webhook URL, so this API never has to hold that URL itself.
  */
-export type WebhookDestination = { id: string } | { slug: string } | { url: string };
+export type WebhookDestination = { id: string } | { slug: string } | { url: string }
 
 export interface WorkerJobPayloads {
-	[WorkerJob.SyncClaimOsm]: { claimId: string };
+	[WorkerJob.SyncAreaOsm]: { claimId: string }
 	[WorkerJob.BuildTeamWebhook]: {
-		type: BuildTeamWebhookEvent;
-		data?: unknown;
-		destination: WebhookDestination[];
-	};
-	[WorkerJob.SendDiscordLog]: Record<string, unknown>;
+		type: BuildTeamWebhookEvent
+		data?: unknown
+		destination: WebhookDestination[]
+	}
+	[WorkerJob.SendDiscordLog]: Record<string, unknown>
 	[WorkerJob.SendDiscordDm]: {
-		userId?: string;
-		userIds?: string[];
-		discordId?: string;
-		discordIds?: string[];
-		content: unknown;
-	};
-	[WorkerJob.SyncDiscordRoles]: { discordId: string; isBuilder: boolean };
-	[WorkerJob.RevalidateWebsite]: { paths?: string[]; tags?: string[] };
+		userId?: string
+		userIds?: string[]
+		discordId?: string
+		discordIds?: string[]
+		content: unknown
+	}
+	[WorkerJob.SyncDiscordRoles]: { discordId: string; isBuilder: boolean }
+	[WorkerJob.RevalidateWebsite]: { paths?: string[]; tags?: string[] }
 }

@@ -118,11 +118,11 @@ describe('UploadsService', () => {
 			expect(s3Service.deleteObject).toHaveBeenCalledWith('object-key');
 		});
 
-		it('should keep an upload that still backs a claim', async () => {
+		it('should keep an upload that still backs an area', async () => {
 			prismaService.upload.findUnique.mockResolvedValue({
 				id: 'upload-1',
 				name: 'object-key',
-				claimId: 'claim-1',
+				claimId: 'area-1',
 				_count: { Showcase: 0 },
 			});
 

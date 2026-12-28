@@ -5,7 +5,7 @@
  * CommonJS runtime can't load. The specs only need the enums, the error class and a
  * constructable `PrismaClient`, all of which they mock the real behaviour of anyway.
  */
-import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/client'
 
 export { ApplicationQuestionType, ApplicationStatus } from '../../../../packages/db/src/generated/prisma/enums'
 
