@@ -2,8 +2,22 @@ import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus, Logge
 import { AbstractHttpAdapter } from '@nestjs/core';
 
 /**
+ * Whether an error was raised by a middleware because of the request itself, such as
+ * the body parser refusing a body that is too large. Those follow the `http-errors`
+ * convention, where `expose` marks the message as safe to send.
+ */
+function isClientError(exception: unknown): exception is Error & { status: number } {
+	const { status, expose } = (exception ?? {}) as { status?: unknown; expose?: unknown };
+
+	return exception instanceof Error && expose === true && typeof status === 'number' && status >= 400 && status < 500;
+}
+
+/**
  * Global exception filter that handles all unhandled exceptions in the application.
  * It formats the error response and logs the error details in case of non-HTTP exceptions.
+ *
+ * The message of an unexpected error is only logged, never sent: a database error
+ * names columns, constraints and file paths that are none of the caller's business.
  */
 @Catch()
 export class ExceptionsFilter implements ExceptionFilter {
@@ -18,7 +32,12 @@ export class ExceptionsFilter implements ExceptionFilter {
 		const request = ctx.getRequest<Request>();
 		const response = ctx.getResponse<Response>();
 
-		const httpStatus = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
+		const httpStatus =
+			exception instanceof HttpException
+				? exception.getStatus()
+				: isClientError(exception)
+					? exception.status
+					: HttpStatus.INTERNAL_SERVER_ERROR;
 
 		let message: string = 'Internal Server Error';
 		let error: string = 'InternalServerError';
@@ -36,15 +55,9 @@ export class ExceptionsFilter implements ExceptionFilter {
 			} else {
 				error = exception.name;
 			}
-		} else if (typeof exception === 'object' && exception !== null) {
-			if ('message' in exception) {
-				const msg = (exception as { message?: string | string[] }).message;
-				message = Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Internal Server Error');
-			}
-
-			if ('name' in exception) {
-				error = (exception as { name?: string }).name ?? 'InternalServerError';
-			}
+		} else if (isClientError(exception)) {
+			message = exception.message;
+			error = exception.name;
 		}
 
 		const errorResponse = {
@@ -57,8 +70,9 @@ export class ExceptionsFilter implements ExceptionFilter {
 
 		// Log the error
 
-		if (!(exception instanceof HttpException)) {
-			this.logger.error(`Unhandled Error {${request.url}, ${request.method}}: ${errorResponse.message}`);
+		if (httpStatus >= 500 && !(exception instanceof HttpException)) {
+			const reason = exception instanceof Error ? exception.message : String(exception);
+			this.logger.error(`Unhandled Error {${request.url}, ${request.method}}: ${reason}`);
 			this.logger.debug(exception instanceof Error ? exception.stack : undefined);
 		}
 

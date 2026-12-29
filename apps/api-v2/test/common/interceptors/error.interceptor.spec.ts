@@ -61,12 +61,12 @@ describe('ExceptionsFilter', () => {
 			expect.objectContaining({
 				status: 500,
 				path: '/test',
-				error: 'Error',
-				message: 'boom',
+				error: 'InternalServerError',
+				message: 'Internal Server Error',
 			}),
 			500,
 		);
-		expect(loggerErrorSpy).toHaveBeenCalled();
+		expect(loggerErrorSpy).toHaveBeenCalledWith(expect.stringContaining('boom'));
 		expect(loggerDebugSpy).toHaveBeenCalled();
 	});
 });
