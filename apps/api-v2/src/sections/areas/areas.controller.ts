@@ -1,5 +1,4 @@
 import {
-	applyDecorators,
 	Body,
 	Controller,
 	Delete,
@@ -10,7 +9,6 @@ import {
 	Put,
 	Query,
 	Req,
-	UseInterceptors,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse } from '@nestjs/swagger';
 import { Request } from 'express';
@@ -31,27 +29,11 @@ import { Sorting, SortingParams } from 'src/common/decorators/sorting.decorator'
 import { TeamScope } from 'src/common/decorators/team-scope.decorator';
 import { ControllerResponse, PaginatedControllerResponse } from 'src/typings';
 import { AreasService, MAX_IMPORT_AREAS } from './areas.service';
+import { AcceptsCoordinateType } from './decorators/accepts-coordinate-type.decorator';
 import { AreaDto, AreaImageDto } from './dto/area.dto';
 import { CreateAreaDto } from './dto/create.area.dto';
 import { ImportAreaDto } from './dto/import.area.dto';
 import { UpdateAreaDto } from './dto/update.area.dto';
-import { CoordinateTypeInterceptor } from './interceptors/coordinate-type.interceptor';
-import { CoordinateType } from './util/coordinates';
-
-const COORD_TYPE_DESCRIPTION =
-	'The format of the sent area. string: "lng, lat; lng, lat". object: [{lat, lng}] or [{lat, lon}]. stringarray: ["lng, lat"]. array: [["lng", "lat"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.';
-
-/** Lets a route take its outline in any of the formats v1 accepted. */
-const AcceptsCoordinateType = () =>
-	applyDecorators(
-		UseInterceptors(CoordinateTypeInterceptor),
-		ApiQuery({
-			name: 'coordType',
-			required: false,
-			enum: CoordinateType,
-			description: COORD_TYPE_DESCRIPTION,
-		}),
-	);
 
 /**
  * Every route is registered twice: once bare, and once behind a `:teamId`

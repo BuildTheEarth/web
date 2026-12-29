@@ -237,29 +237,33 @@ export class AreasService {
 	 * @throws ConflictException if another area already uses the externalId.
 	 */
 	async create(dto: CreateAreaDto, buildTeamId: string) {
-		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)])
-
-		const area = await this.prisma.claim
-			.create({
-				data: {
-					...this.geometryOf(dto.area),
-					name: dto.name ?? '',
-					description: dto.description,
-					finished: dto.finished,
-					active: dto.active,
-					externalId: dto.externalId,
-					buildings: dto.buildings,
-					city: dto.city,
-					buildTeam: { connect: { id: buildTeamId } },
-					...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
-					...(builderIds ? { builders: { connect: builderIds.map((id) => ({ id })) } } : {}),
-				},
-			})
-			.catch(this.refuseTakenExternalId)
+		const data = await this.creationDataOf(dto, buildTeamId)
+		const area = await this.prisma.claim.create({ data }).catch(this.refuseTakenExternalId)
 
 		await this.announce('created', area, true, dto.buildings !== undefined)
 
 		return area
+	}
+
+	/**
+	 * Creates several areas at once, each for its own team. Either all of them are
+	 * created or none.
+	 * @param entries The areas to create, and the team each of them belongs to.
+	 * @returns The created areas, in the same order.
+	 * @throws NotFoundException if a named owner or builder does not exist.
+	 * @throws ConflictException if another area already uses one of the externalIds.
+	 */
+	async createMany(entries: { dto: CreateAreaDto; buildTeamId: string }[]) {
+		const data = await Promise.all(entries.map(({ dto, buildTeamId }) => this.creationDataOf(dto, buildTeamId)))
+		const areas = await this.prisma
+			.$transaction(data.map((entry) => this.prisma.claim.create({ data: entry })))
+			.catch(this.refuseTakenExternalId)
+
+		await Promise.all(
+			areas.map((area, index) => this.announce('created', area, true, entries[index].dto.buildings !== undefined)),
+		)
+
+		return areas
 	}
 
 	/**
@@ -462,6 +466,28 @@ export class AreasService {
 	}
 
 	/**
+	 * The columns a new area is created with.
+	 * @throws NotFoundException if the named owner or builders do not exist.
+	 */
+	private async creationDataOf(dto: CreateAreaDto, buildTeamId: string): Promise<Prisma.ClaimCreateInput> {
+		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)])
+
+		return {
+			...this.geometryOf(dto.area),
+			name: dto.name ?? '',
+			description: dto.description,
+			finished: dto.finished,
+			active: dto.active,
+			externalId: dto.externalId,
+			buildings: dto.buildings,
+			city: dto.city,
+			buildTeam: { connect: { id: buildTeamId } },
+			...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
+			...(builderIds ? { builders: { connect: builderIds.map((id) => ({ id })) } } : {}),
+		}
+	}
+
+	/**
 	 * Reports a taken externalId, the only unique column of an area, as a conflict
 	 * instead of a database error.
 	 */
@@ -584,7 +610,7 @@ export class AreasService {
 	 * @returns The users' IDs, or undefined when no list was given, so that callers
 	 * can tell "leave the builders alone" apart from "set them to nothing".
 	 */
-	private async resolveUsers(refs?: AreaUserRefDto[]): Promise<string[] | undefined> {
+	async resolveUsers(refs?: AreaUserRefDto[]): Promise<string[] | undefined> {
 		if (!refs) {
 			return undefined
 		}

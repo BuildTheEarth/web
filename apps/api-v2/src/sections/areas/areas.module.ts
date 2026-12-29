@@ -8,5 +8,6 @@ import { AreasService } from './areas.service';
 @Module({
 	controllers: [AreasController],
 	providers: [AreasService, UploadsService, S3Service, PrismaService],
+	exports: [AreasService],
 })
 export class AreasModule {}
