@@ -38,6 +38,7 @@ const PUBLIC_SELECT = {
 	instantAccept: true,
 	version: true,
 	color: true,
+	supportsBedrock: true,
 } as const;
 
 /** The columns the Minecraft modpack needs, and nothing else. */
@@ -47,6 +48,7 @@ const MODPACK_SELECT = {
 	ip: true,
 	version: true,
 	invite: true,
+	supportsBedrock: true,
 } as const;
 
 /** How many members, showcases and areas a team has. */
@@ -182,7 +184,10 @@ export class BuildTeamsService {
 		});
 
 		return Object.fromEntries(
-			buildTeams.map(({ id, name, ip, version, invite }) => [id, { name, ip: this.parseIps(ip), version, invite }]),
+			buildTeams.map(({ id, name, ip, version, invite, supportsBedrock }) => [
+				id,
+				{ name, ip: this.parseIps(ip), version, invite, supportsBedrock },
+			]),
 		);
 	}
 

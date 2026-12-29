@@ -35,6 +35,7 @@ http:
         "allowApplications": true,
         "allowBuilderClaim": true,
         "instantAccept": false,
+        "supportsBedrock": false,
         "webhook": "https://example.com/hooks/buildtheearth"
       }
   auth:
@@ -81,6 +82,7 @@ examples:
             "allowApplications": true,
             "allowBuilderClaim": true,
             "instantAccept": false,
+            "supportsBedrock": false,
             "webhook": "https://example.com/hooks/buildtheearth"
           }
     response:
@@ -116,6 +118,7 @@ examples:
               "allowApplications": true,
               "allowBuilderClaim": true,
               "instantAccept": false,
+              "supportsBedrock": false,
               "_count": {
                 "members": 412,
                 "showcases": 37,
@@ -164,6 +167,7 @@ examples:
             "allowApplications": true,
             "allowBuilderClaim": true,
             "instantAccept": false,
+            "supportsBedrock": false,
             "webhook": "https://example.com/hooks/buildtheearth"
           }
     response:
@@ -214,6 +218,7 @@ examples:
             "allowApplications": true,
             "allowBuilderClaim": true,
             "instantAccept": false,
+            "supportsBedrock": false,
             "webhook": "https://example.com/hooks/buildtheearth"
           }
     response:
@@ -264,6 +269,7 @@ examples:
             "allowApplications": true,
             "allowBuilderClaim": true,
             "instantAccept": false,
+            "supportsBedrock": false,
             "webhook": "https://example.com/hooks/buildtheearth"
           }
     response:
@@ -314,6 +320,7 @@ examples:
             "allowApplications": true,
             "allowBuilderClaim": true,
             "instantAccept": false,
+            "supportsBedrock": false,
             "webhook": "https://example.com/hooks/buildtheearth"
           }
     response:

@@ -98,6 +98,7 @@ examples:
               "allowApplications": true,
               "allowBuilderClaim": true,
               "instantAccept": false,
+              "supportsBedrock": false,
               "_count": {
                 "members": 412,
                 "showcases": 37,

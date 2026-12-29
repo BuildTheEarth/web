@@ -95,6 +95,9 @@ export class BuildTeamDto {
 	@ApiPropertyOptional({ example: false, description: 'Whether applications are accepted without review.' })
 	instantAccept: boolean | null;
 
+	@ApiPropertyOptional({ example: false, description: 'Whether Bedrock players can join the team\u2019s servers.' })
+	supportsBedrock: boolean | null;
+
 	@ApiPropertyOptional({ type: BuildTeamCountDto, description: 'How much the team has to show for itself.' })
 	_count?: BuildTeamCountDto;
 
@@ -128,4 +131,7 @@ export class BuildTeamModpackDto {
 
 	@ApiProperty({ example: 'https://discord.gg/buildtheearth', description: 'The Discord invite of the team.' })
 	invite: string;
+
+	@ApiPropertyOptional({ example: false, description: 'Whether Bedrock players can join the team\u2019s servers.' })
+	supportsBedrock: boolean | null;
 }
