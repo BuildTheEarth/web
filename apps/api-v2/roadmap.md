@@ -190,7 +190,13 @@ del /applications/templates/[tempId]
 ✅ post /users/me/areas \
 ✅ post /users/me/areas/import -> only creates, never updates \
 ✅ put /users/me/areas/[areaId] \
-✅ del /users/me/areas/[areaId]
+✅ del /users/me/areas/[areaId] \
+✅ put /users/me/areas/[areaId]/builders \
+✅ put /users/me/areas/[areaId]/owner
+
+✅ get /users/me/areas/images \
+✅ post /users/me/areas/[areaId]/images \
+✅ del /users/me/areas/[areaId]/images/[imgId]
 
 # Network API routes
 

@@ -7,6 +7,7 @@ import { SortingParams } from 'src/common/decorators/sorting.decorator'
 import { BuildTeamWebhookEvent, WorkerJob } from 'src/common/queue/jobs'
 import { QueueService } from 'src/common/queue/queue.service'
 import { AreasService, MAX_IMPORT_AREAS } from 'src/sections/areas/areas.service'
+import { AreaUserRefDto } from 'src/sections/areas/dto/create.area.dto'
 import { UserTeamsService } from '../teams/user-teams.service'
 import { CreateUserAreaDto } from './dto/create.user-area.dto'
 import { UpdateUserAreaDto } from './dto/update.user-area.dto'
@@ -122,6 +123,83 @@ export class UserAreasService {
 		await this.notifyTeam(BuildTeamWebhookEvent.AreaDelete, deleted)
 
 		return deleted
+	}
+
+	/**
+	 * Replaces the builders of an area the user owns.
+	 * @returns The area with its new builders.
+	 * @throws BadRequestException if the owner is named as a builder.
+	 * @throws NotFoundException if the user owns no such area, or a builder does not exist.
+	 */
+	async setBuilders(userId: string, id: string, refs: AreaUserRefDto[]) {
+		const { buildTeamId } = await this.requireOwned(userId, id)
+		const builderIds = [...new Set(await this.areas.resolveUsers(refs))]
+
+		if (builderIds.includes(userId)) {
+			throw new BadRequestException('The owner of an area cannot be one of its builders')
+		}
+
+		await this.areas.update(id, false, { builders: builderIds.map((builderId) => ({ id: builderId })) }, buildTeamId)
+
+		const area = await this.areas.findOne(id, false, true)
+		await this.notifyTeam(BuildTeamWebhookEvent.AreaUpdate, area)
+
+		return area
+	}
+
+	/**
+	 * Gives an area the user owns to another member of its team. The user keeps
+	 * building on it.
+	 * @throws BadRequestException if the new owner already owns it or is not a member of the team.
+	 * @throws NotFoundException if the user owns no such area, or the new owner does not exist.
+	 */
+	async transfer(userId: string, id: string, ref: AreaUserRefDto) {
+		const { buildTeamId } = await this.requireOwned(userId, id)
+		const ownerId = (await this.areas.resolveUser(ref)) as string
+
+		if (ownerId === userId) {
+			throw new BadRequestException('You already own this area')
+		}
+
+		const isMember = await this.prisma.buildTeam.count({
+			where: { id: buildTeamId, members: { some: { id: ownerId } } },
+		})
+
+		if (!isMember) {
+			throw new BadRequestException('The new owner has to be a member of the build team of the area')
+		}
+
+		const area = await this.areas.transfer(id, ownerId, userId)
+		await this.notifyTeam(BuildTeamWebhookEvent.AreaUpdate, area)
+
+		return area
+	}
+
+	/**
+	 * Lists the images of the areas a user owns or builds on, newest first.
+	 */
+	async findAllImages(userId: string, pagination: PaginationParams, checked?: boolean) {
+		return await this.areas.findAllImages(pagination, this.visibleTo(userId), checked)
+	}
+
+	/**
+	 * Attaches an image to an area the user owns.
+	 * @throws NotFoundException if the user owns no such area.
+	 */
+	async addImage(userId: string, id: string, file?: Express.Multer.File) {
+		await this.requireOwned(userId, id)
+
+		return await this.areas.addImage(id, file)
+	}
+
+	/**
+	 * Removes an image from an area the user owns.
+	 * @throws NotFoundException if the user owns no such area, or it has no such image.
+	 */
+	async deleteImage(userId: string, id: string, imageId: string) {
+		const { buildTeamId } = await this.requireOwned(userId, id)
+
+		return await this.areas.deleteImage(id, false, imageId, buildTeamId)
 	}
 
 	private visibleTo(userId: string): Prisma.ClaimWhereInput {

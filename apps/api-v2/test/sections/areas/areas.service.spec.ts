@@ -149,7 +149,7 @@ describe('AreasService', () => {
 			prismaService.upload.findMany.mockResolvedValue([{ id: 'upload-1' }]);
 			prismaService.upload.count.mockResolvedValue(1);
 
-			await areasService.findAllImages({ page: 1, limit: 20 }, 'team-123', false);
+			await areasService.findAllImages({ page: 1, limit: 20 }, { buildTeamId: 'team-123' }, false);
 
 			expect(prismaService.upload.findMany).toHaveBeenCalledWith(
 				expect.objectContaining({
@@ -163,7 +163,7 @@ describe('AreasService', () => {
 			prismaService.upload.findMany.mockResolvedValue([]);
 			prismaService.upload.count.mockResolvedValue(0);
 
-			await areasService.findAllImages({ page: 1, limit: 20 }, 'team-123');
+			await areasService.findAllImages({ page: 1, limit: 20 }, { buildTeamId: 'team-123' });
 
 			expect(prismaService.upload.findMany).toHaveBeenCalledWith(
 				expect.objectContaining({ where: { Claim: { buildTeamId: 'team-123' } } }),

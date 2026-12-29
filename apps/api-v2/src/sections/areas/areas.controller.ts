@@ -112,7 +112,7 @@ export class AreasController {
 	): PaginatedControllerResponse {
 		const { checked }: { checked?: boolean } = filter.filter;
 
-		return await this.areasService.findAllImages(pagination, buildTeamId, checked);
+		return await this.areasService.findAllImages(pagination, { buildTeamId }, checked);
 	}
 
 	/**

@@ -147,7 +147,7 @@ describe('AreasController', () => {
 
 			await areasController.findAllImages(pagination as never, { filter: { checked: false } } as never, 'team-123');
 
-			expect(areasService.findAllImages).toHaveBeenCalledWith(pagination, 'team-123', false);
+			expect(areasService.findAllImages).toHaveBeenCalledWith(pagination, { buildTeamId: 'team-123' }, false);
 		});
 	});
 

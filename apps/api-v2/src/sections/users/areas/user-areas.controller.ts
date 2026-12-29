@@ -1,5 +1,17 @@
-import { Body, Controller, Delete, Get, Param, ParseArrayPipe, Post, Put } from '@nestjs/common'
-import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger'
+import {
+	Body,
+	Controller,
+	Delete,
+	Get,
+	Param,
+	ParseArrayPipe,
+	Post,
+	Put,
+	UploadedFile,
+	UseInterceptors,
+} from '@nestjs/common'
+import { FileInterceptor } from '@nestjs/platform-express'
+import { ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger'
 import {
 	ApiDefaultResponse,
 	ApiErrorResponse,
@@ -14,14 +26,21 @@ import { RawResponse } from 'src/common/decorators/raw-response.decorator'
 import { Sortable } from 'src/common/decorators/sortable.decorator'
 import { Sorting, SortingParams } from 'src/common/decorators/sorting.decorator'
 import { UserAuth } from 'src/common/decorators/user-auth.decorator'
+import { MAX_UPLOAD_BYTES } from 'src/common/uploads/uploads.service'
 import { MAX_IMPORT_AREAS } from 'src/sections/areas/areas.service'
 import { AcceptsCoordinateType } from 'src/sections/areas/decorators/accepts-coordinate-type.decorator'
-import { AreaDto } from 'src/sections/areas/dto/area.dto'
+import { AreaDto, AreaImageDto } from 'src/sections/areas/dto/area.dto'
+import { AreaUserRefDto } from 'src/sections/areas/dto/create.area.dto'
 import { ControllerResponse, PaginatedControllerResponse } from 'src/typings'
 import { CreateUserAreaDto } from './dto/create.user-area.dto'
+import { SetBuildersDto } from './dto/set.builders.dto'
 import { UpdateUserAreaDto } from './dto/update.user-area.dto'
 import { UserAreasService } from './user-areas.service'
 
+/**
+ * Handler order matters: `areas/images` has to be declared before `areas/:id`, or
+ * the single-area route would swallow it.
+ */
 @Controller('users/me')
 export class UserAreasController {
 	constructor(private readonly userAreasService: UserAreasService) {}
@@ -84,6 +103,29 @@ export class UserAreasController {
 		@CurrentUser() user: AuthenticatedUser,
 	): PaginatedControllerResponse {
 		return await this.userAreasService.findAll(user.id, pagination, filter.filter, sorting.sortBy, sorting.order)
+	}
+
+	/**
+	 * Returns the images of the areas of the signed in user.
+	 */
+	@Get('areas/images')
+	@UserAuth('areas:read')
+	@Paginated()
+	@Filtered({ fields: [{ name: 'checked', required: false, type: Boolean }] })
+	@ApiOperation({
+		summary: 'Get Own Area Images',
+		description: 'Lists the images of the areas the signed in user owns or builds on, newest first.',
+	})
+	@ApiPaginatedResponseDto(AreaImageDto, { description: 'Success' })
+	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
+	async findAllImages(
+		@Pagination() pagination: PaginationParams,
+		@Filter() filter: FilterParams,
+		@CurrentUser() user: AuthenticatedUser,
+	): PaginatedControllerResponse {
+		const { checked }: { checked?: boolean } = filter.filter
+
+		return await this.userAreasService.findAllImages(user.id, pagination, checked)
 	}
 
 	/**
@@ -178,5 +220,92 @@ export class UserAreasController {
 	@ApiErrorResponse({ status: 404, description: 'Area not found' })
 	async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser): ControllerResponse {
 		return await this.userAreasService.delete(user.id, id)
+	}
+
+	/**
+	 * Replaces the builders of an area of the signed in user.
+	 */
+	@Put('areas/:id/builders')
+	@UserAuth('areas:write')
+	@ApiOperation({
+		summary: 'Set Own Area Builders',
+		description: 'Replaces the builders of the area with the given ID if the signed in user owns it.',
+	})
+	@ApiDefaultResponse(AreaDto, { description: 'Success' })
+	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
+	@ApiErrorResponse({ status: 404, description: 'Area or user not found' })
+	async setBuilders(
+		@Param('id') id: string,
+		@Body() setBuildersDto: SetBuildersDto,
+		@CurrentUser() user: AuthenticatedUser,
+	): ControllerResponse {
+		return await this.userAreasService.setBuilders(user.id, id, setBuildersDto.builders)
+	}
+
+	/**
+	 * Gives an area of the signed in user to someone else.
+	 */
+	@Put('areas/:id/owner')
+	@UserAuth('areas:write')
+	@ApiOperation({
+		summary: 'Transfer Own Area',
+		description:
+			'Gives the area with the given ID to another member of its build team, if the signed in user owns it. The signed in user becomes one of its builders and can no longer change it.',
+	})
+	@ApiDefaultResponse(AreaDto, { description: 'Success' })
+	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
+	@ApiErrorResponse({ status: 404, description: 'Area or user not found' })
+	async transfer(
+		@Param('id') id: string,
+		@Body() newOwner: AreaUserRefDto,
+		@CurrentUser() user: AuthenticatedUser,
+	): ControllerResponse {
+		return await this.userAreasService.transfer(user.id, id, newOwner)
+	}
+
+	/**
+	 * Adds an image to an area of the signed in user.
+	 */
+	@Post('areas/:id/images')
+	@UserAuth('areas:write')
+	@UseInterceptors(FileInterceptor('image', { limits: { fileSize: MAX_UPLOAD_BYTES } }))
+	@ApiOperation({
+		summary: 'Add Own Area Image',
+		description: 'Adds an image to the area with the given ID if the signed in user owns it.',
+	})
+	@ApiConsumes('multipart/form-data')
+	@ApiBody({
+		schema: { type: 'object', required: ['image'], properties: { image: { type: 'string', format: 'binary' } } },
+	})
+	@ApiDefaultResponse(AreaImageDto, { status: 201, description: 'Image added successfully.' })
+	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
+	@ApiErrorResponse({ status: 404, description: 'Area not found' })
+	@ApiErrorResponse({ status: 413, description: 'Payload Too Large' })
+	async addImage(
+		@Param('id') id: string,
+		@UploadedFile() image: Express.Multer.File | undefined,
+		@CurrentUser() user: AuthenticatedUser,
+	): ControllerResponse {
+		return await this.userAreasService.addImage(user.id, id, image)
+	}
+
+	/**
+	 * Removes an image from an area of the signed in user.
+	 */
+	@Delete('areas/:id/images/:imageId')
+	@UserAuth('areas:write')
+	@ApiOperation({
+		summary: 'Delete Own Area Image',
+		description:
+			'Removes the image from the area with the given ID if the signed in user owns it. The image itself is deleted with it, unless a showcase still uses it.',
+	})
+	@ApiDefaultResponse(AreaImageDto, { description: 'Image deleted successfully.' })
+	@ApiErrorResponse({ status: 404, description: 'Area or image not found' })
+	async deleteImage(
+		@Param('id') id: string,
+		@Param('imageId') imageId: string,
+		@CurrentUser() user: AuthenticatedUser,
+	): ControllerResponse {
+		return await this.userAreasService.deleteImage(user.id, id, imageId)
 	}
 }

@@ -27,11 +27,12 @@ export class UploadsService {
 	/**
 	 * Stores an image in the upload bucket and records it as an Upload row.
 	 * @param file The multipart file to store.
+	 * @param areaId ID of the area to attach the image to, if any.
 	 * @returns The created upload.
 	 * @throws BadRequestException if the file is missing, of an unsupported type or unreadable.
 	 * @throws PayloadTooLargeException if the file exceeds MAX_UPLOAD_BYTES.
 	 */
-	async createFromFile(file: Express.Multer.File) {
+	async createFromFile(file?: Express.Multer.File, areaId?: string) {
 		if (!file?.buffer?.length) {
 			throw new BadRequestException('No image was uploaded');
 		}
@@ -54,7 +55,7 @@ export class UploadsService {
 
 		try {
 			return await this.prisma.upload.create({
-				data: { name: key, hash, width, height },
+				data: { name: key, hash, width, height, ...(areaId ? { claimId: areaId } : {}) },
 			});
 		} catch (error) {
 			// The object is already in the bucket at this point, and nothing references
