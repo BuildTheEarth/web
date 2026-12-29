@@ -201,7 +201,8 @@ export class ApplicationQuestionsController {
 	@ApiBearerAuth()
 	@ApiOperation({
 		summary: 'Delete Application Question',
-		description: 'Deletes the question with the given ID if it belongs to the currently authenticated team.',
+		description:
+			'Deletes the question with the given ID if it belongs to the currently authenticated team. A question that was already answered cannot be deleted. Set its sort to -1 to hide it instead.',
 	})
 	@ApiParam({ name: 'teamId', required: false, description: 'Must be the authenticated team when given.' })
 	@ApiResponse({ status: 200, description: 'Question deleted successfully.' })

@@ -140,4 +140,4 @@ examples:
             "message": "Question was already answered"
           }
 
-docs: Deletes the question with the given ID if it belongs to the currently authenticated team.
+docs: Deletes the question with the given ID if it belongs to the currently authenticated team. A question that was already answered cannot be deleted. Set its sort to -1 to hide it instead.
