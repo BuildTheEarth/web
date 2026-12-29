@@ -301,7 +301,7 @@ describe('AreasService', () => {
 
 	describe('delete', () => {
 		it('should delete the area and announce it without an OpenStreetMap sync', async () => {
-			prismaService.claim.findFirst.mockResolvedValue(areaRow());
+			prismaService.claim.findFirst.mockResolvedValue({ ...areaRow(), images: [] });
 
 			const result = await areasService.delete('area-1', false, 'team-123');
 

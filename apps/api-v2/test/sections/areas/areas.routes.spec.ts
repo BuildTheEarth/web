@@ -311,6 +311,7 @@ describe('area routes', () => {
 			finished: false,
 			active: true,
 			createdAt: new Date(),
+			images: [],
 		});
 
 		await request(app.getHttpServer()).delete('/v2/areas/area-1').set('Authorization', `Bearer ${token}`).expect(200);

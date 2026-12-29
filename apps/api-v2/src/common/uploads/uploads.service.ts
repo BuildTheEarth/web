@@ -92,7 +92,12 @@ export class UploadsService {
 		}
 
 		await this.prisma.upload.delete({ where: { id: upload.id } });
-		await this.s3.deleteObject(upload.name);
+
+		// The row is gone, so the upload is deleted as far as anyone can tell. Failing
+		// here would report a deletion as lost that already happened.
+		await this.s3.deleteObject(upload.name).catch((error: unknown) => {
+			this.logger.error(`Failed to remove the object of deleted upload ${upload.name}`, error);
+		});
 
 		return true;
 	}

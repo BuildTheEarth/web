@@ -382,7 +382,8 @@ export class AreasService {
 	}
 
 	/**
-	 * Deletes an area if it belongs to the given team.
+	 * Deletes an area if it belongs to the given team, along with its images when no
+	 * showcase uses them.
 	 * @param id The area ID, or its externalId when external is set.
 	 * @param external Whether id is an externalId rather than an area ID.
 	 * @param buildTeamId ID of the team the area has to belong to.
@@ -392,17 +393,21 @@ export class AreasService {
 	async delete(id: string, external: boolean, buildTeamId: string) {
 		const area = await this.prisma.claim.findFirst({
 			where: external ? { externalId: id, buildTeamId } : { id, buildTeamId },
+			include: { images: { select: { id: true } } },
 		})
 
 		if (!area) {
 			throw new NotFoundException('Area not found')
 		}
 
+		const { images, ...deleted } = area
+
 		await this.prisma.claim.delete({ where: { id: area.id } })
+		await Promise.all(images.map((image) => this.uploads.deleteIfUnreferenced(image.id)))
 
-		await this.announce('deleted', area, false)
+		await this.announce('deleted', deleted, false)
 
-		return area
+		return deleted
 	}
 
 	/**
