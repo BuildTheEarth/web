@@ -50,7 +50,8 @@ examples:
             "status": 200,
             "message": "Success",
             "data": {
-              "access_token": "ey......"
+              "access_token": "ey......",
+              "expires_in": 3600
             }
           }
   - name: 401 Response
@@ -82,4 +83,4 @@ examples:
             "message": "Error: Unauthorized"
           }
 
-docs: Generates an API access token for a BuildTeam using its ID and token.
+docs: Generates an API access token for a BuildTeam using its ID and token. The access token expires after an hour.

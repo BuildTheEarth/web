@@ -48,7 +48,7 @@ describe('AuthService', () => {
 					slug: 'build-the-earth',
 				}),
 			);
-			expect(result).toEqual({ access_token: 'jwt-token' });
+			expect(result).toEqual({ access_token: 'jwt-token', expires_in: 3600 });
 		});
 
 		it('should reject invalid credentials', async () => {
