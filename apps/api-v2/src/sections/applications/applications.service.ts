@@ -145,7 +145,8 @@ export class ApplicationsService {
 
 	/**
 	 * Reviews an application by updating its status, reviewer, and other relevant fields,
-	 * and sends the reviewed application to the team's webhook.
+	 * and sends the reviewed application to the team's webhook. Apart from the status, which
+	 * falls back to REVIEWING, fields that are left out keep their value.
 	 * @param id The ID of the application to review.
 	 * @param reviewApplicationDto The data transfer object containing the review details (status, reviewerId, reason, etc.).
 	 * @param buildteamId ID of the team the application has to belong to.
@@ -159,16 +160,18 @@ export class ApplicationsService {
 
 		const status = reviewApplicationDto.status ?? ApplicationStatus.REVIEWING;
 
-		const reviewedAt =
-			status !== ApplicationStatus.REVIEWING ? (reviewApplicationDto.reviewedAt ?? new Date().toISOString()) : null;
+		const isPending = status === ApplicationStatus.REVIEWING || status === ApplicationStatus.SEND;
+		const reviewedAt = isPending ? null : (reviewApplicationDto.reviewedAt ?? new Date().toISOString());
 
-		const data: any = {
-			reviewerId,
+		// Prisma skips undefined, so a field the caller left out keeps its value and only
+		// an explicit null clears it.
+		const data = {
+			reviewerId: reviewApplicationDto.reviewerId,
 			status,
 			reviewedAt,
-			reason: reviewApplicationDto.reason ?? null,
-			claimId: reviewApplicationDto.claimId ?? null,
-			trial: reviewApplicationDto.trial ?? false,
+			reason: reviewApplicationDto.reason,
+			claimId: reviewApplicationDto.claimId,
+			trial: reviewApplicationDto.trial ?? undefined,
 		};
 
 		const { count } = await this.prisma.application.updateMany({
