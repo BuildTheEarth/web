@@ -179,7 +179,7 @@ describe('AreasService', () => {
 
 			expect(prismaService.claim.create).toHaveBeenCalledWith({
 				data: expect.objectContaining({
-					area,
+					area: [...area, area[0]],
 					center: '0.0005, 0.0005',
 					size: expect.any(Number),
 					name: 'Area',

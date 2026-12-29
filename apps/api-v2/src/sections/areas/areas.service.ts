@@ -10,7 +10,7 @@ import { UploadsService } from 'src/common/uploads/uploads.service'
 import { AreaUserRefDto, CreateAreaDto } from './dto/create.area.dto'
 import { ImportAreaDto } from './dto/import.area.dto'
 import { UpdateAreaDto } from './dto/update.area.dto'
-import { areaCenter, areaSize, toGeoJsonRing } from './util/area'
+import { areaCenter, areaSize, normaliseArea, toGeoJsonRing } from './util/area'
 
 /** Upper bound for a single bulk import, so one request cannot hold the table. */
 export const MAX_IMPORT_AREAS = 100
@@ -436,7 +436,9 @@ export class AreasService {
 	 * count and the geocoded location need OpenStreetMap, so the worker fills those
 	 * in afterwards.
 	 */
-	private geometryOf(area: string[]) {
+	private geometryOf(outline: string[]) {
+		const area = normaliseArea(outline)
+
 		return {
 			area,
 			size: areaSize(area),
