@@ -3,9 +3,6 @@ import { ConfigService } from '@nestjs/config'
 import { JwtService } from '@nestjs/jwt'
 import { JwksClient, SigningKeyNotFoundError } from 'jwks-rsa'
 
-/** The audience a token needs when KEYCLOAK_AUDIENCE is not set. */
-export const DEFAULT_AUDIENCE = 'api-v2'
-
 /** How long a request waits for Keycloak to send its signing keys. */
 const JWKS_TIMEOUT_MS = 5000
 
@@ -20,13 +17,14 @@ export interface KeycloakAccessToken {
  * Checks the access tokens Keycloak gives to apps a user signed in to.
  *
  * The configuration is optional: without it the API still starts and team tokens
- * keep working, but every route for users answers with a 503.
+ * keep working, but every route for users answers with a 503. A realm without an
+ * audience is refused at startup, because tokens meant for other apps would pass.
  */
 @Injectable()
 export class KeycloakTokenService {
 	private readonly logger = new Logger(KeycloakTokenService.name)
 	private readonly issuer: string | undefined
-	private readonly audience: string
+	private readonly audience: string | undefined
 	private readonly jwks: JwksClient | undefined
 
 	constructor(
@@ -35,13 +33,18 @@ export class KeycloakTokenService {
 	) {
 		const url = configService.get<string>('KEYCLOAK_URL')?.replace(/\/+$/, '')
 		const realm = configService.get<string>('KEYCLOAK_REALM')
-		this.audience = configService.get<string>('KEYCLOAK_AUDIENCE') || DEFAULT_AUDIENCE
+		const audience = configService.get<string>('KEYCLOAK_AUDIENCE')
 
 		if (!url || !realm) {
 			this.logger.warn('KEYCLOAK_URL or KEYCLOAK_REALM is not set. Users cannot log in.')
 			return
 		}
 
+		if (!audience) {
+			throw new Error('KEYCLOAK_AUDIENCE has to be set when KEYCLOAK_URL and KEYCLOAK_REALM are')
+		}
+
+		this.audience = audience
 		this.issuer = `${url}/realms/${realm}`
 		this.jwks = new JwksClient({
 			jwksUri: `${this.issuer}/protocol/openid-connect/certs`,
