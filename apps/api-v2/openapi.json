@@ -9347,6 +9347,874 @@
 				"tags": ["UserTeams"]
 			}
 		},
+		"/v2/users/me/areas.geojson": {
+			"get": {
+				"description": "Returns the areas the signed in user owns or builds on as a GeoJSON FeatureCollection. Answers raw GeoJSON rather than the standard envelope.",
+				"operationId": "UserAreasController_findAllGeoJson_v2",
+				"parameters": [
+					{
+						"name": "finished",
+						"required": false,
+						"in": "query",
+						"description": "Filter by finished",
+						"schema": {
+							"nullable": true,
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "active",
+						"required": false,
+						"in": "query",
+						"description": "Filter by active",
+						"schema": {
+							"nullable": true,
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "buildTeamId",
+						"required": false,
+						"in": "query",
+						"description": "Filter by buildTeamId",
+						"schema": {
+							"nullable": true,
+							"type": "string"
+						}
+					},
+					{
+						"name": "props",
+						"required": false,
+						"in": "query",
+						"description": "Filter by props",
+						"schema": {
+							"nullable": true,
+							"type": "boolean"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "A GeoJSON FeatureCollection of the matching areas."
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Get Own Areas as GeoJSON",
+				"tags": ["UserAreas"]
+			}
+		},
+		"/v2/users/me/areas": {
+			"get": {
+				"description": "Returns the areas the signed in user owns or builds on. The ownerId tells which ones they can change.",
+				"operationId": "UserAreasController_findAll_v2",
+				"parameters": [
+					{
+						"name": "finished",
+						"required": false,
+						"in": "query",
+						"description": "Filter by finished",
+						"schema": {
+							"nullable": true,
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "active",
+						"required": false,
+						"in": "query",
+						"description": "Filter by active",
+						"schema": {
+							"nullable": true,
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "buildTeamId",
+						"required": false,
+						"in": "query",
+						"description": "Filter by buildTeamId",
+						"schema": {
+							"nullable": true,
+							"type": "string"
+						}
+					},
+					{
+						"name": "sortBy",
+						"required": false,
+						"in": "query",
+						"description": "Field to sort by",
+						"schema": {
+							"enum": ["name", "city", "createdAt", "size", "buildings", "finished", "active"],
+							"type": "string"
+						}
+					},
+					{
+						"name": "order",
+						"required": false,
+						"in": "query",
+						"description": "Sort order",
+						"schema": {
+							"enum": ["asc", "desc"],
+							"type": "string"
+						}
+					},
+					{
+						"name": "page",
+						"required": false,
+						"in": "query",
+						"description": "Page number",
+						"schema": {
+							"default": 1,
+							"example": 1,
+							"type": "number"
+						}
+					},
+					{
+						"name": "limit",
+						"required": false,
+						"in": "query",
+						"description": "Items per page (max 100)",
+						"schema": {
+							"default": 20,
+							"example": 20,
+							"type": "number"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/PaginatedResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/AreaDto"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 400,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Bad Request",
+									"message": "Bad Request"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Get Own Areas",
+				"tags": ["UserAreas"]
+			},
+			"post": {
+				"description": "Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. The building count and the geocoded location are filled in afterwards.",
+				"operationId": "UserAreasController_create_v2",
+				"parameters": [
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateUserAreaDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Area created successfully.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/AreaDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 400,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Bad Request",
+									"message": "Bad Request"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "BuildTeam not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "BuildTeam not found",
+									"message": "BuildTeam not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Create Own Area",
+				"tags": ["UserAreas"]
+			}
+		},
+		"/v2/users/me/areas/{id}": {
+			"get": {
+				"description": "Returns the area with the given ID and its builders, if the signed in user owns or builds on it.",
+				"operationId": "UserAreasController_findOne_v2",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/AreaDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope areas:read, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Area not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Area not found",
+									"message": "Area not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Get Own Area",
+				"tags": ["UserAreas"]
+			},
+			"put": {
+				"description": "Updates the area with the given ID if the signed in user owns it.",
+				"operationId": "UserAreasController_update_v2",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateUserAreaDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/AreaDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 400,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Bad Request",
+									"message": "Bad Request"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Area not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Area not found",
+									"message": "Area not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Update Own Area",
+				"tags": ["UserAreas"]
+			},
+			"delete": {
+				"description": "Deletes the area with the given ID if the signed in user owns it.",
+				"operationId": "UserAreasController_delete_v2",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Area deleted successfully.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/AreaDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Area not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Area not found",
+									"message": "Area not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Delete Own Area",
+				"tags": ["UserAreas"]
+			}
+		},
+		"/v2/users/me/areas/import": {
+			"post": {
+				"description": "Creates several areas owned by the signed in user in one request. Either all of them are created or none. At most 100 areas can be sent at once. Unlike the import of a team, this never updates existing areas.",
+				"operationId": "UserAreasController_importAreas_v2",
+				"parameters": [
+					{
+						"name": "coordType",
+						"required": false,
+						"in": "query",
+						"description": "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use.",
+						"schema": {
+							"enum": [
+								"string",
+								"stringreverse",
+								"object",
+								"stringarray",
+								"stringarrayreverse",
+								"array",
+								"arrayreverse",
+								"numberarray",
+								"numberarrayreverse"
+							],
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/CreateUserAreaDto"
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Areas created successfully.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/AreaDto"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 400,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Bad Request",
+									"message": "Bad Request"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope areas:write, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "BuildTeam not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "BuildTeam not found",
+									"message": "BuildTeam not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Import Own Areas",
+				"tags": ["UserAreas"]
+			}
+		},
 		"/api/v1/{path}": {
 			"get": {
 				"description": "These endpoints are deprecated and will be removed in the future. Please use the new API version 2.",
@@ -11733,6 +12601,96 @@
 					}
 				},
 				"required": ["id", "name", "slug", "icon", "location", "isMember", "isCreator", "permissions", "canCreateAreas"]
+			},
+			"CreateUserAreaDto": {
+				"type": "object",
+				"properties": {
+					"area": {
+						"example": ["-73.9857, 40.7484", "-73.9847, 40.7484", "-73.9847, 40.7474", "-73.9857, 40.7474"],
+						"description": "The outline of the area as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"name": {
+						"type": "string",
+						"example": "Empire State Building",
+						"description": "The name of the area."
+					},
+					"description": {
+						"type": "string",
+						"description": "A longer description of what was built."
+					},
+					"finished": {
+						"type": "boolean",
+						"example": false,
+						"description": "Whether the build is finished."
+					},
+					"active": {
+						"type": "boolean",
+						"example": true,
+						"description": "Whether the area is currently being built on."
+					},
+					"buildings": {
+						"type": "number",
+						"example": 12,
+						"description": "The number of buildings in the area. Counted from OpenStreetMap in the background when omitted."
+					},
+					"city": {
+						"type": "string",
+						"example": "New York",
+						"description": "The city the area is in. Reverse geocoded in the background when omitted."
+					},
+					"teamId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The ID of the build team to create the area for."
+					}
+				},
+				"required": ["area", "teamId"]
+			},
+			"UpdateUserAreaDto": {
+				"type": "object",
+				"properties": {
+					"area": {
+						"example": ["-73.9857, 40.7484", "-73.9847, 40.7484", "-73.9847, 40.7474", "-73.9857, 40.7474"],
+						"description": "The outline of the area as \"lng, lat\" points. The ring is closed automatically when the last point does not repeat the first.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"name": {
+						"type": "string",
+						"example": "Empire State Building",
+						"description": "The name of the area."
+					},
+					"description": {
+						"type": "string",
+						"description": "A longer description of what was built."
+					},
+					"finished": {
+						"type": "boolean",
+						"example": false,
+						"description": "Whether the build is finished."
+					},
+					"active": {
+						"type": "boolean",
+						"example": true,
+						"description": "Whether the area is currently being built on."
+					},
+					"buildings": {
+						"type": "number",
+						"example": 12,
+						"description": "The number of buildings in the area. Counted from OpenStreetMap in the background when omitted."
+					},
+					"city": {
+						"type": "string",
+						"example": "New York",
+						"description": "The city the area is in. Reverse geocoded in the background when omitted."
+					}
+				}
 			},
 			"HealthDto": {
 				"type": "object",

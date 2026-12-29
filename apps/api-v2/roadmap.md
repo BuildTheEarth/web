@@ -184,6 +184,14 @@ del /applications/templates/[tempId]
 ✅ get /users/me/teams \
 ✅ del /users/me/teams/[teamId] -> leave the team
 
+✅ get /users/me/areas \
+✅ get /users/me/areas.geojson \
+✅ get /users/me/areas/[areaId] \
+✅ post /users/me/areas \
+✅ post /users/me/areas/import -> only creates, never updates \
+✅ put /users/me/areas/[areaId] \
+✅ del /users/me/areas/[areaId]
+
 # Network API routes
 
 On hold (#64): schemas and the plan for merging the network API are not defined yet.
