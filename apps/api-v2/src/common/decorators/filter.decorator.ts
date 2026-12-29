@@ -2,6 +2,7 @@ import { BadRequestException, createParamDecorator, ExecutionContext } from '@ne
 import { Reflector } from '@nestjs/core';
 import { Request } from 'express';
 import { FILTER_META, FilteredOptions } from './filtered.decorator';
+import { MAX_INT } from './validation.decorator';
 
 // T is a union of string keys, e.g. 'name' | 'age'
 export interface FilterParams<T extends string = string> {
@@ -40,6 +41,11 @@ export const Filter = createParamDecorator((data: unknown, ctx: ExecutionContext
 			return;
 		}
 
+		// A repeated parameter arrives as a list, which no filter can compare against.
+		if (typeof value !== 'string') {
+			throw new BadRequestException(`Invalid value for ${fieldName}. Expected a single value.`);
+		}
+
 		// An enum column only accepts its own members, whatever its declared type is.
 		if (field.enum) {
 			const allowed: unknown[] = Array.isArray(field.enum) ? field.enum : Object.values(field.enum as object);
@@ -58,7 +64,7 @@ export const Filter = createParamDecorator((data: unknown, ctx: ExecutionContext
 			case Number: {
 				const parsed = Number(value);
 
-				if (value.trim() === '' || Number.isNaN(parsed)) {
+				if (value.trim() === '' || !Number.isFinite(parsed) || Math.abs(parsed) > MAX_INT) {
 					throw new BadRequestException(`Invalid value for ${fieldName}: ${value}. Expected a number.`);
 				}
 

@@ -123,6 +123,8 @@ export class UploadsService {
 	 * This is plaiceholder's `base64` output, reimplemented on top of sharp: v1 uses
 	 * plaiceholder itself, but it ships as ESM only and api-v2 compiles to CommonJS.
 	 * The pipeline is kept identical so both APIs produce interchangeable hashes.
+	 * @throws BadRequestException if the image data turns out to be damaged. Reading the
+	 * dimensions only looks at the header, so a truncated image gets this far.
 	 */
 	private async buildPlaceholder(buffer: Buffer): Promise<string> {
 		const { data, info } = await sharp(buffer)
@@ -130,7 +132,10 @@ export class UploadsService {
 			.toFormat('png')
 			.modulate({ brightness: 1, saturation: 1.2 })
 			.normalise()
-			.toBuffer({ resolveWithObject: true });
+			.toBuffer({ resolveWithObject: true })
+			.catch(() => {
+				throw new BadRequestException('The uploaded file could not be read as an image');
+			});
 
 		return `data:image/${info.format};base64,${data.toString('base64')}`;
 	}

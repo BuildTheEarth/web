@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { ApplicationQuestionType } from '@repo/db';
-import { IsBoolean, IsEnum, IsInt, IsObject, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsEnum, IsInt, IsObject, IsString, Max, Min } from 'class-validator';
+import { IsOptionalNotNull, MAX_INT } from 'src/common/decorators/validation.decorator';
 
 export class CreateApplicationQuestionDto {
 	@ApiProperty({
@@ -22,7 +23,7 @@ export class CreateApplicationQuestionDto {
 		default: '',
 		description: 'The placeholder shown inside the input.',
 	})
-	@IsOptional()
+	@IsOptionalNotNull()
 	@IsString()
 	placeholder?: string;
 
@@ -31,7 +32,7 @@ export class CreateApplicationQuestionDto {
 		default: true,
 		description: 'Whether the applicant has to answer this question.',
 	})
-	@IsOptional()
+	@IsOptionalNotNull()
 	@IsBoolean()
 	required?: boolean;
 
@@ -55,7 +56,7 @@ export class CreateApplicationQuestionDto {
 		default: {},
 		description: 'Extra dynamic configuration based on the question type.',
 	})
-	@IsOptional()
+	@IsOptionalNotNull()
 	@IsObject()
 	additionalData?: Record<string, any>;
 
@@ -64,6 +65,8 @@ export class CreateApplicationQuestionDto {
 		description: 'The position of this question inside the application form.',
 	})
 	@IsInt()
+	@Min(-MAX_INT)
+	@Max(MAX_INT)
 	sort: number;
 
 	@ApiPropertyOptional({
@@ -71,7 +74,7 @@ export class CreateApplicationQuestionDto {
 		default: false,
 		description: 'Whether this question is only asked for trial applications.',
 	})
-	@IsOptional()
+	@IsOptionalNotNull()
 	@IsBoolean()
 	trial?: boolean;
 }

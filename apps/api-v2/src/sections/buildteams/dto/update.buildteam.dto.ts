@@ -1,5 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsHexColor, IsNotEmpty, IsOptional, IsString, IsUrl, Matches, MaxLength } from 'class-validator';
+import { IsOptionalNotNull } from 'src/common/decorators/validation.decorator';
 
 /**
  * The fields a team may change about itself.
@@ -13,7 +14,7 @@ export class UpdateBuildTeamDto {
 	@IsString()
 	@IsNotEmpty()
 	@MaxLength(255)
-	@IsOptional()
+	@IsOptionalNotNull()
 	name?: string;
 
 	@ApiPropertyOptional({
@@ -25,13 +26,13 @@ export class UpdateBuildTeamDto {
 		message: 'slug must contain only lowercase letters, digits and single dashes between them',
 	})
 	@MaxLength(255)
-	@IsOptional()
+	@IsOptionalNotNull()
 	slug?: string;
 
 	@ApiPropertyOptional({ example: 'https://example.com/icon.png', description: 'The icon of the build team.' })
 	@IsString()
 	@IsNotEmpty()
-	@IsOptional()
+	@IsOptionalNotNull()
 	icon?: string;
 
 	@ApiPropertyOptional({
@@ -40,24 +41,24 @@ export class UpdateBuildTeamDto {
 	})
 	@IsString()
 	@IsNotEmpty()
-	@IsOptional()
+	@IsOptionalNotNull()
 	backgroundImage?: string;
 
 	@ApiPropertyOptional({ example: 'https://discord.gg/buildtheearth', description: 'The Discord invite of the team.' })
 	@IsString()
 	@IsNotEmpty()
-	@IsOptional()
+	@IsOptionalNotNull()
 	invite?: string;
 
 	@ApiPropertyOptional({ description: 'The description shown on the team page.' })
 	@IsString()
-	@IsOptional()
+	@IsOptionalNotNull()
 	about?: string;
 
 	@ApiPropertyOptional({ example: 'Germany', description: 'The part of the world the team builds.' })
 	@IsString()
 	@MaxLength(255)
-	@IsOptional()
+	@IsOptionalNotNull()
 	location?: string;
 
 	@ApiPropertyOptional({
@@ -65,39 +66,39 @@ export class UpdateBuildTeamDto {
 		description: 'The team\u2019s Minecraft servers, separated by semicolons. Served to the modpack as a list.',
 	})
 	@IsString()
-	@IsOptional()
+	@IsOptionalNotNull()
 	ip?: string;
 
 	@ApiPropertyOptional({ example: '1.12.2', description: 'The Minecraft version the team builds on.' })
 	@IsString()
 	@IsNotEmpty()
 	@MaxLength(32)
-	@IsOptional()
+	@IsOptionalNotNull()
 	version?: string;
 
 	@ApiPropertyOptional({ example: '#1098AD', description: 'The accent colour of the team page.' })
 	@IsHexColor()
-	@IsOptional()
+	@IsOptionalNotNull()
 	color?: string;
 
 	@ApiPropertyOptional({ description: 'The message sent to an applicant who was accepted.' })
 	@IsString()
-	@IsOptional()
+	@IsOptionalNotNull()
 	acceptionMessage?: string;
 
 	@ApiPropertyOptional({ description: 'The message sent to an applicant who was rejected.' })
 	@IsString()
-	@IsOptional()
+	@IsOptionalNotNull()
 	rejectionMessage?: string;
 
 	@ApiPropertyOptional({ description: 'The message sent to an applicant who was accepted as a trial builder.' })
 	@IsString()
-	@IsOptional()
+	@IsOptionalNotNull()
 	trialMessage?: string;
 
 	@ApiPropertyOptional({ example: false, description: 'Whether the team accepts trial applications.' })
 	@IsBoolean()
-	@IsOptional()
+	@IsOptionalNotNull()
 	allowTrial?: boolean;
 
 	@ApiPropertyOptional({ example: true, description: 'Whether the team accepts applications at all.' })

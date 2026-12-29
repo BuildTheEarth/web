@@ -10,10 +10,12 @@ import {
 	IsOptional,
 	IsString,
 	IsUUID,
+	Max,
 	MaxLength,
 	Min,
 	ValidateNested,
 } from 'class-validator';
+import { IsOptionalNotNull, MAX_INT } from 'src/common/decorators/validation.decorator';
 
 /** Upper bound on the builders that can be attached to an area in one request. */
 export const MAX_BUILDERS = 20;
@@ -71,7 +73,7 @@ export class CreateAreaDto {
 	@ApiPropertyOptional({ example: 'Empire State Building', description: 'The name of the area.' })
 	@IsString()
 	@MaxLength(255)
-	@IsOptional()
+	@IsOptionalNotNull()
 	name?: string;
 
 	@ApiPropertyOptional({ description: 'A longer description of what was built.' })
@@ -81,12 +83,12 @@ export class CreateAreaDto {
 
 	@ApiPropertyOptional({ example: false, description: 'Whether the build is finished.' })
 	@IsBoolean()
-	@IsOptional()
+	@IsOptionalNotNull()
 	finished?: boolean;
 
 	@ApiPropertyOptional({ example: true, description: 'Whether the area is currently being built on.' })
 	@IsBoolean()
-	@IsOptional()
+	@IsOptionalNotNull()
 	active?: boolean;
 
 	@ApiPropertyOptional({
@@ -105,7 +107,8 @@ export class CreateAreaDto {
 	})
 	@IsInt()
 	@Min(0)
-	@IsOptional()
+	@Max(MAX_INT)
+	@IsOptionalNotNull()
 	buildings?: number;
 
 	@ApiPropertyOptional({
