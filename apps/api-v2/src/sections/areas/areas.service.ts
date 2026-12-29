@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common'
 import { Prisma } from '@repo/db'
 import { PrismaService } from 'src/common/db/prisma.service'
 import { FilterParams } from 'src/common/decorators/filter.decorator'
@@ -44,6 +44,9 @@ const BUILD_TEAM_SELECT = {
 	icon: true,
 	allowBuilderClaim: true,
 } as const
+
+/** Prisma's error code for a unique constraint violation. */
+const UNIQUE_VIOLATION = 'P2002'
 
 /** What happened to an area, as the staff Discord log words it. */
 type AreaChange = 'created' | 'updated' | 'deleted'
@@ -222,25 +225,28 @@ export class AreasService {
 	 * @param buildTeamId ID of the team the area belongs to.
 	 * @returns The created area.
 	 * @throws NotFoundException if the named owner or builders do not exist.
+	 * @throws ConflictException if another area already uses the externalId.
 	 */
 	async create(dto: CreateAreaDto, buildTeamId: string) {
 		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)])
 
-		const area = await this.prisma.claim.create({
-			data: {
-				...this.geometryOf(dto.area),
-				name: dto.name ?? '',
-				description: dto.description,
-				finished: dto.finished,
-				active: dto.active,
-				externalId: dto.externalId,
-				buildings: dto.buildings,
-				city: dto.city,
-				buildTeam: { connect: { id: buildTeamId } },
-				...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
-				...(builderIds ? { builders: { connect: builderIds.map((id) => ({ id })) } } : {}),
-			},
-		})
+		const area = await this.prisma.claim
+			.create({
+				data: {
+					...this.geometryOf(dto.area),
+					name: dto.name ?? '',
+					description: dto.description,
+					finished: dto.finished,
+					active: dto.active,
+					externalId: dto.externalId,
+					buildings: dto.buildings,
+					city: dto.city,
+					buildTeam: { connect: { id: buildTeamId } },
+					...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
+					...(builderIds ? { builders: { connect: builderIds.map((id) => ({ id })) } } : {}),
+				},
+			})
+			.catch(this.refuseTakenExternalId)
 
 		await this.announce('created', area)
 
@@ -345,6 +351,7 @@ export class AreasService {
 	 * @param buildTeamId ID of the team the area has to belong to.
 	 * @returns The updated area.
 	 * @throws NotFoundException if the area does not exist or belongs to another team.
+	 * @throws ConflictException if another area already uses the externalId.
 	 */
 	async update(id: string, external: boolean, dto: UpdateAreaDto, buildTeamId: string) {
 		const area = await this.prisma.claim.findFirst({
@@ -358,21 +365,23 @@ export class AreasService {
 
 		const [ownerId, builderIds] = await Promise.all([this.resolveUser(dto.owner), this.resolveUsers(dto.builders)])
 
-		const updated = await this.prisma.claim.update({
-			where: { id: area.id },
-			data: {
-				...(dto.area ? this.geometryOf(dto.area) : {}),
-				name: dto.name,
-				description: dto.description,
-				finished: dto.finished,
-				active: dto.active,
-				externalId: dto.externalId,
-				buildings: dto.buildings,
-				city: dto.city,
-				...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
-				...(builderIds ? { builders: { set: builderIds.map((builderId) => ({ id: builderId })) } } : {}),
-			},
-		})
+		const updated = await this.prisma.claim
+			.update({
+				where: { id: area.id },
+				data: {
+					...(dto.area ? this.geometryOf(dto.area) : {}),
+					name: dto.name,
+					description: dto.description,
+					finished: dto.finished,
+					active: dto.active,
+					externalId: dto.externalId,
+					buildings: dto.buildings,
+					city: dto.city,
+					...(ownerId ? { owner: { connect: { id: ownerId } } } : {}),
+					...(builderIds ? { builders: { set: builderIds.map((builderId) => ({ id: builderId })) } } : {}),
+				},
+			})
+			.catch(this.refuseTakenExternalId)
 
 		// Only worth re-deriving when the outline moved; the counts and the geocoded
 		// name are properties of the outline, not of the rest of the area.
@@ -429,6 +438,18 @@ export class AreasService {
 		await this.uploads.deleteIfUnreferenced(image.id)
 
 		return image
+	}
+
+	/**
+	 * Reports a taken externalId, the only unique column of an area, as a conflict
+	 * instead of a database error.
+	 */
+	private refuseTakenExternalId(this: void, error: unknown): never {
+		if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === UNIQUE_VIOLATION) {
+			throw new ConflictException('Another area already uses that externalId')
+		}
+
+		throw error
 	}
 
 	/**

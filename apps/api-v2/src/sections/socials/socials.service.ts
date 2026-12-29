@@ -137,7 +137,8 @@ export class SocialsService {
 	 * @param socials The social links to create or update.
 	 * @param buildTeamId ID of the team the social links belong to.
 	 * @returns All created and updated social links.
-	 * @throws BadRequestException if more than MAX_BULK_SOCIALS links are sent at once.
+	 * @throws BadRequestException if more than MAX_BULK_SOCIALS links are sent at once,
+	 * or if the payload names the same ID twice.
 	 * @throws NotFoundException if one of the given IDs belongs to another team.
 	 */
 	async upsertMany(socials: UpsertSocialDto[], buildTeamId: string) {
@@ -146,6 +147,10 @@ export class SocialsService {
 		}
 
 		const requestedIds = socials.map((social) => social.id).filter((id): id is string => Boolean(id));
+
+		if (new Set(requestedIds).size !== requestedIds.length) {
+			throw new BadRequestException('The same id was given more than once');
+		}
 
 		const existing = requestedIds.length
 			? await this.prisma.social.findMany({

@@ -62,7 +62,6 @@ describe('social routes', () => {
 				whitelist: true,
 				forbidNonWhitelisted: true,
 				transform: true,
-				transformOptions: { enableImplicitConversion: true },
 			}),
 		);
 		app.useGlobalInterceptors(new ResponseInterceptor());
