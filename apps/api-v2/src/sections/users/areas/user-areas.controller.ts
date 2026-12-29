@@ -152,11 +152,11 @@ export class UserAreasController {
 	@ApiOperation({
 		summary: 'Create Own Area',
 		description:
-			'Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. The building count and the geocoded location are filled in afterwards.',
+			'Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. Other users can be named as its builders. The building count and the geocoded location are filled in afterwards.',
 	})
 	@ApiDefaultResponse(AreaDto, { status: 201, description: 'Area created successfully.' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
-	@ApiErrorResponse({ status: 404, description: 'BuildTeam not found' })
+	@ApiErrorResponse({ status: 404, description: 'BuildTeam or user not found' })
 	async create(
 		@Body() createUserAreaDto: CreateUserAreaDto,
 		@CurrentUser() user: AuthenticatedUser,
@@ -177,7 +177,7 @@ export class UserAreasController {
 	@ApiBody({ type: [CreateUserAreaDto] })
 	@ApiDefaultResponse(AreaDto, { status: 201, isArray: true, description: 'Areas created successfully.' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
-	@ApiErrorResponse({ status: 404, description: 'BuildTeam not found' })
+	@ApiErrorResponse({ status: 404, description: 'BuildTeam or user not found' })
 	async importAreas(
 		@Body(new ParseArrayPipe({ items: CreateUserAreaDto, whitelist: true, forbidNonWhitelisted: true }))
 		createUserAreaDtos: CreateUserAreaDto[],
@@ -229,7 +229,8 @@ export class UserAreasController {
 	@UserAuth('areas:write')
 	@ApiOperation({
 		summary: 'Set Own Area Builders',
-		description: 'Replaces the builders of the area with the given ID if the signed in user owns it.',
+		description:
+			'Replaces the builders of the area with the given ID if the signed in user owns it. Each builder is named by id, ssoId, discordId, minecraft or username.',
 	})
 	@ApiDefaultResponse(AreaDto, { description: 'Success' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
@@ -250,7 +251,7 @@ export class UserAreasController {
 	@ApiOperation({
 		summary: 'Transfer Own Area',
 		description:
-			'Gives the area with the given ID to another member of its build team, if the signed in user owns it. The signed in user becomes one of its builders and can no longer change it.',
+			'Gives the area with the given ID to another member of its build team, if the signed in user owns it. The new owner is named by id, ssoId, discordId, minecraft or username. The signed in user becomes one of its builders and can no longer change it.',
 	})
 	@ApiDefaultResponse(AreaDto, { description: 'Success' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })

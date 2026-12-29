@@ -9605,7 +9605,7 @@
 				"tags": ["UserAreas"]
 			},
 			"post": {
-				"description": "Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. The building count and the geocoded location are filled in afterwards.",
+				"description": "Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. Other users can be named as its builders. The building count and the geocoded location are filled in afterwards.",
 				"operationId": "UserAreasController_create_v2",
 				"parameters": [
 					{
@@ -9713,7 +9713,7 @@
 						}
 					},
 					"404": {
-						"description": "BuildTeam not found",
+						"description": "BuildTeam or user not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -9723,8 +9723,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "BuildTeam not found",
-									"message": "BuildTeam not found"
+									"error": "BuildTeam or user not found",
+									"message": "BuildTeam or user not found"
 								}
 							}
 						}
@@ -10313,7 +10313,7 @@
 						}
 					},
 					"404": {
-						"description": "BuildTeam not found",
+						"description": "BuildTeam or user not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -10323,8 +10323,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "BuildTeam not found",
-									"message": "BuildTeam not found"
+									"error": "BuildTeam or user not found",
+									"message": "BuildTeam or user not found"
 								}
 							}
 						}
@@ -10341,7 +10341,7 @@
 		},
 		"/v2/users/me/areas/{id}/builders": {
 			"put": {
-				"description": "Replaces the builders of the area with the given ID if the signed in user owns it.",
+				"description": "Replaces the builders of the area with the given ID if the signed in user owns it. Each builder is named by id, ssoId, discordId, minecraft or username.",
 				"operationId": "UserAreasController_setBuilders_v2",
 				"parameters": [
 					{
@@ -10465,7 +10465,7 @@
 		},
 		"/v2/users/me/areas/{id}/owner": {
 			"put": {
-				"description": "Gives the area with the given ID to another member of its build team, if the signed in user owns it. The signed in user becomes one of its builders and can no longer change it.",
+				"description": "Gives the area with the given ID to another member of its build team, if the signed in user owns it. The new owner is named by id, ssoId, discordId, minecraft or username. The signed in user becomes one of its builders and can no longer change it.",
 				"operationId": "UserAreasController_transfer_v2",
 				"parameters": [
 					{
@@ -13674,6 +13674,13 @@
 						"type": "string",
 						"example": "New York",
 						"description": "The city the area is in. Reverse geocoded in the background when omitted."
+					},
+					"builders": {
+						"description": "The users building on the area. At most 20.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AreaUserRefDto"
+						}
 					},
 					"teamId": {
 						"type": "string",

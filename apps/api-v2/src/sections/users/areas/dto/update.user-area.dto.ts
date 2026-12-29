@@ -1,4 +1,7 @@
-import { PartialType } from '@nestjs/swagger'
-import { UserAreaDto } from './create.user-area.dto'
+import { OmitType, PartialType } from '@nestjs/swagger'
+import { CreateUserAreaDto } from './create.user-area.dto'
 
-export class UpdateUserAreaDto extends PartialType(UserAreaDto, { skipNullProperties: false }) {}
+/** An area stays with its team, and its builders have a route of their own. */
+export class UpdateUserAreaDto extends PartialType(OmitType(CreateUserAreaDto, ['teamId', 'builders'] as const), {
+	skipNullProperties: false,
+}) {}

@@ -64,13 +64,14 @@ export class UserAreasService {
 
 	/**
 	 * Creates an area with the user as its owner.
-	 * @throws NotFoundException if the team does not exist.
+	 * @throws BadRequestException if the user is named as a builder.
+	 * @throws NotFoundException if the team or a builder does not exist.
 	 * @throws ForbiddenException if the user cannot create areas for the team.
 	 */
 	async create(userId: string, { teamId, ...area }: CreateUserAreaDto) {
 		await this.teams.requireAreaCreation(userId, teamId)
 
-		const created = await this.areas.create(this.ownedBy(userId, area), teamId)
+		const created = await this.areas.create(await this.ownedBy(userId, area), teamId)
 		await this.notifyTeam(BuildTeamWebhookEvent.AreaCreate, created)
 
 		return created
@@ -79,8 +80,8 @@ export class UserAreasService {
 	/**
 	 * Creates several areas with the user as their owner. Either all of them are
 	 * created or none.
-	 * @throws BadRequestException if there are too many areas.
-	 * @throws NotFoundException if one of the teams does not exist.
+	 * @throws BadRequestException if there are too many areas, or the user is named as a builder.
+	 * @throws NotFoundException if one of the teams or builders does not exist.
 	 * @throws ForbiddenException if the user cannot create areas for one of the teams.
 	 */
 	async createMany(userId: string, dtos: CreateUserAreaDto[]) {
@@ -91,9 +92,10 @@ export class UserAreasService {
 		const teamIds = [...new Set(dtos.map((dto) => dto.teamId))]
 		await Promise.all(teamIds.map((teamId) => this.teams.requireAreaCreation(userId, teamId)))
 
-		const created = await this.areas.createMany(
-			dtos.map(({ teamId, ...area }) => ({ dto: this.ownedBy(userId, area), buildTeamId: teamId })),
+		const entries = await Promise.all(
+			dtos.map(async ({ teamId, ...area }) => ({ dto: await this.ownedBy(userId, area), buildTeamId: teamId })),
 		)
+		const created = await this.areas.createMany(entries)
 		await Promise.all(created.map((area) => this.notifyTeam(BuildTeamWebhookEvent.AreaCreate, area)))
 
 		return created
@@ -133,13 +135,8 @@ export class UserAreasService {
 	 */
 	async setBuilders(userId: string, id: string, refs: AreaUserRefDto[]) {
 		const { buildTeamId } = await this.requireOwned(userId, id)
-		const builderIds = [...new Set(await this.areas.resolveUsers(refs))]
 
-		if (builderIds.includes(userId)) {
-			throw new BadRequestException('The owner of an area cannot be one of its builders')
-		}
-
-		await this.areas.update(id, false, { builders: builderIds.map((builderId) => ({ id: builderId })) }, buildTeamId)
+		await this.areas.update(id, false, { builders: await this.resolveBuilders(userId, refs) }, buildTeamId)
 
 		const area = await this.areas.findOne(id, false, true)
 		await this.notifyTeam(BuildTeamWebhookEvent.AreaUpdate, area)
@@ -207,8 +204,29 @@ export class UserAreasService {
 	}
 
 	/** Like in the dashboard, an area is being built on unless its owner says otherwise. */
-	private ownedBy(userId: string, area: Omit<CreateUserAreaDto, 'teamId'>) {
-		return { ...area, active: area.active ?? true, owner: { id: userId } }
+	private async ownedBy(userId: string, area: Omit<CreateUserAreaDto, 'teamId'>) {
+		return {
+			...area,
+			active: area.active ?? true,
+			owner: { id: userId },
+			builders: await this.resolveBuilders(userId, area.builders),
+		}
+	}
+
+	/**
+	 * Finds the users named as builders of an area the user owns.
+	 * @returns The builders by their ID, each of them once, or undefined when no list was given.
+	 * @throws BadRequestException if the owner is named as a builder.
+	 * @throws NotFoundException if a builder does not exist.
+	 */
+	private async resolveBuilders(userId: string, refs?: AreaUserRefDto[]) {
+		const builderIds = await this.areas.resolveUsers(refs)
+
+		if (builderIds?.includes(userId)) {
+			throw new BadRequestException('The owner of an area cannot be one of its builders')
+		}
+
+		return builderIds && [...new Set(builderIds)].map((id) => ({ id }))
 	}
 
 	/**
