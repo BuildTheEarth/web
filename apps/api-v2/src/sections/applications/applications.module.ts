@@ -6,5 +6,6 @@ import { ApplicationsService } from './applications.service';
 @Module({
 	controllers: [ApplicationsController],
 	providers: [ApplicationsService, PrismaService],
+	exports: [ApplicationsService],
 })
 export class ApplicationsModule {}

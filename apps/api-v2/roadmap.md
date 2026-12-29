@@ -198,6 +198,10 @@ del /applications/templates/[tempId]
 ✅ post /users/me/areas/[areaId]/images \
 ✅ del /users/me/areas/[areaId]/images/[imgId]
 
+✅ get /users/me/applications \
+✅ get /users/me/applications/[appId] \
+✅ post /users/me/applications -> apply to a team
+
 # Network API routes
 
 On hold (#64): schemas and the plan for merging the network API are not defined yet.

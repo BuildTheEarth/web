@@ -10840,6 +10840,414 @@
 				"tags": ["UserAreas"]
 			}
 		},
+		"/v2/users/me/applications": {
+			"get": {
+				"description": "Returns the applications the signed in user submitted.",
+				"operationId": "UserApplicationsController_findAll_v2",
+				"parameters": [
+					{
+						"name": "buildteamId",
+						"required": false,
+						"in": "query",
+						"description": "Filter by buildteamId",
+						"schema": {
+							"nullable": true,
+							"type": "string"
+						}
+					},
+					{
+						"name": "status",
+						"required": false,
+						"in": "query",
+						"description": "Filter by status",
+						"schema": {
+							"enum": ["SEND", "REVIEWING", "ACCEPTED", "DECLINED", "TRIAL"],
+							"type": "string"
+						}
+					},
+					{
+						"name": "trial",
+						"required": false,
+						"in": "query",
+						"description": "Filter by trial",
+						"schema": {
+							"nullable": true,
+							"type": "boolean"
+						}
+					},
+					{
+						"name": "sortBy",
+						"required": false,
+						"in": "query",
+						"description": "Field to sort by",
+						"schema": {
+							"enum": ["createdAt", "reviewedAt", "status", "trial"],
+							"type": "string"
+						}
+					},
+					{
+						"name": "order",
+						"required": false,
+						"in": "query",
+						"description": "Sort order",
+						"schema": {
+							"enum": ["asc", "desc"],
+							"type": "string"
+						}
+					},
+					{
+						"name": "page",
+						"required": false,
+						"in": "query",
+						"description": "Page number",
+						"schema": {
+							"default": 1,
+							"example": 1,
+							"type": "number"
+						}
+					},
+					{
+						"name": "limit",
+						"required": false,
+						"in": "query",
+						"description": "Items per page (max 100)",
+						"schema": {
+							"default": 20,
+							"example": 20,
+							"type": "number"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/PaginatedResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/UserApplicationDto"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 400,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Bad Request",
+									"message": "Bad Request"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope applications:read, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope applications:read, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope applications:read, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Get Own Applications",
+				"tags": ["UserApplications"]
+			},
+			"post": {
+				"description": "Submits an application of the signed in user, by the same rules as the dashboard. A team that accepts everyone does so right away. An answer to a MINECRAFT question also becomes the Minecraft name of the profile, unless that one is verified.",
+				"operationId": "UserApplicationsController_create_v2",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateUserApplicationDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Application submitted successfully.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/UserApplicationDetailsDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 400,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Bad Request",
+									"message": "Bad Request"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope applications:write, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope applications:write, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope applications:write, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "BuildTeam not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "BuildTeam not found",
+									"message": "BuildTeam not found"
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "Already applied, or the team accepts no applications",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Already applied, or the team accepts no applications",
+									"message": "Already applied, or the team accepts no applications"
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Login server unavailable",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 503,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Login server unavailable",
+									"message": "Login server unavailable"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Apply to Team",
+				"tags": ["UserApplications"]
+			}
+		},
+		"/v2/users/me/applications/{id}": {
+			"get": {
+				"description": "Returns the application with the given ID and its answers, if the signed in user submitted it.",
+				"operationId": "UserApplicationsController_findOne_v2",
+				"parameters": [
+					{
+						"name": "id",
+						"required": true,
+						"in": "path",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/UserApplicationDetailsDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope applications:read, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope applications:read, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope applications:read, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Application not found",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Application not found",
+									"message": "Application not found"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Get Own Application",
+				"tags": ["UserApplications"]
+			}
+		},
 		"/api/v1/{path}": {
 			"get": {
 				"description": "These endpoints are deprecated and will be removed in the future. Please use the new API version 2.",
@@ -13329,6 +13737,278 @@
 					}
 				},
 				"required": ["builders"]
+			},
+			"UserApplicationTeamDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The unique ID of the build team."
+					},
+					"name": {
+						"type": "string",
+						"example": "Build Team Name",
+						"description": "The name of the build team."
+					},
+					"slug": {
+						"type": "string",
+						"example": "build-team-slug",
+						"description": "The slug of the build team."
+					},
+					"icon": {
+						"type": "string",
+						"example": "https://example.com/icon.png",
+						"description": "The icon of the build team."
+					}
+				},
+				"required": ["id", "name", "slug", "icon"]
+			},
+			"UserApplicationDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The unique ID of the application."
+					},
+					"buildteamId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The ID of the build team the application is for."
+					},
+					"userId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The ID of the user who submitted the application."
+					},
+					"status": {
+						"type": "string",
+						"example": "ACCEPTED",
+						"enum": ["SEND", "REVIEWING", "ACCEPTED", "DECLINED", "TRIAL"],
+						"description": "The current status of the application."
+					},
+					"createdAt": {
+						"type": "string",
+						"example": "2025-04-19T16:45:18.767Z",
+						"description": "The timestamp when the application was created."
+					},
+					"reviewedAt": {
+						"type": "object",
+						"example": "2025-04-19T16:45:18.767Z",
+						"nullable": true,
+						"description": "The timestamp when the application was reviewed, if applicable."
+					},
+					"reason": {
+						"type": "object",
+						"example": "User failed interview stage",
+						"nullable": true,
+						"description": "The reason for the application decision, if any."
+					},
+					"claimId": {
+						"type": "object",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"nullable": true,
+						"description": "The ID of the area associated with the application, if any."
+					},
+					"trial": {
+						"type": "boolean",
+						"example": false,
+						"description": "Indicates whether this is a trial application."
+					},
+					"buildteam": {
+						"description": "The build team the application is for.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/UserApplicationTeamDto"
+							}
+						]
+					}
+				},
+				"required": [
+					"id",
+					"buildteamId",
+					"userId",
+					"status",
+					"createdAt",
+					"reviewedAt",
+					"reason",
+					"claimId",
+					"trial",
+					"buildteam"
+				]
+			},
+			"UserApplicationQuestionDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The unique ID of the question."
+					},
+					"title": {
+						"type": "string",
+						"example": "What is your experience?",
+						"description": "The question."
+					},
+					"type": {
+						"type": "string",
+						"enum": [
+							"TEXT",
+							"SHORT_INPUT",
+							"LONG_INPUT",
+							"DROPDOWN",
+							"CITY",
+							"URL",
+							"MINECRAFT",
+							"SLIDER",
+							"IMAGE",
+							"CHECKBOX"
+						],
+						"example": "LONG_INPUT"
+					}
+				},
+				"required": ["id", "title", "type"]
+			},
+			"UserApplicationAnswerDto": {
+				"type": "object",
+				"properties": {
+					"answer": {
+						"type": "string",
+						"example": "I have been building for three years.",
+						"description": "The answer of the user."
+					},
+					"question": {
+						"description": "The question that was answered.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/UserApplicationQuestionDto"
+							}
+						]
+					}
+				},
+				"required": ["answer", "question"]
+			},
+			"UserApplicationDetailsDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The unique ID of the application."
+					},
+					"buildteamId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The ID of the build team the application is for."
+					},
+					"userId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The ID of the user who submitted the application."
+					},
+					"status": {
+						"type": "string",
+						"example": "ACCEPTED",
+						"enum": ["SEND", "REVIEWING", "ACCEPTED", "DECLINED", "TRIAL"],
+						"description": "The current status of the application."
+					},
+					"createdAt": {
+						"type": "string",
+						"example": "2025-04-19T16:45:18.767Z",
+						"description": "The timestamp when the application was created."
+					},
+					"reviewedAt": {
+						"type": "object",
+						"example": "2025-04-19T16:45:18.767Z",
+						"nullable": true,
+						"description": "The timestamp when the application was reviewed, if applicable."
+					},
+					"reason": {
+						"type": "object",
+						"example": "User failed interview stage",
+						"nullable": true,
+						"description": "The reason for the application decision, if any."
+					},
+					"claimId": {
+						"type": "object",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"nullable": true,
+						"description": "The ID of the area associated with the application, if any."
+					},
+					"trial": {
+						"type": "boolean",
+						"example": false,
+						"description": "Indicates whether this is a trial application."
+					},
+					"buildteam": {
+						"description": "The build team the application is for.",
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/UserApplicationTeamDto"
+							}
+						]
+					},
+					"ApplicationAnswer": {
+						"description": "The answers of the user.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/UserApplicationAnswerDto"
+						}
+					}
+				},
+				"required": [
+					"id",
+					"buildteamId",
+					"userId",
+					"status",
+					"createdAt",
+					"reviewedAt",
+					"reason",
+					"claimId",
+					"trial",
+					"buildteam",
+					"ApplicationAnswer"
+				]
+			},
+			"AnswerDto": {
+				"type": "object",
+				"properties": {
+					"questionId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The ID of the question."
+					},
+					"answer": {
+						"type": "string",
+						"example": "I have been building for three years.",
+						"description": "The answer as text. CHECKBOX: \"true\" or \"false\". DROPDOWN: a JSON list of the selected options, such as [\"a\"]. SLIDER: a number."
+					}
+				},
+				"required": ["questionId", "answer"]
+			},
+			"CreateUserApplicationDto": {
+				"type": "object",
+				"properties": {
+					"teamId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The ID of the build team to apply to."
+					},
+					"trial": {
+						"type": "boolean",
+						"example": false,
+						"description": "Whether to apply as a trial builder, if the team allows it."
+					},
+					"answers": {
+						"description": "The answers to the questions of the team, which GET /{teamId}/applications/questions lists. Questions of the type TEXT and questions with a negative sort take no answer.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AnswerDto"
+						}
+					}
+				},
+				"required": ["teamId"]
 			},
 			"HealthDto": {
 				"type": "object",

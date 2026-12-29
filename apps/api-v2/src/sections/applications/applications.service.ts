@@ -35,6 +35,12 @@ const WEBHOOK_INCLUDE = {
 	reviewer: { select: WEBHOOK_USER_SELECT },
 } as const;
 
+/** Where reviewers open an application when DASHBOARD_URL is not set. */
+const DEFAULT_DASHBOARD_URL = 'https://my.buildtheearth.net';
+
+/** The permission of the team members who get a message about new applications. */
+const NOTIFY_PERMISSION = 'team.application.notify';
+
 type ReviewedApplication = Prisma.ApplicationGetPayload<{ include: typeof WEBHOOK_INCLUDE }>;
 
 @Injectable()
@@ -124,6 +130,48 @@ export class ApplicationsService {
 		return await this.prisma.application.create({
 			data: applicationData,
 		});
+	}
+
+	/**
+	 * Submits an application on behalf of its applicant, and tells the team about it.
+	 * @param application - The applicant, the team and the answers. Accepted right away when accepted is set.
+	 * @returns The created application.
+	 */
+	async submit(application: {
+		userId: string;
+		buildteamId: string;
+		trial?: boolean;
+		accepted?: boolean;
+		answers?: { questionId: string; answer: string }[];
+	}) {
+		const { userId, buildteamId, trial = false, accepted = false, answers = [] } = application;
+
+		const submitted = await this.prisma.application.create({
+			data: {
+				userId,
+				buildteamId,
+				trial,
+				status: accepted ? ApplicationStatus.ACCEPTED : ApplicationStatus.SEND,
+				reviewedAt: accepted ? new Date() : null,
+				ApplicationAnswer: { create: answers },
+			},
+			include: WEBHOOK_INCLUDE,
+		});
+
+		if (accepted) {
+			await this.applyDecision(submitted);
+		} else {
+			await Promise.all([
+				this.queue.dispatch(WorkerJob.BuildTeamWebhook, {
+					type: BuildTeamWebhookEvent.ApplicationSend,
+					data: submitted,
+					destination: [{ id: buildteamId }],
+				}),
+				this.messageReviewers(submitted),
+			]);
+		}
+
+		return submitted;
 	}
 
 	/**
@@ -272,6 +320,29 @@ export class ApplicationsService {
 		const content = template.replace(/\{(\w+)\}/g, (placeholder, key: string) => values[key] ?? placeholder);
 
 		await this.queue.dispatch(WorkerJob.SendDiscordDm, { discordIds: [user.discordId], content });
+	}
+
+	/** Tells the reviewers of a team who asked for it about a new application. */
+	private async messageReviewers({ id, buildteam }: ReviewedApplication) {
+		const reviewers = await this.prisma.userPermission.findMany({
+			where: { permissionId: NOTIFY_PERMISSION, buildTeamId: buildteam.id, user: { discordId: { not: null } } },
+			select: { user: { select: { discordId: true } } },
+		});
+
+		if (reviewers.length === 0) {
+			return;
+		}
+
+		const url = `${process.env.DASHBOARD_URL || DEFAULT_DASHBOARD_URL}/team/${buildteam.slug}/applications/${id}`;
+
+		await this.queue.dispatch(WorkerJob.SendDiscordDm, {
+			discordIds: reviewers.map((reviewer) => reviewer.user.discordId as string),
+			content: {
+				title: `New Application for ${buildteam.name}`,
+				body: `A new application has been submitted for the Build Team \`${buildteam.name}\`.\n\n[Review Application](${url})`,
+				emoji: 'INFORMATION',
+			},
+		});
 	}
 
 	/** Gives or takes the builder role on Discord, for an applicant with a linked account. */
