@@ -43,7 +43,8 @@ examples:
                 "eu.buildtheearth.net"
               ],
               "version": "1.12.2",
-              "invite": "https://discord.gg/buildtheearth"
+              "invite": "https://discord.gg/buildtheearth",
+              "supportsBedrock": false
             }
           }
 

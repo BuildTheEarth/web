@@ -115,6 +115,11 @@ export class UpdateBuildTeamDto {
 	@IsOptional()
 	instantAccept?: boolean;
 
+	@ApiPropertyOptional({ example: false, description: 'Whether Bedrock players can join the team\u2019s servers.' })
+	@IsBoolean()
+	@IsOptional()
+	supportsBedrock?: boolean;
+
 	@ApiPropertyOptional({
 		example: 'https://example.com/hooks/buildtheearth',
 		description: 'Where the team wants its events delivered. Only ever returned to the team itself.',

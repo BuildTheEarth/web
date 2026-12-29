@@ -11190,6 +11190,11 @@
 						"type": "string",
 						"example": "https://discord.gg/buildtheearth",
 						"description": "The Discord invite of the team."
+					},
+					"supportsBedrock": {
+						"type": "object",
+						"example": false,
+						"description": "Whether Bedrock players can join the team’s servers."
 					}
 				},
 				"required": ["id", "name", "ip", "version", "invite"]
@@ -11340,6 +11345,11 @@
 						"example": false,
 						"description": "Whether applications are accepted without review."
 					},
+					"supportsBedrock": {
+						"type": "object",
+						"example": false,
+						"description": "Whether Bedrock players can join the team’s servers."
+					},
 					"_count": {
 						"description": "How much the team has to show for itself.",
 						"allOf": [
@@ -11464,6 +11474,11 @@
 						"type": "boolean",
 						"example": false,
 						"description": "Whether applications are accepted without review."
+					},
+					"supportsBedrock": {
+						"type": "boolean",
+						"example": false,
+						"description": "Whether Bedrock players can join the team’s servers."
 					},
 					"webhook": {
 						"type": "string",
