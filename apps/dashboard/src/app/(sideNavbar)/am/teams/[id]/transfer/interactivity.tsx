@@ -2,21 +2,20 @@
 
 import { Alert, Box, Button, Checkbox, SimpleGrid, Stepper, Text, Title, rem } from '@mantine/core'
 import {
-	Icon,
 	IconBrandDiscord,
 	IconExclamationCircle,
 	IconForms,
 	IconMessage,
 	IconPhoto,
 	IconPolygon,
-	IconProps,
 	IconQuestionMark,
 	IconReload,
 	IconTrash,
 	IconUsers,
 	IconUsersGroup,
+	TablerIcon,
 } from '@tabler/icons-react'
-import { ForwardRefExoticComponent, RefAttributes, startTransition, useActionState, useState } from 'react'
+import { startTransition, useActionState, useState } from 'react'
 
 import { adminChangeTeamOwner, adminTransferTeam } from '@/actions/buildTeams'
 import { BuildTeamSelect } from '@/components/input/BuildTeamSelect'
@@ -31,7 +30,7 @@ export function TransferStepper({ id }: { id: string }) {
 
 	const steps: {
 		id: string
-		icon: ForwardRefExoticComponent<IconProps & RefAttributes<Icon>>
+		icon: TablerIcon
 		title: string
 		description: string
 		button: string
