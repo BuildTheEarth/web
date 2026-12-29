@@ -6,5 +6,6 @@ import { MembersService } from './members.service';
 @Module({
 	controllers: [MembersController],
 	providers: [MembersService, PrismaService],
+	exports: [MembersService],
 })
 export class MembersModule {}
