@@ -1,5 +1,5 @@
-import { Controller, Get, GoneException, Header, HttpCode, Version, VERSION_NEUTRAL } from '@nestjs/common';
-import { ApiOperation } from '@nestjs/swagger';
+import { All, Controller, Get, GoneException, Header, HttpCode, Version, VERSION_NEUTRAL } from '@nestjs/common';
+import { ApiExcludeEndpoint, ApiOperation } from '@nestjs/swagger';
 import { ApiDefaultResponse, ApiErrorResponse } from 'src/common/decorators/api-response.decorator';
 import { SkipAuth } from 'src/common/decorators/skip-auth.decorator';
 import { HealthDto } from './dto/health.dto';
@@ -14,7 +14,7 @@ export class UtilityController {
 	@Get('/api/v1/*path')
 	@SkipAuth()
 	@Header('Deprecation', '@1767265200')
-	@Header('Sunset', 'Mon, 01 Jun 2026 10:00:00 UTC')
+	@Header('Sunset', 'Mon, 01 Jun 2026 10:00:00 GMT')
 	@HttpCode(410)
 	@ApiOperation({
 		summary: 'Deprecated API endpoints',
@@ -23,6 +23,21 @@ export class UtilityController {
 	@ApiErrorResponse({ status: 410, description: 'Error: Gone' })
 	getOldRoutes(): any {
 		throw new GoneException('Deprecated API endpoint. Please use the new API version 2');
+	}
+
+	/**
+	 * Gives the other methods of the old API the same answer. Left out of the API
+	 * documentation, which would otherwise list the route once per HTTP method.
+	 */
+	@Version(VERSION_NEUTRAL)
+	@All('/api/v1/*path')
+	@SkipAuth()
+	@Header('Deprecation', '@1767265200')
+	@Header('Sunset', 'Mon, 01 Jun 2026 10:00:00 GMT')
+	@HttpCode(410)
+	@ApiExcludeEndpoint()
+	handleOldRoutes(): any {
+		return this.getOldRoutes();
 	}
 
 	/**
