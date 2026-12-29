@@ -5,6 +5,7 @@ import { MapMenuPosition } from '@/components/map/MapAnchoredMenu'
 import { ChooserClaim, MapClaimChooser } from '@/components/map/MapClaimChooser'
 import { MapClaimDrawer } from '@/components/map/MapClaimDrawer'
 import { MapContextMenu } from '@/components/map/MapContextMenu'
+import { mapWorkerUrl } from '@/util/mapWorker'
 import { IconPolygon, IconRadar2 } from '@tabler/icons-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
@@ -202,6 +203,7 @@ export const MapClient = () => {
 				ref={mapRef}
 				onLoad={() => setMapLoaded(true)}
 				style={{ width: '100vw', height: 'calc(100vh - var(--root-footer-height))' }}
+				workerUrl={mapWorkerUrl}
 				mapStyle={process.env.NEXT_PUBLIC_MAP_STYLE_URL}
 				attributionControl={{
 					compact: false,

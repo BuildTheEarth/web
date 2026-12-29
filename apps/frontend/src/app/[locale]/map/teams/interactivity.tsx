@@ -4,6 +4,7 @@ import Anchor from '@/components/core/Anchor'
 import { BuildTeamDisplay } from '@/components/data/BuildTeam'
 import { CustomMapControls } from '@/components/map/CustomMapControls'
 import getCountryName from '@/util/countries'
+import { mapWorkerUrl } from '@/util/mapWorker'
 import { Avatar, Badge, Group, Stack, Text } from '@mantine/core'
 import { openModal } from '@mantine/modals'
 import { IconUsers, IconWorld } from '@tabler/icons-react'
@@ -196,6 +197,7 @@ export const MapClient = ({ data }: { data: BuildTeamItem[] }) => {
 		<>
 			<MapGL
 				style={{ width: '100vw', height: 'calc(100vh - var(--root-footer-height))' }}
+				workerUrl={mapWorkerUrl}
 				mapStyle={process.env.NEXT_PUBLIC_MAP_STYLE_URL}
 				attributionControl={{
 					compact: false,

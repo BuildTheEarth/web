@@ -1,6 +1,7 @@
 'use client'
 
 import { baseLayers, getDefaultBaseLayer } from '@/util/mapLayers'
+import { mapWorkerUrl } from '@/util/mapWorker'
 import { LoadingOverlay, useComputedColorScheme } from '@mantine/core'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { ComponentProps, Fragment, RefObject, useEffect, useRef, useState } from 'react'
@@ -76,6 +77,7 @@ export function BaseMap({
 					{...props}
 					key={active.id}
 					ref={ref}
+					workerUrl={mapWorkerUrl}
 					mapStyle={active.style}
 					initialViewState={viewRef.current ?? props.initialViewState}
 					style={{ width: '100%', height: '100%', ...style }}
