@@ -8974,6 +8974,77 @@
 				"tags": ["Socials"]
 			}
 		},
+		"/v2/users/me": {
+			"get": {
+				"description": "Returns the profile of the signed in user.",
+				"operationId": "UsersController_getProfile_v2",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/UserDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope profile:read, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope profile:read, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope profile:read, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Get Own Profile",
+				"tags": ["Users"]
+			}
+		},
 		"/api/v1/{path}": {
 			"get": {
 				"description": "These endpoints are deprecated and will be removed in the future. Please use the new API version 2.",
@@ -9719,6 +9790,12 @@
 				"type": "http",
 				"name": "Authorization",
 				"in": "headers"
+			},
+			"user": {
+				"scheme": "bearer",
+				"bearerFormat": "JWT",
+				"type": "http",
+				"description": "An access token from the BuildTheEarth login, for routes under /users/me."
 			}
 		},
 		"schemas": {
@@ -11249,6 +11326,46 @@
 						"description": "The address the link points at. Not restricted to http(s), because teams also link mail addresses and app specific schemes."
 					}
 				}
+			},
+			"UserDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The unique ID of the user."
+					},
+					"ssoId": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The Keycloak ID of the user."
+					},
+					"discordId": {
+						"type": "string",
+						"example": "123456789012345678",
+						"nullable": true,
+						"description": "The Discord ID of the user."
+					},
+					"username": {
+						"type": "string",
+						"example": "notch",
+						"nullable": true,
+						"description": "The username of the user."
+					},
+					"minecraft": {
+						"type": "string",
+						"example": "Notch",
+						"nullable": true,
+						"description": "The Minecraft name of the user. Not verified, so it does not prove who someone is in game."
+					},
+					"avatar": {
+						"type": "string",
+						"example": "https://example.com/avatar.png",
+						"nullable": true,
+						"description": "The avatar of the user."
+					}
+				},
+				"required": ["id", "ssoId", "discordId", "username", "minecraft", "avatar"]
 			},
 			"HealthDto": {
 				"type": "object",
