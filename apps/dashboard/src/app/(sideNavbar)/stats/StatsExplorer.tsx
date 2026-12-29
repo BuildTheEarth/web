@@ -326,7 +326,10 @@ export default function StatsExplorer({ teams }: { teams: { id: string; name: st
 															<Table.Td>
 																<Group gap="xs">
 																	{/* <Text fw={500}>{builder.username}</Text> */}
-																	<UserDisplay user={{ username: builder.username, ssoId: '', id: '' }} noAnchor />
+																	<UserDisplay
+																		user={{ username: builder.username, minecraft: builder.minecraft }}
+																		noAnchor
+																	/>
 																</Group>
 															</Table.Td>
 															<Table.Td style={{ textAlign: 'right' }}>

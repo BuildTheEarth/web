@@ -1,6 +1,5 @@
 'use client'
 import {
-	Avatar,
 	Combobox,
 	ComboboxDropdown,
 	ComboboxOption,
@@ -12,7 +11,7 @@ import {
 } from '@mantine/core'
 import { useDebouncedValue } from '@mantine/hooks'
 import React, { useEffect, useRef, useState } from 'react'
-import { UserDisplay } from '../data/User'
+import { UserAvatar, UserDisplay } from '../data/User'
 
 function getData(searchQuery: string, signal: AbortSignal) {
 	return new Promise<string[]>((resolve, reject) => {
@@ -112,7 +111,10 @@ export function UserSelect(
 
 	const options = (data || []).map((item) => (
 		<ComboboxOption value={item.id} key={item.id}>
-			<UserDisplay user={{ id: item.id, username: item.username || item.minecraft, ssoId: '' }} noAnchor />
+			<UserDisplay
+				user={{ id: item.id, username: item.username || item.minecraft, ssoId: '', minecraft: item.minecraft }}
+				noAnchor
+			/>
 		</ComboboxOption>
 	))
 
@@ -154,13 +156,7 @@ export function UserSelect(
 					}}
 					onBlur={() => combobox.closeDropdown()}
 					rightSection={loading && <Loader size={18} />}
-					leftSection={
-						selectedUser && (
-							<Avatar color="initials" name={selectedUser.username || selectedUser.minecraft} size={24}>
-								{(selectedUser.username || selectedUser.minecraft)[0].toUpperCase()}
-							</Avatar>
-						)
-					}
+					leftSection={selectedUser && <UserAvatar user={selectedUser} size={24} />}
 				/>
 			</ComboboxTarget>
 
