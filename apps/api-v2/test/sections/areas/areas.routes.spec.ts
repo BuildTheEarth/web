@@ -216,7 +216,7 @@ describe('area routes', () => {
 
 		expect(prismaService.claim.create).toHaveBeenCalledWith({
 			data: expect.objectContaining({
-				area,
+				area: [...area, area[0]],
 				center: '0.0005, 0.0005',
 				name: 'Area',
 				active: true,

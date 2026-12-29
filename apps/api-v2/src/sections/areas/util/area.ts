@@ -12,19 +12,25 @@ import { Polygon } from 'geojson';
 /** Smallest number of points that can describe a polygon, before closing it. */
 const MIN_RING_POINTS = 3;
 
+/** Largest size in square metres the database column can hold. */
+const MAX_AREA_SIZE = 2_147_483_647;
+
+/** A decimal number, so without the blank, hexadecimal and infinite values Number() takes. */
+const DECIMAL = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+
 /**
  * Parses the stored `"lng, lat"` strings into numeric positions.
  * @throws BadRequestException if a point is not two finite numbers.
  */
 export function parseArea(area: string[]): [number, number][] {
 	return area.map((point) => {
-		const parts = point.split(',').map((part) => Number(part.trim()));
+		const ordinates = point.split(',').map((part) => part.trim());
 
-		if (parts.length !== 2 || parts.some((value) => !Number.isFinite(value))) {
+		if (ordinates.length !== 2 || ordinates.some((value) => !DECIMAL.test(value))) {
 			throw new BadRequestException(`Invalid coordinate: ${point}. Expected "lng, lat".`);
 		}
 
-		const [lng, lat] = parts;
+		const [lng, lat] = ordinates.map(Number);
 
 		if (lng < -180 || lng > 180 || lat < -90 || lat > 90) {
 			throw new BadRequestException(`Coordinate out of range: ${point}. Expected "lng, lat".`);
@@ -32,6 +38,24 @@ export function parseArea(area: string[]): [number, number][] {
 
 		return [lng, lat];
 	});
+}
+
+/**
+ * Brings an outline into the shape it is stored in: `"lng, lat"` with exactly one
+ * space after the comma, which is what every reader splits on, and a closed ring.
+ * @throws BadRequestException if a point is not two finite numbers.
+ */
+export function normaliseArea(area: string[]): string[] {
+	parseArea(area);
+
+	return closeRing(
+		area.map((point) =>
+			point
+				.split(',')
+				.map((part) => part.trim())
+				.join(', '),
+		),
+	);
 }
 
 /**
@@ -85,9 +109,16 @@ export function areaCenter(area: string[]): string {
 /**
  * The size of the area in square metres, rounded to an integer because the
  * column is one.
+ * @throws BadRequestException if the area is larger than the column can hold.
  */
 export function areaSize(area: string[]): number {
-	return Math.round(turfArea(toPolygon(area)));
+	const size = Math.round(turfArea(toPolygon(area)));
+
+	if (size > MAX_AREA_SIZE) {
+		throw new BadRequestException('The area is too large. Expected at most 2147 square kilometres.');
+	}
+
+	return size;
 }
 
 /**
