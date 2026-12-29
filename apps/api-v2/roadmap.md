@@ -60,6 +60,12 @@
 }
 ```
 
+### Users
+
+- Apps get a Keycloak access token for a user, with the scopes the development team assigned to their client
+- Only routes under `/users/me` accept it, all other routes keep using the team token
+- The API checks the signature, issuer, expiry and audience, and the scopes each route asks for
+
 ## Errors
 
 ```json
@@ -169,6 +175,10 @@ del /applications/templates/[tempId]
 ✅ get /members/[userId]/permissions \
 ✅ put /members/[userId]/permissions -> also needs to support adding new ones (upsert) \
 ✅ del /members/[userId]/permissions/[permId]
+
+## Users
+
+✅ get /users/me
 
 # Network API routes
 

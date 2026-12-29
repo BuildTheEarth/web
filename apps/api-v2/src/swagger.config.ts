@@ -1,4 +1,5 @@
 import { DocumentBuilder } from '@nestjs/swagger'
+import { USER_SECURITY } from './common/decorators/user-auth.decorator'
 
 /**
  * The OpenAPI document options shared by the running API (`/v2/docs`) and the
@@ -17,4 +18,13 @@ export const swaggerConfig = new DocumentBuilder()
 		scheme: 'bearer',
 		bearerFormat: 'JWT',
 	})
+	.addBearerAuth(
+		{
+			type: 'http',
+			scheme: 'bearer',
+			bearerFormat: 'JWT',
+			description: 'An access token from the BuildTheEarth login, for routes under /users/me.',
+		},
+		USER_SECURITY,
+	)
 	.build()
