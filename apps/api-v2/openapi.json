@@ -9836,7 +9836,7 @@
 				"tags": ["UserAreas"]
 			},
 			"put": {
-				"description": "Updates the area with the given ID if the signed in user owns it.",
+				"description": "Updates the area with the given ID if the signed in user owns it. When builders are given, they replace the current ones.",
 				"operationId": "UserAreasController_update_v2",
 				"parameters": [
 					{
@@ -9952,7 +9952,7 @@
 						}
 					},
 					"404": {
-						"description": "Area not found",
+						"description": "Area or user not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -9962,8 +9962,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "Area not found",
-									"message": "Area not found"
+									"error": "Area or user not found",
+									"message": "Area or user not found"
 								}
 							}
 						}
@@ -12696,6 +12696,13 @@
 						"type": "string",
 						"example": "New York",
 						"description": "The city the area is in. Reverse geocoded in the background when omitted."
+					},
+					"builders": {
+						"description": "The users building on the area. At most 20.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AreaUserRefDto"
+						}
 					}
 				}
 			},

@@ -103,12 +103,15 @@ export class UserAreasService {
 
 	/**
 	 * Updates an area the user owns.
-	 * @throws NotFoundException if the user owns no such area.
+	 * @throws BadRequestException if the user is named as a builder.
+	 * @throws NotFoundException if the user owns no such area, or a builder does not exist.
 	 */
 	async update(userId: string, id: string, dto: UpdateUserAreaDto) {
 		const { buildTeamId } = await this.requireOwned(userId, id)
 
-		const updated = await this.areas.update(id, false, dto, buildTeamId)
+		const builders = await this.resolveBuilders(userId, dto.builders)
+
+		const updated = await this.areas.update(id, false, { ...dto, builders }, buildTeamId)
 		await this.notifyTeam(BuildTeamWebhookEvent.AreaUpdate, updated)
 
 		return updated

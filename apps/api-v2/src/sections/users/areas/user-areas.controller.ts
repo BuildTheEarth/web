@@ -152,11 +152,12 @@ export class UserAreasController {
 	@AcceptsCoordinateType()
 	@ApiOperation({
 		summary: 'Update Own Area',
-		description: 'Updates the area with the given ID if the signed in user owns it.',
+		description:
+			'Updates the area with the given ID if the signed in user owns it. When builders are given, they replace the current ones.',
 	})
 	@ApiDefaultResponse(AreaDto, { description: 'Success' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
-	@ApiErrorResponse({ status: 404, description: 'Area not found' })
+	@ApiErrorResponse({ status: 404, description: 'Area or user not found' })
 	async update(
 		@Param('id') id: string,
 		@Body() updateUserAreaDto: UpdateUserAreaDto,
