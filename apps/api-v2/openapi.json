@@ -9605,7 +9605,7 @@
 				"tags": ["UserAreas"]
 			},
 			"post": {
-				"description": "Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. The building count and the geocoded location are filled in afterwards.",
+				"description": "Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. Other users can be named as its builders. The building count and the geocoded location are filled in afterwards.",
 				"operationId": "UserAreasController_create_v2",
 				"parameters": [
 					{
@@ -9713,7 +9713,7 @@
 						}
 					},
 					"404": {
-						"description": "BuildTeam not found",
+						"description": "BuildTeam or user not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -9723,8 +9723,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "BuildTeam not found",
-									"message": "BuildTeam not found"
+									"error": "BuildTeam or user not found",
+									"message": "BuildTeam or user not found"
 								}
 							}
 						}
@@ -10189,7 +10189,7 @@
 						}
 					},
 					"404": {
-						"description": "BuildTeam not found",
+						"description": "BuildTeam or user not found",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -10199,8 +10199,8 @@
 									"status": 404,
 									"timestamp": "2025-01-01T00:00:00.000Z",
 									"path": "/",
-									"error": "BuildTeam not found",
-									"message": "BuildTeam not found"
+									"error": "BuildTeam or user not found",
+									"message": "BuildTeam or user not found"
 								}
 							}
 						}
@@ -12641,6 +12641,13 @@
 						"type": "string",
 						"example": "New York",
 						"description": "The city the area is in. Reverse geocoded in the background when omitted."
+					},
+					"builders": {
+						"description": "The users building on the area. At most 20.",
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AreaUserRefDto"
+						}
 					},
 					"teamId": {
 						"type": "string",

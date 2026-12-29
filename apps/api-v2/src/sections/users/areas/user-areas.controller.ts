@@ -110,11 +110,11 @@ export class UserAreasController {
 	@ApiOperation({
 		summary: 'Create Own Area',
 		description:
-			'Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. The building count and the geocoded location are filled in afterwards.',
+			'Creates an area for one of the teams of the signed in user, who becomes its owner. GET /users/me/teams tells which teams allow this. Other users can be named as its builders. The building count and the geocoded location are filled in afterwards.',
 	})
 	@ApiDefaultResponse(AreaDto, { status: 201, description: 'Area created successfully.' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
-	@ApiErrorResponse({ status: 404, description: 'BuildTeam not found' })
+	@ApiErrorResponse({ status: 404, description: 'BuildTeam or user not found' })
 	async create(
 		@Body() createUserAreaDto: CreateUserAreaDto,
 		@CurrentUser() user: AuthenticatedUser,
@@ -135,7 +135,7 @@ export class UserAreasController {
 	@ApiBody({ type: [CreateUserAreaDto] })
 	@ApiDefaultResponse(AreaDto, { status: 201, isArray: true, description: 'Areas created successfully.' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
-	@ApiErrorResponse({ status: 404, description: 'BuildTeam not found' })
+	@ApiErrorResponse({ status: 404, description: 'BuildTeam or user not found' })
 	async importAreas(
 		@Body(new ParseArrayPipe({ items: CreateUserAreaDto, whitelist: true, forbidNonWhitelisted: true }))
 		createUserAreaDtos: CreateUserAreaDto[],

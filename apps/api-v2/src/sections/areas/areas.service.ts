@@ -610,7 +610,7 @@ export class AreasService {
 	 * @returns The users' IDs, or undefined when no list was given, so that callers
 	 * can tell "leave the builders alone" apart from "set them to nothing".
 	 */
-	private async resolveUsers(refs?: AreaUserRefDto[]): Promise<string[] | undefined> {
+	async resolveUsers(refs?: AreaUserRefDto[]): Promise<string[] | undefined> {
 		if (!refs) {
 			return undefined
 		}
