@@ -10463,7 +10463,7 @@
 				"tags": ["UserAreas"]
 			}
 		},
-		"/v2/users/me/areas/{id}/owner": {
+		"/v2/users/me/areas/{id}/transfer": {
 			"put": {
 				"description": "Gives the area with the given ID to another member of its build team, if the signed in user owns it. The new owner is named by id, ssoId, discordId, minecraft or username. The signed in user becomes one of its builders and can no longer change it.",
 				"operationId": "UserAreasController_transfer_v2",

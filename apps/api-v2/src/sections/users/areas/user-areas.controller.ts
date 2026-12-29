@@ -247,7 +247,7 @@ export class UserAreasController {
 	/**
 	 * Gives an area of the signed in user to someone else.
 	 */
-	@Put('areas/:id/owner')
+	@Put('areas/:id/transfer')
 	@UserAuth('areas:write')
 	@ApiOperation({
 		summary: 'Transfer Own Area',

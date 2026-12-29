@@ -192,7 +192,7 @@ del /applications/templates/[tempId]
 ✅ put /users/me/areas/[areaId] \
 ✅ del /users/me/areas/[areaId] \
 ✅ put /users/me/areas/[areaId]/builders \
-✅ put /users/me/areas/[areaId]/owner
+✅ put /users/me/areas/[areaId]/transfer
 
 ✅ get /users/me/areas/images \
 ✅ post /users/me/areas/[areaId]/images \
