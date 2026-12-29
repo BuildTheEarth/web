@@ -35,9 +35,6 @@ const WEBHOOK_INCLUDE = {
 	reviewer: { select: WEBHOOK_USER_SELECT },
 } as const;
 
-/** Where reviewers open an application when DASHBOARD_URL is not set. */
-const DEFAULT_DASHBOARD_URL = 'https://my.buildtheearth.net';
-
 /** The permission of the team members who get a message about new applications. */
 const NOTIFY_PERMISSION = 'team.application.notify';
 
@@ -333,7 +330,7 @@ export class ApplicationsService {
 			return;
 		}
 
-		const url = `${process.env.DASHBOARD_URL || DEFAULT_DASHBOARD_URL}/team/${buildteam.slug}/applications/${id}`;
+		const url = `${process.env.DASHBOARD_URL ?? ''}/team/${buildteam.slug}/applications/${id}`;
 
 		await this.queue.dispatch(WorkerJob.SendDiscordDm, {
 			discordIds: reviewers.map((reviewer) => reviewer.user.discordId as string),
