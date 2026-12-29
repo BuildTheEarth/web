@@ -92,8 +92,12 @@ export function areaSize(area: string[]): number {
 
 /**
  * The polygon ring a GeoJSON feature needs, closed.
- * @throws BadRequestException if the area cannot describe a polygon.
+ * @returns The ring, or null if the stored area does not describe a polygon.
  */
-export function toGeoJsonRing(area: string[]): [number, number][] {
-	return toPolygon(area).coordinates[0] as [number, number][];
+export function toGeoJsonRing(area: string[]): [number, number][] | null {
+	try {
+		return toPolygon(area).coordinates[0] as [number, number][];
+	} catch {
+		return null;
+	}
 }

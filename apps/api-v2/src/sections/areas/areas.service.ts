@@ -164,7 +164,7 @@ export class AreasService {
 		return {
 			type: 'FeatureCollection',
 			features: areas.flatMap(({ area, ...properties }) => {
-				const ring = this.ringOf(area)
+				const ring = toGeoJsonRing(area)
 
 				if (!ring) {
 					return []
@@ -179,18 +179,6 @@ export class AreasService {
 					},
 				]
 			}),
-		}
-	}
-
-	/**
-	 * The ring of a stored area.
-	 * @returns The ring, or null if the stored outline is not a polygon.
-	 */
-	private ringOf(area: string[]): [number, number][] | null {
-		try {
-			return toGeoJsonRing(area)
-		} catch {
-			return null
 		}
 	}
 
