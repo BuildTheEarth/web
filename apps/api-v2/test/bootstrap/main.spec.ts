@@ -50,6 +50,7 @@ describe('bootstrap', () => {
 		const app = {
 			get: jest.fn(() => ({ httpAdapter })),
 			enableShutdownHooks: jest.fn(),
+			useBodyParser: jest.fn(),
 			enableCors: jest.fn(),
 			use: jest.fn(),
 			enableVersioning: jest.fn(),
