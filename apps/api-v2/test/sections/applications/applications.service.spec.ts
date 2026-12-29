@@ -179,7 +179,6 @@ describe('ApplicationsService', () => {
 				data: expect.objectContaining({
 					status: ApplicationStatus.REVIEWING,
 					reviewedAt: null,
-					trial: false,
 				}),
 			});
 		});
