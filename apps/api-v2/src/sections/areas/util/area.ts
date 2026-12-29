@@ -16,7 +16,7 @@ const MIN_RING_POINTS = 3;
 const MAX_AREA_SIZE = 2_147_483_647;
 
 /** A decimal number, so without the blank, hexadecimal and infinite values Number() takes. */
-const DECIMAL = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+const DECIMAL = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
 
 /**
  * Parses the stored `"lng, lat"` strings into numeric positions.
