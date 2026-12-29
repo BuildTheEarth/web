@@ -75,7 +75,7 @@ export class MembersController {
 	@ApiOperation({
 		summary: 'Add Member',
 		description:
-			'Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID or Minecraft name.',
+			'Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID, Minecraft name or username.',
 	})
 	@ApiParam({ name: 'teamId', required: false, description: 'Must be the authenticated team when given.' })
 	@ApiDefaultResponse(MemberDto, { status: 201, description: 'Member added successfully.' })

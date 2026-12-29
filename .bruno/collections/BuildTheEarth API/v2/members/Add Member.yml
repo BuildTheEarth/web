@@ -21,7 +21,8 @@ http:
         "id": "00000000-0000-0000-0000-000000000000",
         "ssoId": "00000000-0000-0000-0000-000000000000",
         "discordId": "123456789012345678",
-        "minecraft": "Notch"
+        "minecraft": "Notch",
+        "username": "notch"
       }
   auth:
     type: bearer
@@ -53,7 +54,8 @@ examples:
             "id": "00000000-0000-0000-0000-000000000000",
             "ssoId": "00000000-0000-0000-0000-000000000000",
             "discordId": "123456789012345678",
-            "minecraft": "Notch"
+            "minecraft": "Notch",
+            "username": "notch"
           }
     response:
       status: 200
@@ -94,7 +96,8 @@ examples:
             "id": "00000000-0000-0000-0000-000000000000",
             "ssoId": "00000000-0000-0000-0000-000000000000",
             "discordId": "123456789012345678",
-            "minecraft": "Notch"
+            "minecraft": "Notch",
+            "username": "notch"
           }
     response:
       status: 400
@@ -130,7 +133,8 @@ examples:
             "id": "00000000-0000-0000-0000-000000000000",
             "ssoId": "00000000-0000-0000-0000-000000000000",
             "discordId": "123456789012345678",
-            "minecraft": "Notch"
+            "minecraft": "Notch",
+            "username": "notch"
           }
     response:
       status: 401
@@ -166,7 +170,8 @@ examples:
             "id": "00000000-0000-0000-0000-000000000000",
             "ssoId": "00000000-0000-0000-0000-000000000000",
             "discordId": "123456789012345678",
-            "minecraft": "Notch"
+            "minecraft": "Notch",
+            "username": "notch"
           }
     response:
       status: 404
@@ -185,4 +190,4 @@ examples:
             "message": "User not found"
           }
 
-docs: Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID or Minecraft name.
+docs: Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID, Minecraft name or username.

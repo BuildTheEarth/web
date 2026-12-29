@@ -5910,7 +5910,7 @@
 				"tags": ["Members"]
 			},
 			"post": {
-				"description": "Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID or Minecraft name.",
+				"description": "Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID, Minecraft name or username.",
 				"operationId": "MembersController_addMember[0]_v2",
 				"parameters": [
 					{
@@ -6168,7 +6168,7 @@
 				"tags": ["Members"]
 			},
 			"post": {
-				"description": "Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID or Minecraft name.",
+				"description": "Adds a user to the currently authenticated team. The user can be named by BuildTheEarth ID, Keycloak ID, Discord ID, Minecraft name or username.",
 				"operationId": "MembersController_addMember[1]_v2",
 				"parameters": [
 					{
@@ -10633,6 +10633,11 @@
 						"type": "string",
 						"example": "Notch",
 						"description": "The Minecraft name of the user."
+					},
+					"username": {
+						"type": "string",
+						"example": "notch",
+						"description": "The BuildTheEarth username of the user."
 					}
 				}
 			},
