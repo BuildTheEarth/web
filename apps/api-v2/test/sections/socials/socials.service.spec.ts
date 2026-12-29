@@ -61,7 +61,7 @@ describe('SocialsService', () => {
 
 			expect(prismaService.social.findMany).toHaveBeenCalledWith({
 				where: { icon: 'brand-discord', buildTeamId: 'team-123' },
-				orderBy: { name: 'desc' },
+				orderBy: [{ name: 'desc' }, { id: 'asc' }],
 				skip: 2,
 				take: 2,
 			});
@@ -79,7 +79,7 @@ describe('SocialsService', () => {
 
 			expect(prismaService.social.findMany).toHaveBeenCalledWith({
 				where: {},
-				orderBy: { name: 'asc' },
+				orderBy: [{ name: 'asc' }, { id: 'asc' }],
 				skip: 0,
 				take: 20,
 			});
@@ -100,7 +100,7 @@ describe('SocialsService', () => {
 			});
 			expect(prismaService.social.findMany).toHaveBeenCalledWith({
 				where: { buildTeamId: 'team-123' },
-				orderBy: { name: 'asc' },
+				orderBy: [{ name: 'asc' }, { id: 'asc' }],
 				skip: 0,
 				take: 20,
 			});

@@ -45,7 +45,7 @@ describe('ApplicationTemplatesService', () => {
 
 			expect(prismaService.applicationResponseTemplate.findMany).toHaveBeenCalledWith({
 				where: { name: 'Rejection', buildteamId: 'team-123' },
-				orderBy: { name: 'desc' },
+				orderBy: [{ name: 'desc' }, { id: 'asc' }],
 				skip: 2,
 				take: 2,
 			});
@@ -63,7 +63,7 @@ describe('ApplicationTemplatesService', () => {
 
 			expect(prismaService.applicationResponseTemplate.findMany).toHaveBeenCalledWith({
 				where: { buildteamId: 'team-123' },
-				orderBy: { name: 'asc' },
+				orderBy: [{ name: 'asc' }, { id: 'asc' }],
 				skip: 0,
 				take: 20,
 			});

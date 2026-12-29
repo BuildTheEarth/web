@@ -55,7 +55,7 @@ describe('ApplicationsService', () => {
 
 			expect(prismaService.application.findMany).toHaveBeenCalledWith({
 				where: { status: ApplicationStatus.SEND, buildteamId: 'team-123' },
-				orderBy: { createdAt: 'desc' },
+				orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
 				skip: 2,
 				take: 2,
 			});

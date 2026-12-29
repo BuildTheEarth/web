@@ -62,7 +62,7 @@ describe('AreasService', () => {
 
 			expect(prismaService.claim.findMany).toHaveBeenCalledWith({
 				where: { active: true },
-				orderBy: { name: 'asc' },
+				orderBy: [{ name: 'asc' }, { id: 'asc' }],
 				skip: 1,
 				take: 1,
 				include: {
@@ -83,7 +83,7 @@ describe('AreasService', () => {
 			await areasService.findAll({ page: 1, limit: 20 }, {});
 
 			expect(prismaService.claim.findMany).toHaveBeenCalledWith(
-				expect.objectContaining({ orderBy: { createdAt: 'desc' } }),
+				expect.objectContaining({ orderBy: [{ createdAt: 'desc' }, { id: 'asc' }] }),
 			);
 		});
 	});
@@ -154,7 +154,7 @@ describe('AreasService', () => {
 			expect(prismaService.upload.findMany).toHaveBeenCalledWith(
 				expect.objectContaining({
 					where: { Claim: { buildTeamId: 'team-123' }, checked: false },
-					orderBy: { createdAt: 'desc' },
+					orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
 				}),
 			);
 		});

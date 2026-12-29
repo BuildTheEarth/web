@@ -104,7 +104,7 @@ export class BuildTeamsService {
 		const [buildTeams, count] = await Promise.all([
 			this.prisma.buildTeam.findMany({
 				where: filter,
-				orderBy,
+				orderBy: [orderBy, { id: 'asc' }],
 				skip,
 				take,
 				select: { ...PUBLIC_SELECT, _count: COUNT_SELECT },

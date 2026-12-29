@@ -40,7 +40,7 @@ describe('BuildTeamsService', () => {
 			await buildTeamsService.findAll({ page: 1, limit: 20 });
 
 			expect(prismaService.buildTeam.findMany).toHaveBeenCalledWith(
-				expect.objectContaining({ orderBy: { members: { _count: 'desc' } } }),
+				expect.objectContaining({ orderBy: [{ members: { _count: 'desc' } }, { id: 'asc' }] }),
 			);
 		});
 
@@ -48,7 +48,7 @@ describe('BuildTeamsService', () => {
 			await buildTeamsService.findAll({ page: 1, limit: 20 }, 'members', 'asc');
 
 			expect(prismaService.buildTeam.findMany).toHaveBeenCalledWith(
-				expect.objectContaining({ orderBy: { members: { _count: 'asc' } } }),
+				expect.objectContaining({ orderBy: [{ members: { _count: 'asc' } }, { id: 'asc' }] }),
 			);
 		});
 
@@ -56,7 +56,7 @@ describe('BuildTeamsService', () => {
 			await buildTeamsService.findAll({ page: 1, limit: 20 }, 'name', 'asc');
 
 			expect(prismaService.buildTeam.findMany).toHaveBeenCalledWith(
-				expect.objectContaining({ orderBy: { name: 'asc' } }),
+				expect.objectContaining({ orderBy: [{ name: 'asc' }, { id: 'asc' }] }),
 			);
 		});
 

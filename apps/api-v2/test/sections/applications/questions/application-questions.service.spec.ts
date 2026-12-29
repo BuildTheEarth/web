@@ -67,7 +67,7 @@ describe('ApplicationQuestionsService', () => {
 
 			expect(prismaService.applicationQuestion.findMany).toHaveBeenCalledWith({
 				where: { required: true, buildTeamId: 'team-123' },
-				orderBy: { sort: 'desc' },
+				orderBy: [{ sort: 'desc' }, { id: 'asc' }],
 				skip: 2,
 				take: 2,
 			});
@@ -98,7 +98,7 @@ describe('ApplicationQuestionsService', () => {
 			});
 			expect(prismaService.applicationQuestion.findMany).toHaveBeenCalledWith({
 				where: { buildTeamId: 'team-123' },
-				orderBy: { sort: 'asc' },
+				orderBy: [{ sort: 'asc' }, { id: 'asc' }],
 				skip: 0,
 				take: 20,
 			});
