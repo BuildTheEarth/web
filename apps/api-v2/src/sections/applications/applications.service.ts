@@ -8,7 +8,7 @@ import { QueueService } from 'src/common/queue/queue.service';
 import { CreateApplicationDto } from './dto/create.application.dto';
 import { ApplicationDto } from './dto/application.dto';
 import { randomUUID } from 'crypto';
-import { ApplicationStatus } from '@repo/db';
+import { ApplicationStatus, Prisma } from '@repo/db';
 import { ReviewApplicationDto } from './dto/review.application.dto';
 
 /** The user columns an application webhook describes the applicant and the reviewer by. */
@@ -34,6 +34,8 @@ const WEBHOOK_INCLUDE = {
 	user: { select: WEBHOOK_USER_SELECT },
 	reviewer: { select: WEBHOOK_USER_SELECT },
 } as const;
+
+type ReviewedApplication = Prisma.ApplicationGetPayload<{ include: typeof WEBHOOK_INCLUDE }>;
 
 @Injectable()
 export class ApplicationsService {
@@ -157,6 +159,11 @@ export class ApplicationsService {
 		const reviewerId = reviewApplicationDto.reviewerId ?? null;
 		await this.requireUser(reviewerId, 'Reviewer does not exist');
 
+		const previous = await this.prisma.application.findFirst({
+			where: { id, buildteamId },
+			select: { status: true },
+		});
+
 		const status = reviewApplicationDto.status ?? ApplicationStatus.REVIEWING;
 
 		const reviewedAt =
@@ -192,10 +199,88 @@ export class ApplicationsService {
 			destination: [{ id: buildteamId }],
 		});
 
+		// Correcting the reason of a decision must not send the applicant another message.
+		if (previous?.status !== reviewed.status) {
+			await this.applyDecision(reviewed);
+		}
+
 		// The relations were only loaded for the webhook and are not part of the response.
 		const { ApplicationAnswer, buildteam, user, reviewer, ...application } = reviewed;
 
 		return application;
+	}
+
+	/**
+	 * Carries out what a new status means for the applicant: their membership, their
+	 * Discord role and the team's message to them. A trial builder is only messaged, the
+	 * same as in v1 and the dashboard.
+	 * @param application The reviewed application.
+	 */
+	private async applyDecision(application: ReviewedApplication) {
+		const { status, user, buildteam } = application;
+
+		if (status === ApplicationStatus.ACCEPTED) {
+			await this.prisma.user.update({
+				where: { id: user.id },
+				data: { joinedBuildTeams: { connect: { id: buildteam.id } } },
+			});
+			await Promise.all([
+				this.messageApplicant(application, buildteam.acceptionMessage),
+				this.syncBuilderRole(user.discordId, true),
+				this.revalidateTeam(buildteam.slug),
+			]);
+		} else if (status === ApplicationStatus.TRIAL) {
+			await this.messageApplicant(application, buildteam.trialMessage);
+		} else if (status === ApplicationStatus.DECLINED) {
+			const { _count: remaining } = await this.prisma.user.update({
+				where: { id: user.id },
+				data: { joinedBuildTeams: { disconnect: { id: buildteam.id } } },
+				select: { _count: { select: { joinedBuildTeams: true } } },
+			});
+			await Promise.all([
+				this.messageApplicant(application, buildteam.rejectionMessage),
+				this.revalidateTeam(buildteam.slug),
+				...(remaining.joinedBuildTeams === 0 ? [this.syncBuilderRole(user.discordId, false)] : []),
+			]);
+		}
+	}
+
+	/**
+	 * Sends the applicant the message their team configured for a decision. Nothing is
+	 * sent when the team left the message empty or the applicant has no Discord account.
+	 */
+	private async messageApplicant(application: ReviewedApplication, template: string) {
+		const { user, buildteam } = application;
+
+		if (!user.discordId || !template.trim()) {
+			return;
+		}
+
+		const formatDate = (date: Date | null) => (date ? new Date(date).toLocaleDateString('en-GB') : '');
+		const values: Record<string, string> = {
+			user: `<@${user.discordId}>`,
+			team: buildteam.name,
+			url: `${process.env.FRONTEND_URL ?? ''}/teams/${buildteam.slug}`,
+			reason: application.reason ?? '',
+			reviewedAt: formatDate(application.reviewedAt),
+			createdAt: formatDate(application.createdAt),
+			id: application.id.split('-')[0],
+		};
+		const content = template.replace(/\{(\w+)\}/g, (placeholder, key: string) => values[key] ?? placeholder);
+
+		await this.queue.dispatch(WorkerJob.SendDiscordDm, { discordIds: [user.discordId], content });
+	}
+
+	/** Gives or takes the builder role on Discord, for an applicant with a linked account. */
+	private async syncBuilderRole(discordId: string | null, isBuilder: boolean) {
+		if (discordId) {
+			await this.queue.dispatch(WorkerJob.SyncDiscordRoles, { discordId, isBuilder });
+		}
+	}
+
+	/** Asks the frontend to render the team's page again, which shows its members. */
+	private async revalidateTeam(slug: string) {
+		await this.queue.dispatch(WorkerJob.RevalidateWebsite, { paths: [`/teams/${slug}`] });
 	}
 
 	/**
