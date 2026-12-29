@@ -1,4 +1,5 @@
 import { Global, Module } from '@nestjs/common'
+import { KeycloakAdminService } from './keycloak-admin.service'
 import { KeycloakTokenService } from './keycloak-token.service'
 
 /**
@@ -6,7 +7,7 @@ import { KeycloakTokenService } from './keycloak-token.service'
  */
 @Global()
 @Module({
-	providers: [KeycloakTokenService],
-	exports: [KeycloakTokenService],
+	providers: [KeycloakTokenService, KeycloakAdminService],
+	exports: [KeycloakTokenService, KeycloakAdminService],
 })
 export class KeycloakModule {}

@@ -178,7 +178,11 @@ del /applications/templates/[tempId]
 
 ## Users
 
-✅ get /users/me
+✅ get /users/me \
+✅ put /users/me
+
+✅ get /users/me/teams \
+✅ del /users/me/teams/[teamId] -> leave the team
 
 # Network API routes
 

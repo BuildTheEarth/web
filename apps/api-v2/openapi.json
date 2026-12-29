@@ -9043,6 +9043,308 @@
 				],
 				"summary": "Get Own Profile",
 				"tags": ["Users"]
+			},
+			"put": {
+				"description": "Changes the username of the signed in user.",
+				"operationId": "UsersController_updateProfile_v2",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateUserDto"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/UserDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 400,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Bad Request",
+									"message": "Bad Request"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope profile:write, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope profile:write, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope profile:write, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "Username already taken",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Username already taken",
+									"message": "Username already taken"
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Login server unavailable",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 503,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Login server unavailable",
+									"message": "Login server unavailable"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Update Own Profile",
+				"tags": ["Users"]
+			}
+		},
+		"/v2/users/me/teams": {
+			"get": {
+				"description": "Returns the build teams the signed in user is a member of, created or has permissions in, and whether they can create areas there.",
+				"operationId": "UserTeamsController_findAll_v2",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "Success",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"type": "array",
+													"items": {
+														"$ref": "#/components/schemas/UserTeamDto"
+													}
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope teams:read, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope teams:read, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope teams:read, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Get Own Teams",
+				"tags": ["UserTeams"]
+			}
+		},
+		"/v2/users/me/teams/{teamId}": {
+			"delete": {
+				"description": "Takes the signed in user out of the build team, along with their permissions there. Their areas are kept. The creator of a team cannot leave it.",
+				"operationId": "UserTeamsController_leave_v2",
+				"parameters": [
+					{
+						"name": "teamId",
+						"required": true,
+						"in": "path",
+						"description": "The ID of the build team to leave.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Left the team successfully.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/ResponseDto"
+										},
+										{
+											"properties": {
+												"data": {
+													"$ref": "#/components/schemas/MemberDto"
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Unauthorized",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 401,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Unauthorized",
+									"message": "Unauthorized"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "Forbidden. The access token needs the scope teams:write, and the user a BuildTheEarth profile.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 403,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Forbidden. The access token needs the scope teams:write, and the user a BuildTheEarth profile.",
+									"message": "Forbidden. The access token needs the scope teams:write, and the user a BuildTheEarth profile."
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "Not a member of this build team",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 404,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Not a member of this build team",
+									"message": "Not a member of this build team"
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"user": []
+					}
+				],
+				"summary": "Leave Team",
+				"tags": ["UserTeams"]
 			}
 		},
 		"/api/v1/{path}": {
@@ -11366,6 +11668,71 @@
 					}
 				},
 				"required": ["id", "ssoId", "discordId", "username", "minecraft", "avatar"]
+			},
+			"UpdateUserDto": {
+				"type": "object",
+				"properties": {
+					"username": {
+						"type": "string",
+						"example": "notch",
+						"description": "The new username. Letters, numbers and underscores only."
+					}
+				},
+				"required": ["username"]
+			},
+			"UserTeamDto": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "00000000-0000-0000-0000-000000000000",
+						"description": "The unique ID of the build team."
+					},
+					"name": {
+						"type": "string",
+						"example": "Build Team Name",
+						"description": "The name of the build team."
+					},
+					"slug": {
+						"type": "string",
+						"example": "build-team-slug",
+						"description": "The slug of the build team."
+					},
+					"icon": {
+						"type": "string",
+						"example": "https://example.com/icon.png",
+						"description": "The icon of the build team."
+					},
+					"location": {
+						"type": "string",
+						"example": "Country",
+						"description": "The location of the build team."
+					},
+					"isMember": {
+						"type": "boolean",
+						"example": true,
+						"description": "Whether the user is a member of the team."
+					},
+					"isCreator": {
+						"type": "boolean",
+						"example": false,
+						"description": "Whether the user created the team."
+					},
+					"permissions": {
+						"example": ["team.claims.edit"],
+						"description": "The permissions the user has in this team.",
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"canCreateAreas": {
+						"type": "boolean",
+						"example": true,
+						"description": "Whether the user can create areas for this team."
+					}
+				},
+				"required": ["id", "name", "slug", "icon", "location", "isMember", "isCreator", "permissions", "canCreateAreas"]
 			},
 			"HealthDto": {
 				"type": "object",
