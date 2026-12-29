@@ -7,7 +7,7 @@ import { BuildTeamProfileDto } from './dto/buildTeamProfile.dto';
  * How long an access token is valid, in seconds. It also limits how long a token
  * keeps working after the team's secret was changed.
  */
-export const ACCESS_TOKEN_LIFETIME = 60 * 60;
+export const ACCESS_TOKEN_LIFETIME = 24 * 60 * 60;
 
 @Injectable()
 export class AuthService {
