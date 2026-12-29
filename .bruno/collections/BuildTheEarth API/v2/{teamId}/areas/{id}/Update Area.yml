@@ -419,5 +419,77 @@ examples:
             "error": "Area not found",
             "message": "Area not found"
           }
+  - name: 409 Response
+    description: externalId already taken
+    request:
+      url: "{{baseUrl}}/v2/:teamId/areas/:id"
+      method: PUT
+      params:
+        - name: coordType
+          value: stringarray
+          type: query
+          description: "The format of the sent area. string: \"lng, lat; lng, lat\". object: [{lat, lng}] or [{lat, lon}]. stringarray: [\"lng, lat\"]. array: [[\"lng\", \"lat\"]]. numberarray: [[lng, lat]]. The reverse variants name the latitude first. Defaults to stringarray, which is also what responses use."
+          disabled: true
+        - name: id
+          value: ""
+          type: path
+        - name: external
+          value: ""
+          type: query
+          description: Read the ID as an externalId.
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          {
+            "area": [
+              "-73.9857, 40.7484",
+              "-73.9847, 40.7484",
+              "-73.9847, 40.7474",
+              "-73.9857, 40.7474"
+            ],
+            "name": "Empire State Building",
+            "description": "",
+            "finished": false,
+            "active": true,
+            "externalId": "team-internal-42",
+            "buildings": 12,
+            "city": "New York",
+            "owner": {
+              "id": "00000000-0000-0000-0000-000000000000",
+              "ssoId": "00000000-0000-0000-0000-000000000000",
+              "discordId": "123456789012345678",
+              "minecraft": "Notch"
+            },
+            "builders": [
+              {
+                "id": "00000000-0000-0000-0000-000000000000",
+                "ssoId": "00000000-0000-0000-0000-000000000000",
+                "discordId": "123456789012345678",
+                "minecraft": "Notch"
+              }
+            ]
+          }
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 409,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "externalId already taken",
+            "message": "externalId already taken"
+          }
 
 docs: Updates the area with the given ID if it belongs to the currently authenticated team. With external set, the ID is read as the one the area carries in the team system instead.

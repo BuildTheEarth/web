@@ -224,6 +224,7 @@ export class AreasController {
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
 	@ApiErrorResponse({ status: 401, description: 'Unauthorized' })
 	@ApiErrorResponse({ status: 404, description: 'User not found' })
+	@ApiErrorResponse({ status: 409, description: 'externalId already taken' })
 	async create(@Body() createAreaDto: CreateAreaDto, @TeamScope() buildTeamId: string): ControllerResponse {
 		return await this.areasService.create(createAreaDto, buildTeamId);
 	}
@@ -269,6 +270,7 @@ export class AreasController {
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
 	@ApiErrorResponse({ status: 401, description: 'Unauthorized' })
 	@ApiErrorResponse({ status: 404, description: 'Area not found' })
+	@ApiErrorResponse({ status: 409, description: 'externalId already taken' })
 	async update(
 		@Param('id') id: string,
 		@Body() updateAreaDto: UpdateAreaDto,

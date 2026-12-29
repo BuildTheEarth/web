@@ -128,7 +128,8 @@ export class ApplicationQuestionsService {
 	 * @param questions The questions to create or update.
 	 * @param buildTeamId ID of the team the questions belong to.
 	 * @returns All created and updated questions.
-	 * @throws BadRequestException if more than MAX_BULK_QUESTIONS questions are sent at once.
+	 * @throws BadRequestException if more than MAX_BULK_QUESTIONS questions are sent at once,
+	 * or if the payload names the same ID twice.
 	 * @throws NotFoundException if one of the given IDs belongs to another team.
 	 */
 	async upsertMany(questions: UpsertApplicationQuestionDto[], buildTeamId: string) {
@@ -137,6 +138,10 @@ export class ApplicationQuestionsService {
 		}
 
 		const requestedIds = questions.map((question) => question.id).filter((id): id is string => Boolean(id));
+
+		if (new Set(requestedIds).size !== requestedIds.length) {
+			throw new BadRequestException('The same id was given more than once');
+		}
 
 		const existing = requestedIds.length
 			? await this.prisma.applicationQuestion.findMany({
