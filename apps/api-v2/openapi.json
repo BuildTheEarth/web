@@ -3706,6 +3706,23 @@
 								}
 							}
 						}
+					},
+					"409": {
+						"description": "externalId already taken",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "externalId already taken",
+									"message": "externalId already taken"
+								}
+							}
+						}
 					}
 				},
 				"security": [
@@ -3977,6 +3994,23 @@
 								}
 							}
 						}
+					},
+					"409": {
+						"description": "externalId already taken",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "externalId already taken",
+									"message": "externalId already taken"
+								}
+							}
+						}
 					}
 				},
 				"security": [
@@ -4198,6 +4232,23 @@
 									"path": "/",
 									"error": "Area not found",
 									"message": "Area not found"
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "externalId already taken",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "externalId already taken",
+									"message": "externalId already taken"
 								}
 							}
 						}
@@ -4516,6 +4567,23 @@
 									"path": "/",
 									"error": "Area not found",
 									"message": "Area not found"
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "externalId already taken",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "externalId already taken",
+									"message": "externalId already taken"
 								}
 							}
 						}
