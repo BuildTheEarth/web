@@ -2949,7 +2949,7 @@
 		},
 		"/v2/auth/token": {
 			"post": {
-				"description": "Generates an API access token for a BuildTeam using its ID and token.",
+				"description": "Generates an API access token for a BuildTeam using its ID and token. The access token expires after 24 hours. The [example clients](https://github.com/BuildTheEarth/web/tree/main/docs/examples/api-v2) request a new one automatically.",
 				"operationId": "AuthController_generateAccessToken_v2",
 				"parameters": [],
 				"requestBody": {
@@ -10283,9 +10283,14 @@
 					"access_token": {
 						"type": "string",
 						"example": "ey......"
+					},
+					"expires_in": {
+						"type": "number",
+						"example": 86400,
+						"description": "The number of seconds until the access token expires."
 					}
 				},
-				"required": ["access_token"]
+				"required": ["access_token", "expires_in"]
 			},
 			"GenerateAccessTokenDto": {
 				"type": "object",
@@ -10319,9 +10324,14 @@
 					"iat": {
 						"type": "number",
 						"example": 1700000000
+					},
+					"exp": {
+						"type": "number",
+						"example": 1700086400,
+						"description": "When the access token expires, as a Unix timestamp."
 					}
 				},
-				"required": ["sub", "id", "slug", "iat"]
+				"required": ["sub", "id", "slug", "iat", "exp"]
 			},
 			"AreaImageDto": {
 				"type": "object",

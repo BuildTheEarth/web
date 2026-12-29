@@ -3,6 +3,12 @@ import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from 'src/common/db/prisma.service';
 import { BuildTeamProfileDto } from './dto/buildTeamProfile.dto';
 
+/**
+ * How long an access token is valid, in seconds. It also limits how long a token
+ * keeps working after the team's secret was changed.
+ */
+export const ACCESS_TOKEN_LIFETIME = 24 * 60 * 60;
+
 @Injectable()
 export class AuthService {
 	constructor(
@@ -14,7 +20,7 @@ export class AuthService {
 	 * Generates a JWT access token for a BuildTeam.
 	 * @param buildTeamId ID of the BuildTeam the token is from (usually 'username')
 	 * @param token Token of the BuildTeam (usually 'password')
-	 * @returns an object containing a signed JWT access token
+	 * @returns an object containing a signed JWT access token and its lifetime
 	 * @throws UnauthorizedException if the BuildTeam is not found or the token does not match
 	 */
 	async generateAccessToken(buildTeamId: string, token: string) {
@@ -35,6 +41,7 @@ export class AuthService {
 		};
 		return {
 			access_token: await this.jwtService.signAsync(payload),
+			expires_in: ACCESS_TOKEN_LIFETIME,
 		};
 	}
 

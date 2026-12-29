@@ -19,7 +19,8 @@ export class AuthController {
 	@SkipAuth()
 	@ApiOperation({
 		summary: 'Generate API Access Token',
-		description: 'Generates an API access token for a BuildTeam using its ID and token.',
+		description:
+			'Generates an API access token for a BuildTeam using its ID and token. The access token expires after 24 hours. The [example clients](https://github.com/BuildTheEarth/web/tree/main/docs/examples/api-v2) request a new one automatically.',
 	})
 	@ApiDefaultResponse(AccessTokenResponseDto)
 	@ApiErrorResponse({ status: 401, description: 'Error: Unauthorized' })

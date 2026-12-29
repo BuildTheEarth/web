@@ -13,5 +13,8 @@ export class BuildTeamProfileDto {
 	@ApiProperty({ example: 1700000000 })
 	iat: number;
 
+	@ApiProperty({ example: 1700086400, description: 'When the access token expires, as a Unix timestamp.' })
+	exp: number;
+
 	iss: 'api';
 }
