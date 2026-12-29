@@ -68,7 +68,7 @@ describe('area area helpers', () => {
 			const ring = toGeoJsonRing(square);
 
 			expect(ring).toHaveLength(square.length + 1);
-			expect(ring[0]).toEqual(ring[ring.length - 1]);
+			expect(ring?.[0]).toEqual(ring?.at(-1));
 		});
 	});
 });

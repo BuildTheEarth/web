@@ -135,7 +135,8 @@ export class AreasService {
 	 * map loads.
 	 *
 	 * Unpaginated on purpose: a partial map is worse than a slow one, and the
-	 * default projection is three columns wide.
+	 * default projection is three columns wide. An area whose stored outline is not a
+	 * polygon is left out, so that one bad row does not take the whole map down.
 	 * @param filter Filter parameters, already resolved to a Prisma where clause.
 	 * @param withProperties Whether to include every area column as feature properties.
 	 * @returns A GeoJSON FeatureCollection.
@@ -165,14 +166,22 @@ export class AreasService {
 
 		return {
 			type: 'FeatureCollection',
-			features: areas
-				.filter((area) => area.area.length > 0)
-				.map(({ area, ...properties }) => ({
-					type: 'Feature',
-					id: properties.id,
-					geometry: { type: 'Polygon', coordinates: [toGeoJsonRing(area)] },
-					properties,
-				})),
+			features: areas.flatMap(({ area, ...properties }) => {
+				const ring = toGeoJsonRing(area)
+
+				if (!ring) {
+					return []
+				}
+
+				return [
+					{
+						type: 'Feature',
+						id: properties.id,
+						geometry: { type: 'Polygon', coordinates: [ring] },
+						properties,
+					},
+				]
+			}),
 		}
 	}
 

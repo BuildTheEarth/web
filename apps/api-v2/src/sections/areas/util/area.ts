@@ -123,7 +123,12 @@ export function areaSize(area: string[]): number {
 
 /**
  * The polygon ring a GeoJSON feature needs, closed.
+ * @returns The ring, or null if the stored area does not describe a polygon.
  */
-export function toGeoJsonRing(area: string[]): [number, number][] {
-	return parseArea(closeRing(area));
+export function toGeoJsonRing(area: string[]): [number, number][] | null {
+	try {
+		return toPolygon(area).coordinates[0] as [number, number][];
+	} catch {
+		return null;
+	}
 }
