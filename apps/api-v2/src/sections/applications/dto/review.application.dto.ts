@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { ApplicationStatus } from '@repo/db';
-import { IsBoolean, IsEnum, IsISO8601, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsBoolean, IsEnum, IsOptional, IsString, IsUUID } from 'class-validator';
+import { IsTimestamp } from 'src/common/decorators/validation.decorator';
 
 export class ReviewApplicationDto {
 	@ApiPropertyOptional({
@@ -27,7 +28,7 @@ export class ReviewApplicationDto {
 		description: 'The time the application was reviewed.',
 	})
 	@IsOptional()
-	@IsISO8601()
+	@IsTimestamp()
 	reviewedAt?: string | null;
 
 	@ApiPropertyOptional({

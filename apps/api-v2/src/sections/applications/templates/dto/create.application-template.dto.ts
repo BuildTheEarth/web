@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString } from 'class-validator';
+import { IsString } from 'class-validator';
+import { IsOptionalNotNull } from 'src/common/decorators/validation.decorator';
 
 export class CreateApplicationTemplateDto {
 	@ApiPropertyOptional({
@@ -7,7 +8,7 @@ export class CreateApplicationTemplateDto {
 		default: 'Response Template',
 		description: 'The name of the template, used to identify it while reviewing.',
 	})
-	@IsOptional()
+	@IsOptionalNotNull()
 	@IsString()
 	name?: string;
 

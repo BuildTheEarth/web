@@ -1,5 +1,6 @@
 import { ApiPropertyOptional, ApiProperty } from '@nestjs/swagger';
-import { IsISO8601, IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { IsOptionalNotNull, IsTimestamp } from 'src/common/decorators/validation.decorator';
 
 export class CreateShowcaseDto {
 	@ApiProperty({
@@ -16,7 +17,7 @@ export class CreateShowcaseDto {
 		example: 'New York',
 	})
 	@IsString()
-	@IsOptional()
+	@IsOptionalNotNull()
 	@MaxLength(255)
 	city?: string;
 
@@ -24,8 +25,8 @@ export class CreateShowcaseDto {
 		description: 'The timestamp when the showcase was created. Defaults to the current time.',
 		example: '2025-04-19T16:45:18.767Z',
 	})
-	@IsISO8601()
-	@IsOptional()
+	@IsTimestamp()
+	@IsOptionalNotNull()
 	createdAt?: string;
 
 	@ApiPropertyOptional({
