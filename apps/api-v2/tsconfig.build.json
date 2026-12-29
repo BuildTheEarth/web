@@ -1,6 +1,6 @@
 {
 	"extends": "./tsconfig.json",
-	"exclude": ["node_modules", "test", "dist", "**/*spec.ts"],
+	"exclude": ["node_modules", "test", "dist", "scripts", "jest.config.ts", "**/*spec.ts"],
 	"compilerOptions": {
 		"module": "NodeNext",
 		"moduleResolution": "NodeNext",
