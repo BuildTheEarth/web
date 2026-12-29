@@ -1,0 +1,329 @@
+info:
+  name: Get Members
+  type: http
+  seq: 1
+  tags:
+    - Members
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId/members"
+  params:
+    - name: username
+      value: ""
+      type: query
+      description: Filter by username
+      disabled: true
+    - name: minecraft
+      value: ""
+      type: query
+      description: Filter by minecraft
+      disabled: true
+    - name: discordId
+      value: ""
+      type: query
+      description: Filter by discordId
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+    - name: sortBy
+      value: username
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: minecraft
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: discordId
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: id
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: order
+      value: asc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: order
+      value: desc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      description: Page number
+    - name: limit
+      value: "20"
+      type: query
+      description: Items per page (max 100)
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members"
+      method: GET
+      params:
+        - name: username
+          value: ""
+          type: query
+          description: Filter by username
+          disabled: true
+        - name: minecraft
+          value: ""
+          type: query
+          description: Filter by minecraft
+          disabled: true
+        - name: discordId
+          value: ""
+          type: query
+          description: Filter by discordId
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+        - name: sortBy
+          value: username
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: minecraft
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: discordId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": [
+              []
+            ],
+            "meta": {
+              "page": 1,
+              "perPage": 10,
+              "totalItems": 100,
+              "totalPages": 10
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members"
+      method: GET
+      params:
+        - name: username
+          value: ""
+          type: query
+          description: Filter by username
+          disabled: true
+        - name: minecraft
+          value: ""
+          type: query
+          description: Filter by minecraft
+          disabled: true
+        - name: discordId
+          value: ""
+          type: query
+          description: Filter by discordId
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+        - name: sortBy
+          value: username
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: minecraft
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: discordId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members"
+      method: GET
+      params:
+        - name: username
+          value: ""
+          type: query
+          description: Filter by username
+          disabled: true
+        - name: minecraft
+          value: ""
+          type: query
+          description: Filter by minecraft
+          disabled: true
+        - name: discordId
+          value: ""
+          type: query
+          description: Filter by discordId
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+        - name: sortBy
+          value: username
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: minecraft
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: discordId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: id
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+
+docs: Returns the members of the currently authenticated team.

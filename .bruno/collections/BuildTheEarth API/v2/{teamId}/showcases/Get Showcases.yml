@@ -1,0 +1,407 @@
+info:
+  name: Get Showcases
+  type: http
+  seq: 1
+  tags:
+    - Showcases
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId/showcases"
+  params:
+    - name: title
+      value: ""
+      type: query
+      description: Filter by title
+      disabled: true
+    - name: city
+      value: ""
+      type: query
+      description: Filter by city
+      disabled: true
+    - name: createdAt
+      value: ""
+      type: query
+      description: Filter by createdAt
+      disabled: true
+    - name: approved
+      value: ""
+      type: query
+      description: Filter by approved
+      disabled: true
+    - name: buildTeamId
+      value: ""
+      type: query
+      description: Filter by buildTeamId
+      disabled: true
+    - name: slug
+      value: ""
+      type: query
+      description: Filter by slug
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: The ID of the build team, or its slug when the slug query parameter is set.
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      description: Page number
+    - name: limit
+      value: "20"
+      type: query
+      description: Items per page (max 100)
+    - name: sortBy
+      value: title
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: city
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: createdAt
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: approved
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: buildTeamId
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: order
+      value: asc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: order
+      value: desc
+      type: query
+      description: Sort order
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: GET
+      params:
+        - name: title
+          value: ""
+          type: query
+          description: Filter by title
+          disabled: true
+        - name: city
+          value: ""
+          type: query
+          description: Filter by city
+          disabled: true
+        - name: createdAt
+          value: ""
+          type: query
+          description: Filter by createdAt
+          disabled: true
+        - name: approved
+          value: ""
+          type: query
+          description: Filter by approved
+          disabled: true
+        - name: buildTeamId
+          value: ""
+          type: query
+          description: Filter by buildTeamId
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+        - name: sortBy
+          value: title
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: city
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: approved
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: buildTeamId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": [
+              []
+            ],
+            "meta": {
+              "page": 1,
+              "perPage": 10,
+              "totalItems": 100,
+              "totalPages": 10
+            }
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: GET
+      params:
+        - name: title
+          value: ""
+          type: query
+          description: Filter by title
+          disabled: true
+        - name: city
+          value: ""
+          type: query
+          description: Filter by city
+          disabled: true
+        - name: createdAt
+          value: ""
+          type: query
+          description: Filter by createdAt
+          disabled: true
+        - name: approved
+          value: ""
+          type: query
+          description: Filter by approved
+          disabled: true
+        - name: buildTeamId
+          value: ""
+          type: query
+          description: Filter by buildTeamId
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+        - name: sortBy
+          value: title
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: city
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: approved
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: buildTeamId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 404 Response
+    description: BuildTeam not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/showcases"
+      method: GET
+      params:
+        - name: title
+          value: ""
+          type: query
+          description: Filter by title
+          disabled: true
+        - name: city
+          value: ""
+          type: query
+          description: Filter by city
+          disabled: true
+        - name: createdAt
+          value: ""
+          type: query
+          description: Filter by createdAt
+          disabled: true
+        - name: approved
+          value: ""
+          type: query
+          description: Filter by approved
+          disabled: true
+        - name: buildTeamId
+          value: ""
+          type: query
+          description: Filter by buildTeamId
+          disabled: true
+        - name: slug
+          value: ""
+          type: query
+          description: Filter by slug
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: The ID of the build team, or its slug when the slug query parameter is set.
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+        - name: sortBy
+          value: title
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: city
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: approved
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: buildTeamId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "BuildTeam not found",
+            "message": "BuildTeam not found"
+          }
+
+docs: Returns the showcases of the team in the path, or of every team when no team is given. Both forms are public.

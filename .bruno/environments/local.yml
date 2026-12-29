@@ -1,0 +1,31 @@
+name: local
+variables:
+  - name: baseUrl
+    value: http://localhost:8080
+    description: Base path of the API
+  - name: buildTeamId
+    value: 00000000-0000-0000-0000-000000000000
+    description: BuildTeam UUID of the token's team
+  - name: claimId
+    value: 00000000-0000-0000-0000-000000000000
+  - name: showcaseId
+    value: 00000000-0000-0000-0000-000000000000
+  - name: socialId
+    value: 00000000-0000-0000-0000-000000000000
+  - name: questionId
+    value: 00000000-0000-0000-0000-000000000000
+  - name: templateId
+    value: 00000000-0000-0000-0000-000000000000
+  - name: applicationId
+    value: 00000000-0000-0000-0000-000000000000
+  - name: userId
+    value: 00000000-0000-0000-0000-000000000000
+  - secret: true
+    name: teamToken
+    description: ''
+  - secret: true
+    name: accessToken
+    description: ''
+  - secret: true
+    name: token
+    description: ''

@@ -1,0 +1,444 @@
+info:
+  name: Get All Applications
+  type: http
+  seq: 1
+  tags:
+    - Applications
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v2/:teamId/applications"
+  params:
+    - name: userId
+      value: ""
+      type: query
+      description: Filter by userId
+      disabled: true
+    - name: reviewerId
+      value: ""
+      type: query
+      description: Filter by reviewerId
+      disabled: true
+    - name: status
+      value: SEND
+      type: query
+      description: Filter by status
+      disabled: true
+    - name: status
+      value: REVIEWING
+      type: query
+      description: Filter by status
+      disabled: true
+    - name: status
+      value: ACCEPTED
+      type: query
+      description: Filter by status
+      disabled: true
+    - name: status
+      value: DECLINED
+      type: query
+      description: Filter by status
+      disabled: true
+    - name: status
+      value: TRIAL
+      type: query
+      description: Filter by status
+      disabled: true
+    - name: createdAt
+      value: ""
+      type: query
+      description: Filter by createdAt
+      disabled: true
+    - name: reviewedAt
+      value: ""
+      type: query
+      description: Filter by reviewedAt
+      disabled: true
+    - name: reason
+      value: ""
+      type: query
+      description: Filter by reason
+      disabled: true
+    - name: claimId
+      value: ""
+      type: query
+      description: Filter by claimId
+      disabled: true
+    - name: trial
+      value: ""
+      type: query
+      description: Filter by trial
+      disabled: true
+    - name: page
+      value: "1"
+      type: query
+      description: Page number
+    - name: limit
+      value: "20"
+      type: query
+      description: Items per page (max 100)
+    - name: sortBy
+      value: userId
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: reviewerId
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: status
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: createdAt
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: reviewedAt
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: reason
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: claimId
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: sortBy
+      value: trial
+      type: query
+      description: Field to sort by
+      disabled: true
+    - name: order
+      value: asc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: order
+      value: desc
+      type: query
+      description: Sort order
+      disabled: true
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications"
+      method: GET
+      params:
+        - name: userId
+          value: ""
+          type: query
+          description: Filter by userId
+          disabled: true
+        - name: reviewerId
+          value: ""
+          type: query
+          description: Filter by reviewerId
+          disabled: true
+        - name: status
+          value: SEND
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: REVIEWING
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: ACCEPTED
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: DECLINED
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: TRIAL
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: createdAt
+          value: ""
+          type: query
+          description: Filter by createdAt
+          disabled: true
+        - name: reviewedAt
+          value: ""
+          type: query
+          description: Filter by reviewedAt
+          disabled: true
+        - name: reason
+          value: ""
+          type: query
+          description: Filter by reason
+          disabled: true
+        - name: claimId
+          value: ""
+          type: query
+          description: Filter by claimId
+          disabled: true
+        - name: trial
+          value: ""
+          type: query
+          description: Filter by trial
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+        - name: sortBy
+          value: userId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: reviewerId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: status
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: reviewedAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: reason
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: claimId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: trial
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": [
+              []
+            ],
+            "meta": {
+              "page": 1,
+              "perPage": 10,
+              "totalItems": 100,
+              "totalPages": 10
+            }
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications"
+      method: GET
+      params:
+        - name: userId
+          value: ""
+          type: query
+          description: Filter by userId
+          disabled: true
+        - name: reviewerId
+          value: ""
+          type: query
+          description: Filter by reviewerId
+          disabled: true
+        - name: status
+          value: SEND
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: REVIEWING
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: ACCEPTED
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: DECLINED
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: status
+          value: TRIAL
+          type: query
+          description: Filter by status
+          disabled: true
+        - name: createdAt
+          value: ""
+          type: query
+          description: Filter by createdAt
+          disabled: true
+        - name: reviewedAt
+          value: ""
+          type: query
+          description: Filter by reviewedAt
+          disabled: true
+        - name: reason
+          value: ""
+          type: query
+          description: Filter by reason
+          disabled: true
+        - name: claimId
+          value: ""
+          type: query
+          description: Filter by claimId
+          disabled: true
+        - name: trial
+          value: ""
+          type: query
+          description: Filter by trial
+          disabled: true
+        - name: page
+          value: "1"
+          type: query
+          description: Page number
+        - name: limit
+          value: "20"
+          type: query
+          description: Items per page (max 100)
+        - name: sortBy
+          value: userId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: reviewerId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: status
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: createdAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: reviewedAt
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: reason
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: claimId
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: sortBy
+          value: trial
+          type: query
+          description: Field to sort by
+          disabled: true
+        - name: order
+          value: asc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: order
+          value: desc
+          type: query
+          description: Sort order
+          disabled: true
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+
+docs: Returns all applications of the currently authenticated team.

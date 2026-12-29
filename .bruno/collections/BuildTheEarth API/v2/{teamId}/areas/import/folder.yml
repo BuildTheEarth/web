@@ -1,0 +1,6 @@
+info:
+  name: import
+  type: folder
+
+request:
+  auth: inherit

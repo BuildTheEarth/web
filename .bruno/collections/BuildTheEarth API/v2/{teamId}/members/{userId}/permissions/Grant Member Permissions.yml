@@ -1,0 +1,229 @@
+info:
+  name: Grant Member Permissions
+  type: http
+  seq: 2
+  tags:
+    - Members
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions"
+  params:
+    - name: userId
+      value: ""
+      type: path
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "permissionId": "team.claim.list"
+        }
+      ]
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "permissionId": "team.claim.list"
+            }
+          ]
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {}
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "permissionId": "team.claim.list"
+            }
+          ]
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "permissionId": "team.claim.list"
+            }
+          ]
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 403 Response
+    description: Global permissions cannot be granted by a team
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "permissionId": "team.claim.list"
+            }
+          ]
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 403,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Global permissions cannot be granted by a team",
+            "message": "Global permissions cannot be granted by a team"
+          }
+  - name: 404 Response
+    description: Member or permission not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/members/:userId/permissions"
+      method: PUT
+      params:
+        - name: userId
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "permissionId": "team.claim.list"
+            }
+          ]
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Member or permission not found",
+            "message": "Member or permission not found"
+          }
+
+docs: Grants the given permissions to the member, for the currently authenticated team only. Permissions the member already holds are left as they are, and ones that are not part of the payload are left alone, so sending the same payload twice changes nothing. At most 100 permissions can be sent at once, and a team cannot grant a global permission.

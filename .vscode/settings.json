@@ -4,6 +4,8 @@
 		"mono",
 		"api/src",
 		"api/applications",
+		"api/v2",
+		"api/auth",
 		"api/blog",
 		"api/claims",
 		"api/users",

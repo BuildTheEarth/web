@@ -1,0 +1,191 @@
+info:
+  name: Upsert Socials
+  type: http
+  seq: 3
+  tags:
+    - Socials
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v2/:teamId/socials"
+  params:
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "name": "Discord",
+          "icon": "brand-discord",
+          "url": "https://discord.gg/buildtheearth",
+          "id": "00000000-0000-0000-0000-000000000000"
+        }
+      ]
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "name": "Discord",
+              "icon": "brand-discord",
+              "url": "https://discord.gg/buildtheearth",
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {}
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "name": "Discord",
+              "icon": "brand-discord",
+              "url": "https://discord.gg/buildtheearth",
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "name": "Discord",
+              "icon": "brand-discord",
+              "url": "https://discord.gg/buildtheearth",
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: Social not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/socials"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "name": "Discord",
+              "icon": "brand-discord",
+              "url": "https://discord.gg/buildtheearth",
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Social not found",
+            "message": "Social not found"
+          }
+
+docs: Creates and updates multiple social links of the currently authenticated team in one request. Entries with an ID replace the matching link, entries without one are created. Links that are not part of the payload are left untouched. At most 100 socials can be sent at once.

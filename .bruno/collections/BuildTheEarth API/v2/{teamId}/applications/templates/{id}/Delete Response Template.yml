@@ -1,0 +1,113 @@
+info:
+  name: Delete Response Template
+  type: http
+  seq: 2
+  tags:
+    - ApplicationTemplates
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v2/:teamId/applications/templates/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Template deleted successfully.
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/templates/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      body:
+        type: text
+        data: ""
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/templates/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: Template not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/templates/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Template not found",
+            "message": "Template not found"
+          }
+
+docs: Deletes the response template with the given ID if it belongs to the currently authenticated team.

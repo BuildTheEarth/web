@@ -15,7 +15,9 @@
 		"db:studio": "prisma studio",
 		"db:pull": "prisma db pull",
 		"env:copy": "cp .env.example .env",
-		"build": "tsc -p tsconfig.build.json && node -e \"require('fs').writeFileSync('dist/package.json', '{\\\"type\\\":\\\"module\\\"}')\""
+		"build": "tsc -p tsconfig.build.json && node -e \"require('fs').writeFileSync('dist/package.json', '{\\\"type\\\":\\\"module\\\"}')\"",
+		"up": "docker compose up -d",
+		"wait": "docker compose up wait-for-postgres"
 	},
 	"dependencies": {
 		"@prisma/client": "^7.3.0",

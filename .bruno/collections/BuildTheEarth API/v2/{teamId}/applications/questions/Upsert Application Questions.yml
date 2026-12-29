@@ -1,0 +1,221 @@
+info:
+  name: Upsert Application Questions
+  type: http
+  seq: 3
+  tags:
+    - ApplicationQuestions
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/v2/:teamId/applications/questions"
+  params:
+    - name: teamId
+      value: ""
+      type: path
+      description: Must be the authenticated team when given.
+      disabled: true
+  body:
+    type: json
+    data: |-
+      [
+        {
+          "title": "What is your experience?",
+          "subtitle": "Tell us about your past projects and roles.",
+          "placeholder": "",
+          "required": true,
+          "type": "TEXT",
+          "icon": "briefcase",
+          "additionalData": {},
+          "sort": 1,
+          "trial": false,
+          "id": "00000000-0000-0000-0000-000000000000"
+        }
+      ]
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 Response
+    description: Success
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "What is your experience?",
+              "subtitle": "Tell us about your past projects and roles.",
+              "placeholder": "",
+              "required": true,
+              "type": "TEXT",
+              "icon": "briefcase",
+              "additionalData": {},
+              "sort": 1,
+              "trial": false,
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 200,
+            "message": "Success",
+            "data": {}
+          }
+  - name: 400 Response
+    description: Bad Request
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "What is your experience?",
+              "subtitle": "Tell us about your past projects and roles.",
+              "placeholder": "",
+              "required": true,
+              "type": "TEXT",
+              "icon": "briefcase",
+              "additionalData": {},
+              "sort": 1,
+              "trial": false,
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 400,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Bad Request",
+            "message": "Bad Request"
+          }
+  - name: 401 Response
+    description: Unauthorized
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "What is your experience?",
+              "subtitle": "Tell us about your past projects and roles.",
+              "placeholder": "",
+              "required": true,
+              "type": "TEXT",
+              "icon": "briefcase",
+              "additionalData": {},
+              "sort": 1,
+              "trial": false,
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 401,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Unauthorized",
+            "message": "Unauthorized"
+          }
+  - name: 404 Response
+    description: Question not found
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions"
+      method: PUT
+      params:
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "title": "What is your experience?",
+              "subtitle": "Tell us about your past projects and roles.",
+              "placeholder": "",
+              "required": true,
+              "type": "TEXT",
+              "icon": "briefcase",
+              "additionalData": {},
+              "sort": 1,
+              "trial": false,
+              "id": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 404,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Question not found",
+            "message": "Question not found"
+          }
+
+docs: Creates and updates multiple application questions of the currently authenticated team in one request. Entries with an ID replace the matching question, entries without one are created. Questions that are not part of the payload are left untouched. At most 100 questions can be sent at once.

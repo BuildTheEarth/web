@@ -1,0 +1,6 @@
+info:
+  name: "{teamId}"
+  type: folder
+
+request:
+  auth: inherit

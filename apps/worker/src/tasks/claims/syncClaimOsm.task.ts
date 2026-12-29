@@ -4,6 +4,8 @@ import { BaseTask } from '../base.task'
 
 const syncClaimOsmPayloadSchema = z.object({
 	claimId: z.string().min(1),
+	/** Leaves the building count alone, because whoever queued the job supplied it. */
+	keepBuildings: z.boolean().optional(),
 })
 
 type SyncClaimOsmPayload = z.infer<typeof syncClaimOsmPayloadSchema>
@@ -81,7 +83,7 @@ export class SyncClaimOsmTask extends BaseTask<typeof syncClaimOsmPayloadSchema>
 	}
 
 	async execute(data: SyncClaimOsmPayload, job: Job) {
-		const { claimId } = data
+		const { claimId, keepBuildings } = data
 
 		this.logger.debug(`Starting OSM and details sync for claim: ${claimId}`)
 
@@ -103,7 +105,7 @@ export class SyncClaimOsmTask extends BaseTask<typeof syncClaimOsmPayloadSchema>
 		const center = calculateCenter(claim.area)
 		this.logger.debug(`Calculated center for claim ${claimId}: ${center}`)
 
-		// 2. Fetch building count from Overpass API (with endpoint fallbacks)
+		// 2. Fetch building count from Overpass API (with endpoint fallbacks), unless the count was supplied
 		let buildings = claim.buildings ?? 0
 		let overpassSuccess = false
 		let lastOverpassError: Error | null = null
@@ -117,7 +119,7 @@ export class SyncClaimOsmTask extends BaseTask<typeof syncClaimOsmPayloadSchema>
 );
 out count;`
 
-		for (const overpassUrl of OVERPASS_ENDPOINTS) {
+		for (const overpassUrl of keepBuildings ? [] : OVERPASS_ENDPOINTS) {
 			try {
 				await SyncClaimOsmTask.pace()
 				this.logger.debug(`Attempting Overpass query via ${overpassUrl}`)

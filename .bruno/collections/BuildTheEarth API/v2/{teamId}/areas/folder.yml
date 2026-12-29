@@ -1,0 +1,6 @@
+info:
+  name: areas
+  type: folder
+
+request:
+  auth: inherit
