@@ -47,7 +47,7 @@ export class SocialsService {
 		const [socials, count] = await Promise.all([
 			this.prisma.social.findMany({
 				where: combinedFilter,
-				orderBy: { [sortField]: sortOrder },
+				orderBy: [{ [sortField]: sortOrder }, { id: 'asc' }],
 				skip,
 				take,
 			}),

@@ -66,7 +66,7 @@ export class MembersService {
 		const [members, count] = await Promise.all([
 			this.prisma.user.findMany({
 				where,
-				orderBy: { [sortBy || 'username']: order === 'desc' ? 'desc' : 'asc' },
+				orderBy: [{ [sortBy || 'username']: order === 'desc' ? 'desc' : 'asc' }, { id: 'asc' }],
 				skip,
 				take,
 				select: MEMBER_SELECT,

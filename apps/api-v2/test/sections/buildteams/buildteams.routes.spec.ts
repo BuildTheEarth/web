@@ -121,7 +121,7 @@ describe('build team routes', () => {
 		const response = await request(app.getHttpServer()).get('/v2').expect(200);
 
 		expect(prismaService.buildTeam.findMany).toHaveBeenCalledWith(
-			expect.objectContaining({ orderBy: { members: { _count: 'desc' } } }),
+			expect.objectContaining({ orderBy: [{ members: { _count: 'desc' } }, { id: 'asc' }] }),
 		);
 		expect(response.body).toEqual({
 			status: 200,

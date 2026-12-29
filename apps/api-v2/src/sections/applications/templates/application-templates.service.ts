@@ -40,7 +40,7 @@ export class ApplicationTemplatesService {
 		const [templates, count] = await Promise.all([
 			this.prisma.applicationResponseTemplate.findMany({
 				where: combinedFilter,
-				orderBy: { [sortField]: sortOrder },
+				orderBy: [{ [sortField]: sortOrder }, { id: 'asc' }],
 				skip,
 				take,
 			}),

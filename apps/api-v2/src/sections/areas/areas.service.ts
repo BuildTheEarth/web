@@ -77,7 +77,7 @@ export class AreasService {
 		const [areas, total] = await Promise.all([
 			this.prisma.claim.findMany({
 				where: filter,
-				orderBy: { [sortBy || 'createdAt']: order === 'asc' ? 'asc' : 'desc' },
+				orderBy: [{ [sortBy || 'createdAt']: order === 'asc' ? 'asc' : 'desc' }, { id: 'asc' }],
 				skip,
 				take: limit,
 				include: {
@@ -193,7 +193,7 @@ export class AreasService {
 		const [images, count] = await Promise.all([
 			this.prisma.upload.findMany({
 				where,
-				orderBy: { createdAt: 'desc' },
+				orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
 				skip,
 				take,
 				include: { Claim: { select: { id: true, name: true, buildTeamId: true } } },

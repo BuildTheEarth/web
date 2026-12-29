@@ -71,7 +71,7 @@ export class ShowcasesService {
 		const [showcases, count] = await Promise.all([
 			this.prisma.showcase.findMany({
 				where: combinedFilter,
-				orderBy: { [sortField]: sortOrder },
+				orderBy: [{ [sortField]: sortOrder }, { id: 'asc' }],
 				skip,
 				take,
 				include: {

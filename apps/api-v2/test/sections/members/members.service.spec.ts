@@ -68,7 +68,7 @@ describe('MembersService', () => {
 			expect(prismaService.user.findMany).toHaveBeenCalledWith(
 				expect.objectContaining({
 					where: { joinedBuildTeams: { some: { id: 'team-123' } } },
-					orderBy: { username: 'asc' },
+					orderBy: [{ username: 'asc' }, { id: 'asc' }],
 				}),
 			);
 			expect(result.meta).toEqual({ page: 1, perPage: 20, totalItems: 1, totalPages: 1 });
@@ -83,7 +83,7 @@ describe('MembersService', () => {
 			expect(prismaService.user.findMany).toHaveBeenCalledWith(
 				expect.objectContaining({
 					where: { minecraft: 'Notch', joinedBuildTeams: { some: { id: 'team-123' } } },
-					orderBy: { minecraft: 'desc' },
+					orderBy: [{ minecraft: 'desc' }, { id: 'asc' }],
 				}),
 			);
 		});

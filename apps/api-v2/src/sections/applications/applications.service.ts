@@ -72,7 +72,7 @@ export class ApplicationsService {
 		const [applications, count] = await Promise.all([
 			this.prisma.application.findMany({
 				where: combinedFilter,
-				orderBy: { [sortField]: sortOrder },
+				orderBy: [{ [sortField]: sortOrder }, { id: 'asc' }],
 				skip,
 				take,
 			}),

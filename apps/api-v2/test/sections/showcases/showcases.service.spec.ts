@@ -61,7 +61,7 @@ describe('ShowcasesService', () => {
 
 			expect(prismaService.showcase.findMany).toHaveBeenCalledWith({
 				where: { city: 'New York', buildTeamId: 'team-123' },
-				orderBy: { createdAt: 'desc' },
+				orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
 				skip: 2,
 				take: 2,
 				include: {

@@ -38,7 +38,7 @@ export class ApplicationQuestionsService {
 		const [questions, count] = await Promise.all([
 			this.prisma.applicationQuestion.findMany({
 				where: combinedFilter,
-				orderBy: { [sortField]: sortOrder },
+				orderBy: [{ [sortField]: sortOrder }, { id: 'asc' }],
 				skip,
 				take,
 			}),
