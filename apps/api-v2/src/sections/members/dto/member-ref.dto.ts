@@ -5,7 +5,7 @@ import { IsNotEmpty, IsOptional, IsString, IsUUID } from 'class-validator';
  * How a user is named when adding them to a team.
  *
  * A build team usually knows a builder by their Minecraft name or their Discord
- * account rather than by a BuildTheEarth ID, so all four are accepted. The
+ * account rather than by a BuildTheEarth ID, so all five are accepted. The
  * fields are listed explicitly rather than passed through as a filter, so a
  * caller cannot turn this into an arbitrary query over the user table.
  */
@@ -38,4 +38,10 @@ export class MemberRefDto {
 	@IsNotEmpty()
 	@IsOptional()
 	minecraft?: string;
+
+	@ApiPropertyOptional({ example: 'notch', description: 'The BuildTheEarth username of the user.' })
+	@IsString()
+	@IsNotEmpty()
+	@IsOptional()
+	username?: string;
 }

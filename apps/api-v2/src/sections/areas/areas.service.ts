@@ -533,8 +533,8 @@ export class AreasService {
 	}
 
 	/**
-	 * Resolves the user a caller named by ID, Keycloak ID, Discord ID or Minecraft
-	 * name.
+	 * Resolves the user a caller named by ID, Keycloak ID, Discord ID, Minecraft
+	 * name or username.
 	 * @returns The user's ID, or undefined when no user was named.
 	 * @throws BadRequestException if the reference names no field at all.
 	 * @throws NotFoundException if no matching user exists.
@@ -550,9 +550,10 @@ export class AreasService {
 		if (ref.ssoId) where.ssoId = ref.ssoId
 		if (ref.discordId) where.discordId = ref.discordId
 		if (ref.minecraft) where.minecraft = ref.minecraft
+		if (ref.username) where.username = ref.username
 
 		if (Object.keys(where).length === 0) {
-			throw new BadRequestException('A user has to be named by id, ssoId, discordId or minecraft')
+			throw new BadRequestException('A user has to be named by id, ssoId, discordId, minecraft or username')
 		}
 
 		const user = await this.prisma.user.findFirst({ where, select: { id: true } })
