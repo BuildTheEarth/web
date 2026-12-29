@@ -186,16 +186,15 @@ export class AreasService {
 	}
 
 	/**
-	 * Lists the images attached to the given team's areas, newest first, so a team
-	 * can review what was uploaded against its areas.
+	 * Lists the images attached to the matching areas, newest first.
 	 * @param pagination Pagination parameters.
-	 * @param buildTeamId ID of the team whose area images to list.
+	 * @param area Which areas to list the images of.
 	 * @param checked Whether to restrict the result to reviewed or unreviewed images.
 	 * @returns A paginated response containing the images and metadata.
 	 */
-	async findAllImages(pagination: PaginationParams, buildTeamId: string, checked?: boolean) {
+	async findAllImages(pagination: PaginationParams, area: Prisma.ClaimWhereInput, checked?: boolean) {
 		const where = {
-			Claim: { buildTeamId },
+			Claim: area,
 			...(checked === undefined ? {} : { checked }),
 		}
 
@@ -440,6 +439,40 @@ export class AreasService {
 	}
 
 	/**
+	 * Gives an area to another user. The previous owner keeps building on it.
+	 * @param id The area ID.
+	 * @param ownerId ID of the new owner.
+	 * @param previousOwnerId ID of the current owner.
+	 * @returns The updated area.
+	 */
+	async transfer(id: string, ownerId: string, previousOwnerId: string) {
+		const area = await this.prisma.claim.update({
+			where: { id },
+			data: {
+				owner: { connect: { id: ownerId } },
+				builders: { disconnect: { id: ownerId }, connect: { id: previousOwnerId } },
+			},
+		})
+
+		await this.announce('updated', area, false)
+
+		return area
+	}
+
+	/**
+	 * Attaches an image to an area.
+	 * @param id The area ID.
+	 * @param file The multipart file to store.
+	 * @returns The stored image.
+	 * @throws BadRequestException if the file is missing, of an unsupported type or unreadable.
+	 */
+	async addImage(id: string, file?: Express.Multer.File) {
+		const { name, hash, width, height, checked, createdAt, ...upload } = await this.uploads.createFromFile(file, id)
+
+		return { id: upload.id, name, hash, width, height, checked, createdAt }
+	}
+
+	/**
 	 * Removes an image from an area of the given team, and deletes it unless a
 	 * showcase still uses it.
 	 * @param id The area ID, or its externalId when external is set.
@@ -579,7 +612,7 @@ export class AreasService {
 	 * @throws BadRequestException if the reference names no field at all.
 	 * @throws NotFoundException if no matching user exists.
 	 */
-	private async resolveUser(ref?: AreaUserRefDto): Promise<string | undefined> {
+	async resolveUser(ref?: AreaUserRefDto): Promise<string | undefined> {
 		if (!ref) {
 			return undefined
 		}
