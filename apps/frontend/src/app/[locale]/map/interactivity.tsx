@@ -21,6 +21,26 @@ type ClaimProperties = {
 const LONG_PRESS_MS = 500
 const LONG_PRESS_MOVE_TOLERANCE = 10
 const CLAIM_PARAM = 'claim'
+const DEFAULT_LOCATION_ZOOM = 14
+const MAX_LOCATION_ZOOM = 22
+
+const getNumberParam = (params: { get: (name: string) => string | null }, name: string) => {
+	const value = params.get(name)?.trim()
+	return value ? Number(value) : NaN
+}
+
+const getLocationFromParams = (params: { get: (name: string) => string | null }) => {
+	const latitude = getNumberParam(params, 'lat')
+	const longitude = getNumberParam(params, 'lng')
+	if (!(Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180)) return undefined
+
+	const zoom = getNumberParam(params, 'z')
+	return {
+		latitude,
+		longitude,
+		zoom: Number.isFinite(zoom) ? Math.min(Math.max(zoom, 0), MAX_LOCATION_ZOOM) : DEFAULT_LOCATION_ZOOM,
+	}
+}
 
 const getClientPosition = (event: any): MapMenuPosition => {
 	const original = event.originalEvent
@@ -39,6 +59,7 @@ export const MapClient = () => {
 	const [mapLoaded, setMapLoaded] = useState(false)
 	const [selectedClaim, setSelectedClaim] = useState<string | null>(() => searchParams.get(CLAIM_PARAM) || null)
 	const pendingZoomClaim = useRef<string | null>(selectedClaim)
+	const [initialViewState] = useState(() => getLocationFromParams(searchParams))
 	const [contextMenu, setContextMenu] = useState<{
 		position: MapMenuPosition
 		lngLat: { lng: number; lat: number }
@@ -210,6 +231,7 @@ export const MapClient = () => {
 				}}
 				dragRotate={false}
 				maxTileCacheSize={50}
+				initialViewState={initialViewState}
 				interactiveLayerIds={['claims']}
 				onClick={handleClaimClick}
 				onContextMenu={openContextMenu}
