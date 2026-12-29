@@ -24,7 +24,7 @@ import { TextCard } from '@/components/core/card/TextCard'
 import ContentWrapper from '@/components/core/ContentWrapper'
 import { BuildTeamDisplay } from '@/components/data/BuildTeam'
 import { Greeting } from '@/components/data/Greeting'
-import { WorldRecordBanner } from '@/components/data/WorldRecordBanner'
+import { ProgressAreaRenameBanner } from '@/components/data/ProgressAreaRenameBanner'
 import { StatsGroup } from '@/components/data/StatsGroup'
 import { getSession } from '@/util/auth'
 import { toHumanDateTime } from '@/util/date'
@@ -172,15 +172,15 @@ export default async function Page() {
 		{ label: 'Register your account', completed: true },
 		{ label: 'Connect your Discord account', completed: isDiscordLinked, link: '/me/connections' },
 		{ label: 'Join a Build Team', completed: hasJoinedTeam, link: 'https://buildtheearth.net/teams' },
-		{ label: 'Create your first claim', completed: hasCreatedClaim, link: '/claims/editor' },
+		{ label: 'Create your first progress area', completed: hasCreatedClaim, link: '/areas/editor' },
 	]
 
 	const showOnboarding = onboardingSteps.some((step) => !step.completed)
 
 	const actionLinks = [
 		{
-			title: 'Claim Editor',
-			url: '/claims/editor',
+			title: 'Progress Area Editor',
+			url: '/areas/editor',
 			color: 'teal',
 			icon: IconPolygon,
 		},
@@ -205,7 +205,7 @@ export default async function Page() {
 			description: 'Builders in BuildTheEarth',
 		},
 		{
-			title: 'Total Claims',
+			title: 'Total Progress Areas',
 			stat: globalStats.totalClaims || 0,
 			description: 'Individual areas being built',
 		},
@@ -227,7 +227,7 @@ export default async function Page() {
 
 			<Grid>
 				<GridCol span={12}>
-					<WorldRecordBanner />
+					<ProgressAreaRenameBanner />
 				</GridCol>
 				{recentApplication && (
 					<GridCol span={12}>
@@ -277,7 +277,7 @@ export default async function Page() {
 						<StatsGroup data={globalStatsData} />
 						<ActionsCard title="Quick Actions" links={actionLinks} />
 
-						<TextCard title="Recent Claims" icon={IconMap}>
+						<TextCard title="Recent Progress Areas" icon={IconMap}>
 							<Stack gap="sm" w="100%">
 								{recentClaims.map((claim, i) => (
 									<div key={claim.id}>
@@ -298,7 +298,7 @@ export default async function Page() {
 															maxWidth: '250px',
 														}}
 													>
-														{claim.name || `Claim #${claim.id.split('-')[0]}`}
+														{claim.name || `Area #${claim.id.split('-')[0]}`}
 														{claim.city ? `, ${claim.city}` : ''}
 													</Text>
 													<Text size="xs" c="dimmed">
@@ -396,29 +396,29 @@ export default async function Page() {
 										color: 'gray',
 									},
 								]}
-								title="Your Claims"
-								subtitle="Overview of your claims"
+								title="Your Progress Areas"
+								subtitle="Overview of your progress areas"
 								icon={IconDeviceAnalytics}
 							/>
 						) : (
 							<Paper withBorder p="md">
 								<Text c="dimmed" fz="sm" mb="sm">
-									Overview of your claims
+									Overview of your progress areas
 								</Text>
 								<Text fw={500} size="sm" mb="sm">
-									No claims yet
+									No progress areas yet
 								</Text>
 								<Text size="xs" c="dimmed" mb="md">
-									Start building the Earth by selecting an area in the claim editor and submitting your request.
+									Start building the Earth by selecting an area in the progress area editor and submitting your request.
 								</Text>
 								<LinkButton
-									href="/claims/editor"
+									href="/areas/editor"
 									variant="light"
 									color="teal"
 									leftSection={<IconPolygon size={16} />}
 									fullWidth
 								>
-									Claim an Area
+									Create a Progress Area
 								</LinkButton>
 							</Paper>
 						)}

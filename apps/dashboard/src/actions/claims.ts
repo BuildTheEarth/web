@@ -37,8 +37,8 @@ export const adminEditClaim = async (data: {
 		},
 	})
 
-	revalidatePath('/am/claims')
-	revalidatePath(`/am/claims/${claim.id}`)
+	revalidatePath('/am/areas')
+	revalidatePath(`/am/areas/${claim.id}`)
 	return claim
 }
 
@@ -58,8 +58,8 @@ export const adminChangeTeam = async (data: { claimId: string; teamId: string })
 		},
 	})
 
-	revalidatePath('/am/claims')
-	revalidatePath(`/am/claims/${claim.id}`)
+	revalidatePath('/am/areas')
+	revalidatePath(`/am/areas/${claim.id}`)
 	return claim
 }
 
@@ -77,8 +77,8 @@ export const adminDeleteClaim = async (data: { claimId: string } | string) => {
 		},
 	})
 
-	revalidatePath('/am/claims')
-	revalidatePath(`/am/claims/${claim.id}`)
+	revalidatePath('/am/areas')
+	revalidatePath(`/am/areas/${claim.id}`)
 
 	return claim
 }

@@ -10,13 +10,13 @@ For local setup (Node, Yarn, env files, database), see the [README](README.md).
 - Create a short-lived branch from `main` for each piece of work, named after its Kaneo task:
 
   ```
-  web-<number>-<short-description>
+  web-<number>
   ```
 
-  Examples: `web-42-apply-errors`, `web-87-legal-pages`
+  Examples: `web-42`, `web-87`
 
 - `<number>` is the Kaneo task number (the `WEB-<number>` shown on the task). Kaneo links the branch to the task automatically, and pushing the branch moves the task to in-progress.
-- The type (`feat`, `fix`, …) is not part of the branch name. It goes in the PR title, see [Commits and pull request titles](#commits-and-pull-request-titles).
+- Do not add a description or a type (`feat`, `fix`, …), Kaneo only recognises `web-<number>`. The type goes in the PR title, see [Commits and pull request titles](#commits-and-pull-request-titles).
 - Delete the branch after it is merged.
 
 ## Commits and pull request titles
@@ -57,11 +57,11 @@ Labels can be added, removed or changed during triage, directly on the GitHub is
 
 Kaneo moves each task automatically from its branch and pull request:
 
-| Event                          | Kaneo status  |
-| ------------------------------ | ------------- |
-| Branch `web-<number>-…` pushed | `in-progress` |
-| PR opened                      | `in-review`   |
-| PR merged                      | `done`        |
+| Event                        | Kaneo status  |
+| ---------------------------- | ------------- |
+| Branch `web-<number>` pushed | `in-progress` |
+| PR opened                    | `in-review`   |
+| PR merged                    | `done`        |
 
 A `done` task does not move again when its branch gets more pushes. For follow-up work, open a new issue and branch.
 
@@ -79,7 +79,7 @@ Keep PRs small. One issue, one branch, one PR is the goal.
 
 Use a hotfix for a bug that is breaking a released app and cannot wait for the normal flow.
 
-1. Make sure the bug has its own issue, and so its own Kaneo task. Branch from `main`: `git switch -c web-<number>-<short-description>`. Keep the change as small as possible.
+1. Make sure the bug has its own issue, and so its own Kaneo task. Branch from `main`: `git switch -c web-<number>`. Keep the change as small as possible.
 2. Open the PR as usual, with a `fix(<app>): 🐛 …` title and the word "Hotfix" at the top of the description.
 3. One approving review is still the default. If no reviewer is available in time, a maintainer with bypass rights may merge without one. Say so in the PR.
 4. After the merge, release a patch from an up-to-date `main` (see [Releases](#releases)).
@@ -91,7 +91,7 @@ Because `main` is always releasable, a hotfix can be released straight from `mai
 AI coding agents are welcome if a human stays responsible for the result. The detailed rules for agents are in [`AGENTS.md`](AGENTS.md) and [`docs/agents/`](docs/agents/). In short:
 
 - Agents only pick up issues labelled `ready-for-agent`.
-- An agent claims its issue by assigning itself before starting work. Pushing its `web-<number>-…` branch moves the task to in-progress.
+- An agent claims its issue by assigning itself before starting work. Pushing its `web-<number>` branch moves the task to in-progress.
 - Changes are left uncommitted until a human has checked them.
 - Agent-authored PRs are opened as drafts, and a human reviews and merges them.
 - Agents do not write automated tests in this repository. Verification is done by a person, described in the PR.

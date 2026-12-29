@@ -235,7 +235,7 @@
 		},
 		"builderNotice": {
 			"builderTitle": "Konta dla przyszłych budowniczych",
-			"builderDescription": "Konta na platformie są przeznaczone wyłącznie dla osób, które chcą zgłaszać działki i budować w zespole budowlanym. Rejestracja nie jest wymagana do przeglądania.",
+			"builderDescription": "Konta na platformie są przeznaczone wyłącznie dla osób, które chcą tworzyć obszary postępu i budować w zespole budowlanym. Rejestracja nie jest wymagana do przeglądania.",
 			"signUp": "Zarejestruj się jako budowniczy",
 			"logIn": "Zaloguj się",
 			"visitorTitle": "Chcesz tylko pozwiedzać? Konto nie jest wymagane",
@@ -328,13 +328,13 @@
 			},
 			"area": {
 				"label": "Pokryta powierzchnia",
-				"description": "Duże i małe regiony podzielone na działki, dzięki czemu zespoły mogą koordynować pracę na różnych kontynentach."
+				"description": "Duże i małe regiony podzielone na obszary postępu, dzięki czemu zespoły mogą koordynować pracę na różnych kontynentach."
 			}
 		},
 		"cards": {
 			"claimCompletion": {
-				"title": "Ukończenie działek",
-				"description": "{finishedClaims} z {activeClaims} aktywnych działek oznaczono jako ukończone."
+				"title": "Ukończenie obszarów postępu",
+				"description": "{finishedClaims} z {activeClaims} aktywnych obszarów postępu oznaczono jako ukończone."
 			},
 			"landCoverage": {
 				"title": "Pokrycie lądów Ziemi",
@@ -410,7 +410,7 @@
 			"toggleLayer": "Przełącz warstwę: {layer}",
 			"layers": {
 				"heatmap": "mapa cieplna",
-				"claims": "claimy"
+				"claims": "obszary postępu"
 			},
 			"zoomIn": "Przybliż",
 			"zoomOut": "Oddal",
@@ -424,12 +424,12 @@
 			"buildTeam": "BuildTeam",
 			"owner": "Właściciel",
 			"builders": "Budowniczowie",
-			"externallySynced": "Claim jest synchronizowany zewnętrznie. Niektóre informacje mogą być niedostępne",
-			"imageAlt": "Obraz {id} claima",
+			"externallySynced": "Obszar postępu jest synchronizowany zewnętrznie. Niektóre informacje mogą być niedostępne",
+			"imageAlt": "Obraz {id} obszaru postępu",
 			"close": "Zamknij",
-			"title": "Claim",
-			"unnamed": "Claim bez nazwy",
-			"loadError": "Nie udało się wczytać tego claima.",
+			"title": "Obszar postępu",
+			"unnamed": "Obszar postępu bez nazwy",
+			"loadError": "Nie udało się wczytać tego obszaru postępu.",
 			"retry": "Spróbuj ponownie",
 			"finished": "Ukończony",
 			"inProgress": "W trakcie",
@@ -464,13 +464,13 @@
 			"copiedMessage": "Wklej to gdziekolwiek."
 		},
 		"chooser": {
-			"title": "Wiele claimów w tym miejscu",
-			"unnamed": "Claim bez nazwy",
+			"title": "Wiele obszarów postępu w tym miejscu",
+			"unnamed": "Obszar postępu bez nazwy",
 			"size": "{size} m²"
 		},
 		"seo": {
-			"title": "Mapa projektu",
-			"description": "Przeglądaj aktywne i ukończone działki BuildTheEarth na interaktywnej mapie świata."
+			"title": "Mapa postępu",
+			"description": "Przeglądaj aktywne i ukończone obszary postępu BuildTheEarth na interaktywnej mapie świata."
 		},
 		"teams": {
 			"seo": {

@@ -235,7 +235,7 @@
 		},
 		"builderNotice": {
 			"builderTitle": "Accounts for upcoming Builders",
-			"builderDescription": "Accounts are intended for upcoming builders who want to claim land and build with a Build Team. Registration is not required to explore.",
+			"builderDescription": "Accounts are intended for upcoming builders who want to create Progress Areas and build with a Build Team. Registration is not required to explore.",
 			"signUp": "Sign Up as Builder",
 			"logIn": "Log In",
 			"visitorTitle": "Just Exploring? No Account Required",
@@ -245,7 +245,7 @@
 		},
 		"joinServer": {
 			"title": "Build in {country}",
-			"description": "Join the {name} Minecraft server to help build in this region!<br></br><br></br>Don't forget to join the Discord server using the link below for building guidance and claims!",
+			"description": "Join the {name} Minecraft server to help build in this region!<br></br><br></br>Don't forget to join the Discord server using the link below for building guidance and Progress Areas!",
 			"ctaDiscord": "{name} Discord Server",
 			"ctaHub": "Hub Discord",
 			"moreInformation": "More Information"
@@ -328,13 +328,13 @@
 			},
 			"area": {
 				"label": "Area Covered",
-				"description": "Large and small regions mapped into claims so teams can coordinate work across continents."
+				"description": "Large and small regions mapped into Progress Areas so teams can coordinate work across continents."
 			}
 		},
 		"cards": {
 			"claimCompletion": {
-				"title": "Claim Completion",
-				"description": "{finishedClaims} of {activeClaims} active claims are marked finished."
+				"title": "Progress Area Completion",
+				"description": "{finishedClaims} of {activeClaims} active Progress Areas are marked finished."
 			},
 			"landCoverage": {
 				"title": "Earth Land Mass Coverage",
@@ -410,7 +410,7 @@
 			"toggleLayer": "Toggle {layer} layer",
 			"layers": {
 				"heatmap": "heatmap",
-				"claims": "claims"
+				"claims": "progress areas"
 			},
 			"zoomIn": "Zoom in",
 			"zoomOut": "Zoom out",
@@ -424,12 +424,12 @@
 			"buildTeam": "BuildTeam",
 			"owner": "Owner",
 			"builders": "Builders",
-			"externallySynced": "Claim is externally synced. Some information might not be available",
-			"imageAlt": "Image {id} for claim",
+			"externallySynced": "Progress Area is externally synced. Some information might not be available",
+			"imageAlt": "Image {id} for Progress Area",
 			"close": "Close",
-			"title": "Claim",
-			"unnamed": "Unnamed claim",
-			"loadError": "This claim could not be loaded.",
+			"title": "Progress Area",
+			"unnamed": "Unnamed Progress Area",
+			"loadError": "This Progress Area could not be loaded.",
 			"retry": "Try again",
 			"finished": "Finished",
 			"inProgress": "In progress",
@@ -464,13 +464,13 @@
 			"copiedMessage": "Paste it anywhere."
 		},
 		"chooser": {
-			"title": "Multiple claims here",
-			"unnamed": "Unnamed claim",
+			"title": "Multiple Progress Areas here",
+			"unnamed": "Unnamed Progress Area",
 			"size": "{size} m²"
 		},
 		"seo": {
-			"title": "Project Map",
-			"description": "Explore active and finished BuildTheEarth claims on the interactive world map."
+			"title": "Progress Map",
+			"description": "Explore active and finished BuildTheEarth Progress Areas on the interactive world map."
 		},
 		"teams": {
 			"seo": {

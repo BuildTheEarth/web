@@ -67,11 +67,11 @@ export default function UploadsDatatable({
 				},
 				{
 					accessor: 'claimId',
-					title: 'Claim',
+					title: 'Progress Area',
 					render: ({ claimId }) =>
 						claimId ? (
 							// @ts-ignore (No idea why the href is not defined when using Link polymorphically here, but works in other places??)
-							<Code component={Link} href={`/am/claims/${claimId}`} td="none">
+							<Code component={Link} href={`/am/areas/${claimId}`} td="none">
 								{claimId.split('-')[0]}
 							</Code>
 						) : (
