@@ -294,7 +294,7 @@ export class AreasService {
 			resolved.map(({ dto, ownerId, builderIds }) => {
 				const data = {
 					...this.geometryOf(dto.area),
-					name: dto.name ?? '',
+					name: dto.name,
 					description: dto.description,
 					finished: dto.finished,
 					active: dto.active,
