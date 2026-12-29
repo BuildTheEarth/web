@@ -109,5 +109,35 @@ examples:
             "error": "Question not found",
             "message": "Question not found"
           }
+  - name: 409 Response
+    description: Question was already answered
+    request:
+      url: "{{baseUrl}}/v2/:teamId/applications/questions/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: ""
+          type: path
+        - name: teamId
+          value: ""
+          type: path
+          description: Must be the authenticated team when given.
+          disabled: true
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "status": 409,
+            "timestamp": "2025-01-01T00:00:00.000Z",
+            "path": "/",
+            "error": "Question was already answered",
+            "message": "Question was already answered"
+          }
 
 docs: Deletes the question with the given ID if it belongs to the currently authenticated team.

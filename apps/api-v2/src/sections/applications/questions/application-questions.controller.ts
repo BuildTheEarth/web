@@ -207,6 +207,7 @@ export class ApplicationQuestionsController {
 	@ApiResponse({ status: 200, description: 'Question deleted successfully.' })
 	@ApiErrorResponse({ status: 401, description: 'Unauthorized' })
 	@ApiErrorResponse({ status: 404, description: 'Question not found' })
+	@ApiErrorResponse({ status: 409, description: 'Question was already answered' })
 	async deleteApplicationQuestion(@Param('id') id: string, @TeamScope() buildTeamId: string): ControllerResponse {
 		return await this.applicationQuestionsService.delete(id, buildTeamId);
 	}

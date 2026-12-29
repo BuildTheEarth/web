@@ -19,6 +19,9 @@ describe('ApplicationQuestionsService', () => {
 			findUnique: jest.Mock;
 			deleteMany: jest.Mock;
 		};
+		applicationAnswer: {
+			count: jest.Mock;
+		};
 		buildTeam: {
 			findUnique: jest.Mock;
 		};
@@ -43,6 +46,9 @@ describe('ApplicationQuestionsService', () => {
 				updateMany: jest.fn(),
 				findUnique: jest.fn(),
 				deleteMany: jest.fn(),
+			},
+			applicationAnswer: {
+				count: jest.fn().mockResolvedValue(0),
 			},
 			buildTeam: {
 				findUnique: jest.fn(),
