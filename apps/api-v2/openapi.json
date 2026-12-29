@@ -10341,7 +10341,7 @@
 		},
 		"/v2/users/me/areas/{id}/builders": {
 			"put": {
-				"description": "Replaces the builders of the area with the given ID if the signed in user owns it.",
+				"description": "Replaces the builders of the area with the given ID if the signed in user owns it. Each builder is named by id, ssoId, discordId, minecraft or username.",
 				"operationId": "UserAreasController_setBuilders_v2",
 				"parameters": [
 					{
@@ -10465,7 +10465,7 @@
 		},
 		"/v2/users/me/areas/{id}/owner": {
 			"put": {
-				"description": "Gives the area with the given ID to another member of its build team, if the signed in user owns it. The signed in user becomes one of its builders and can no longer change it.",
+				"description": "Gives the area with the given ID to another member of its build team, if the signed in user owns it. The new owner is named by id, ssoId, discordId, minecraft or username. The signed in user becomes one of its builders and can no longer change it.",
 				"operationId": "UserAreasController_transfer_v2",
 				"parameters": [
 					{

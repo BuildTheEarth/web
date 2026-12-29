@@ -229,7 +229,8 @@ export class UserAreasController {
 	@UserAuth('areas:write')
 	@ApiOperation({
 		summary: 'Set Own Area Builders',
-		description: 'Replaces the builders of the area with the given ID if the signed in user owns it.',
+		description:
+			'Replaces the builders of the area with the given ID if the signed in user owns it. Each builder is named by id, ssoId, discordId, minecraft or username.',
 	})
 	@ApiDefaultResponse(AreaDto, { description: 'Success' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })
@@ -250,7 +251,7 @@ export class UserAreasController {
 	@ApiOperation({
 		summary: 'Transfer Own Area',
 		description:
-			'Gives the area with the given ID to another member of its build team, if the signed in user owns it. The signed in user becomes one of its builders and can no longer change it.',
+			'Gives the area with the given ID to another member of its build team, if the signed in user owns it. The new owner is named by id, ssoId, discordId, minecraft or username. The signed in user becomes one of its builders and can no longer change it.',
 	})
 	@ApiDefaultResponse(AreaDto, { description: 'Success' })
 	@ApiErrorResponse({ status: 400, description: 'Bad Request' })

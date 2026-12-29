@@ -135,13 +135,8 @@ export class UserAreasService {
 	 */
 	async setBuilders(userId: string, id: string, refs: AreaUserRefDto[]) {
 		const { buildTeamId } = await this.requireOwned(userId, id)
-		const builderIds = [...new Set(await this.areas.resolveUsers(refs))]
 
-		if (builderIds.includes(userId)) {
-			throw new BadRequestException('The owner of an area cannot be one of its builders')
-		}
-
-		await this.areas.update(id, false, { builders: builderIds.map((builderId) => ({ id: builderId })) }, buildTeamId)
+		await this.areas.update(id, false, { builders: await this.resolveBuilders(userId, refs) }, buildTeamId)
 
 		const area = await this.areas.findOne(id, false, true)
 		await this.notifyTeam(BuildTeamWebhookEvent.AreaUpdate, area)
