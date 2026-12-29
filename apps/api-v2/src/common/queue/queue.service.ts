@@ -16,6 +16,12 @@ const DEFAULT_JOB_OPTIONS = {
 };
 
 /**
+ * How long a request waits for Redis to take a job. While Redis is unreachable the
+ * client keeps the job and retries, so without a limit the request would wait along.
+ */
+const DISPATCH_TIMEOUT_MS = 2000;
+
+/**
  * Hands work that does not belong in a request to `apps/worker`.
  *
  * Anything slow or externally dependent — reverse geocoding an area, delivering
@@ -56,7 +62,8 @@ export class QueueService implements OnModuleDestroy {
 	 * Queues a job for the worker.
 	 * @param name The job to run, which has to match a task in the worker's registry.
 	 * @param payload The job payload, shaped like that task's schema.
-	 * @returns Whether the job was queued.
+	 * @returns Whether the job was queued in time. A job that was not is still queued
+	 * once Redis is back, as long as this process keeps running.
 	 */
 	async dispatch<N extends WorkerJob>(name: N, payload: WorkerJobPayloads[N]): Promise<boolean> {
 		if (!this.queue) {
@@ -64,12 +71,21 @@ export class QueueService implements OnModuleDestroy {
 			return false;
 		}
 
+		let timer: NodeJS.Timeout | undefined;
+
 		try {
-			await this.queue.add(name, payload);
+			await Promise.race([
+				this.queue.add(name, payload),
+				new Promise((_, reject) => {
+					timer = setTimeout(() => reject(new Error('Redis did not respond in time')), DISPATCH_TIMEOUT_MS);
+				}),
+			]);
 			return true;
 		} catch (error) {
 			this.logger.error(`Failed to queue ${name}: ${error instanceof Error ? error.message : String(error)}`);
 			return false;
+		} finally {
+			clearTimeout(timer);
 		}
 	}
 
