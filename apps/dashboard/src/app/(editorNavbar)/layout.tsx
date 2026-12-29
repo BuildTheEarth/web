@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation'
 import EditorNavbar from './navbar'
 
 export const metadata: Metadata = {
-	title: 'Claim Editor',
+	title: 'Progress Area Editor',
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

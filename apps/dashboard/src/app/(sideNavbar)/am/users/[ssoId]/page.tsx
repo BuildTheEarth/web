@@ -789,9 +789,9 @@ export default async function Page({ params }: { params: Promise<{ ssoId: string
 				</GridCol>
 			</Grid>
 			<Title order={2} mt="xl" mb="md">
-				Claims
+				Progress Areas
 			</Title>
-			<TextCard title="Claims" icon={IconPolygon}>
+			<TextCard title="Progress Areas" icon={IconPolygon}>
 				<ClaimDatatabe claims={websiteData.claims.concat(websiteData.claimsBuilder)} />
 			</TextCard>
 		</ContentWrapper>

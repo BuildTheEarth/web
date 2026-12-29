@@ -39,9 +39,9 @@ export function TransferStepper({ id }: { id: string }) {
 		{
 			id: 'move-claims',
 			icon: IconPolygon,
-			title: 'Move Claims',
-			description: `Transfer all claims made by this Build Team to the destination Build Team.`,
-			button: 'Claims',
+			title: 'Move Progress Areas',
+			description: `Transfer all progress areas made by this Build Team to the destination Build Team.`,
+			button: 'Progress Areas',
 		},
 		{
 			id: 'move-showcases',
@@ -121,7 +121,7 @@ export function TransferStepper({ id }: { id: string }) {
 				<Alert title="Warning" color="red" mb="md" icon={<IconExclamationCircle />}>
 					Actions performed on this page are irreversible and cause heavy data mutations. Please be careful of what you
 					are doing here. You will need to confirm every action. To get started, select the destination Build Team you
-					want to transfer some of the data (Showcase Images, Claims, Members) to below.
+					want to transfer some of the data (Showcase Images, Progress Areas, Members) to below.
 				</Alert>
 
 				<BuildTeamSelect

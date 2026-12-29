@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
 	// ],
 	experimental: {
 		serverActions: { bodySizeLimit: '12mb' },
+		proxyClientMaxBodySize: '12mb',
 	},
 	output: 'standalone',
 	poweredByHeader: false,
@@ -52,8 +53,12 @@ const nextConfig: NextConfig = {
 			}
 		}
 
-		const mapStyleOrigin = getOrigin(process.env.NEXT_PUBLIC_MAP_STYLE_URL)
-		const mapStylePathPrefix = process.env.NEXT_PUBLIC_MAP_STYLE_URL?.split('/styles/')[0]
+		// NEXT_PUBLIC_MAP_STYLE_URL is a comma separated list of `Name|URL` entries
+		const mapStyleUrls = (process.env.NEXT_PUBLIC_MAP_STYLE_URL || '')
+			.split(',')
+			.map((entry) => entry.slice(entry.indexOf('|') + 1).trim())
+			.filter((url) => url.startsWith('http'))
+		const mapStyleSources = mapStyleUrls.flatMap((url) => [getOrigin(url), url.split('/styles/')[0]])
 		const keycloakOrigin = getOrigin(process.env.NEXT_PUBLIC_KEYCLOAK_URL)
 
 		const connectSources = [
@@ -61,8 +66,7 @@ const nextConfig: NextConfig = {
 			process.env.NEXT_PUBLIC_KEYCLOAK_URL,
 			keycloakOrigin,
 			process.env.NEXT_PUBLIC_CDN_URL,
-			mapStyleOrigin,
-			mapStylePathPrefix,
+			...mapStyleSources,
 			'https://api.mapbox.com',
 			'https://*.tiles.mapbox.com',
 			'https://events.mapbox.com',
@@ -135,6 +139,17 @@ const nextConfig: NextConfig = {
 				source: '/(.*)',
 				headers: securityHeaders,
 			},
+		]
+	},
+	async redirects() {
+		return [
+			{ source: '/claims/editor', destination: '/areas/editor', permanent: true },
+			{ source: '/am/claims', destination: '/am/areas', permanent: true },
+			{ source: '/am/claims/:id', destination: '/am/areas/:id', permanent: true },
+			{ source: '/me/claims', destination: '/me/areas', permanent: true },
+			{ source: '/me/claims/:id', destination: '/me/areas/:id', permanent: true },
+			{ source: '/team/:slug/claims', destination: '/team/:slug/areas', permanent: true },
+			{ source: '/team/:slug/claims/:id', destination: '/team/:slug/areas/:id', permanent: true },
 		]
 	},
 }

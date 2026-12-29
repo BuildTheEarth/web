@@ -170,7 +170,7 @@ export const getAllowedBuildTeams = async () => {
 }
 
 /**
- * Sends a BuildTeam webhook for a claim event, if the claim's BuildTeam has a webhook configured
+ * Sends a BuildTeam webhook for a claim event, if the progress area's BuildTeam has a webhook configured
  * Failures to enqueue must never break the claim operation itself
  */
 const sendClaimWebhook = async (
@@ -246,12 +246,12 @@ export const saveClaim = async (data: {
 		})
 
 		if (!claim) {
-			throw new Error('Claim not found or you do not have permission to edit this claim.')
+			throw new Error('Progress Area not found or you do not have permission to edit this progress area.')
 		}
 
 		const canEdit = await checkCanEditClaim(userId, session, claim)
 		if (!canEdit) {
-			throw new Error('Claim not found or you do not have permission to edit this claim.')
+			throw new Error('Progress Area not found or you do not have permission to edit this progress area.')
 		}
 
 		let size: number | undefined = undefined
@@ -286,19 +286,22 @@ export const saveClaim = async (data: {
 
 		await sendClaimWebhook('CLAIM_UPDATE', updatedClaim)
 
-		revalidatePath('/claims/editor')
-		revalidatePath('/me/claims')
-		revalidatePath(`/me/claims/${claim.id}`)
+		revalidatePath('/areas/editor')
+		revalidatePath('/me/areas')
+		revalidatePath(`/me/areas/${claim.id}`)
 		if (claim.buildTeam?.slug) {
-			revalidatePath(`/team/${claim.buildTeam.slug}/claims`)
-			revalidatePath(`/team/${claim.buildTeam.slug}/claims/${claim.id}`)
+			revalidatePath(`/team/${claim.buildTeam.slug}/areas`)
+			revalidatePath(`/team/${claim.buildTeam.slug}/areas/${claim.id}`)
 		}
 	} catch (e) {
 		let msg = 'Unknown error'
 		if (e instanceof Error) {
 			msg = e.message
 		} else if (e instanceof Prisma.PrismaClientKnownRequestError) {
-			msg = e.code === 'P2025' ? 'Claim not found or you do not have permission to edit this claim.' : e.code
+			msg =
+				e.code === 'P2025'
+					? 'Progress Area not found or you do not have permission to edit this progress area.'
+					: e.code
 		}
 		throw new Error(msg)
 	}
@@ -375,13 +378,16 @@ export const createClaim = async (data: {
 
 		await sendClaimWebhook('CLAIM_CREATE', createdClaim)
 
-		revalidatePath('/claims/editor')
+		revalidatePath('/areas/editor')
 	} catch (e) {
 		let msg = 'Unknown error'
 		if (e instanceof Error) {
 			msg = e.message
 		} else if (e instanceof Prisma.PrismaClientKnownRequestError) {
-			msg = e.code === 'P2025' ? 'Claim not found or you do not have permission to edit this claim.' : e.code
+			msg =
+				e.code === 'P2025'
+					? 'Progress Area not found or you do not have permission to edit this progress area.'
+					: e.code
 		}
 		throw new Error(msg)
 	}
@@ -405,12 +411,12 @@ export const deleteClaim = async (data: { id: string }): Promise<void> => {
 		})
 
 		if (!claim) {
-			throw new Error('Claim not found or you do not have permission to delete this claim.')
+			throw new Error('Progress Area not found or you do not have permission to delete this progress area.')
 		}
 
 		const canDelete = await checkCanEditClaim(userId, session, claim)
 		if (!canDelete) {
-			throw new Error('Claim not found or you do not have permission to delete this claim.')
+			throw new Error('Progress Area not found or you do not have permission to delete this progress area.')
 		}
 
 		// Images still used by a showcase stay around, all others are removed with the claim
@@ -426,17 +432,20 @@ export const deleteClaim = async (data: { id: string }): Promise<void> => {
 
 		await sendClaimWebhook('CLAIM_DELETE', deletedClaim)
 
-		revalidatePath('/claims/editor')
-		revalidatePath('/me/claims')
+		revalidatePath('/areas/editor')
+		revalidatePath('/me/areas')
 		if (claim.buildTeam?.slug) {
-			revalidatePath(`/team/${claim.buildTeam.slug}/claims`)
+			revalidatePath(`/team/${claim.buildTeam.slug}/areas`)
 		}
 	} catch (e) {
 		let msg = 'Unknown error'
 		if (e instanceof Error) {
 			msg = e.message
 		} else if (e instanceof Prisma.PrismaClientKnownRequestError) {
-			msg = e.code === 'P2025' ? 'Claim not found or you do not have permission to delete this claim.' : e.code
+			msg =
+				e.code === 'P2025'
+					? 'Progress Area not found or you do not have permission to delete this progress area.'
+					: e.code
 		}
 		throw new Error(msg)
 	}
@@ -449,12 +458,12 @@ const claimPermissionSelect = {
 } satisfies Prisma.ClaimSelect
 
 const revalidateClaimPaths = (claim: { id: string; buildTeam?: { slug: string } | null }) => {
-	revalidatePath('/claims/editor')
-	revalidatePath('/me/claims')
-	revalidatePath(`/me/claims/${claim.id}`)
+	revalidatePath('/areas/editor')
+	revalidatePath('/me/areas')
+	revalidatePath(`/me/areas/${claim.id}`)
 	if (claim.buildTeam?.slug) {
-		revalidatePath(`/team/${claim.buildTeam.slug}/claims`)
-		revalidatePath(`/team/${claim.buildTeam.slug}/claims/${claim.id}`)
+		revalidatePath(`/team/${claim.buildTeam.slug}/areas`)
+		revalidatePath(`/team/${claim.buildTeam.slug}/areas/${claim.id}`)
 	}
 }
 
@@ -465,12 +474,12 @@ export const setClaimBuilders = async (data: { id: string; builderIds: string[] 
 
 	const claim = await prisma.claim.findUnique({ where: { id: data.id }, select: claimPermissionSelect })
 	if (!claim || !(await checkCanEditClaim(userId, session, claim))) {
-		throw new Error('Claim not found or you do not have permission to edit this claim.')
+		throw new Error('Progress Area not found or you do not have permission to edit this progress area.')
 	}
 
 	const builderIds = Array.from(new Set(data.builderIds))
 	if (claim.owner && builderIds.includes(claim.owner.id)) {
-		throw new Error('The owner of a claim cannot be added as a builder.')
+		throw new Error('The owner of a progress area cannot be added as a builder.')
 	}
 
 	const users = await prisma.user.findMany({ where: { id: { in: builderIds } }, select: { id: true } })
@@ -498,7 +507,7 @@ export const transferClaim = async (data: { id: string; newOwnerId: string }) =>
 
 	const claim = await prisma.claim.findUnique({ where: { id: data.id }, select: claimPermissionSelect })
 	if (!claim || !(await checkIsClaimStaff(userId, session, claim))) {
-		throw new Error('Claim not found or you do not have permission to transfer this claim.')
+		throw new Error('Progress Area not found or you do not have permission to transfer this progress area.')
 	}
 
 	if (claim.owner?.id === data.newOwnerId) throw new Error('This user already owns the claim.')
@@ -507,7 +516,7 @@ export const transferClaim = async (data: { id: string; newOwnerId: string }) =>
 		where: { id: data.newOwnerId, joinedBuildTeams: { some: { id: claim.buildTeam.id } } },
 		select: { id: true },
 	})
-	if (!newOwner) throw new Error("The new owner must be a member of the claim's Build Team.")
+	if (!newOwner) throw new Error("The new owner must be a member of the progress area's Build Team.")
 
 	const updatedClaim = await prisma.claim.update({
 		where: { id: data.id },
@@ -531,7 +540,7 @@ export const uploadClaimImage = async (claimId: string, formData: FormData) => {
 
 	const claim = await prisma.claim.findUnique({ where: { id: claimId }, select: claimPermissionSelect })
 	if (!claim || !(await checkCanEditClaim(session.user.id, session, claim))) {
-		throw new Error('Claim not found or you do not have permission to edit this claim.')
+		throw new Error('Progress Area not found or you do not have permission to edit this progress area.')
 	}
 
 	const image = await readImage(formData.get('image'))
@@ -559,7 +568,7 @@ export const deleteClaimImage = async (data: { id: string; imageId: string }) =>
 		select: { ...claimPermissionSelect, images: { where: { id: data.imageId }, select: { id: true, name: true } } },
 	})
 	if (!claim || !(await checkCanEditClaim(session.user.id, session, claim))) {
-		throw new Error('Claim not found or you do not have permission to edit this claim.')
+		throw new Error('Progress Area not found or you do not have permission to edit this progress area.')
 	}
 
 	const image = claim.images[0]

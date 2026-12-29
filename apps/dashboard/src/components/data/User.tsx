@@ -1,12 +1,27 @@
-import { Avatar, Group, Text } from '@mantine/core'
+import { Avatar, AvatarProps, Group, Text } from '@mantine/core'
+import { minecraftHeadUrl } from '@repo/shared/utils/minecraft'
 
 import Link from 'next/link'
+
+export function UserAvatar({
+	user,
+	...props
+}: { user: { username?: string | null; ssoId?: string | null; minecraft?: string | null } } & AvatarProps) {
+	const head = minecraftHeadUrl(user.minecraft)
+	const name = user.username || user.minecraft || undefined
+
+	return (
+		<Avatar color="initials" name={name} src={head} alt={name} {...props}>
+			{(name || user.ssoId || '?')[0].toUpperCase()}
+		</Avatar>
+	)
+}
 
 export function UserDisplay({
 	user,
 	noAnchor = false,
 }: {
-	user?: { id?: string; username?: string | null; ssoId?: string | null } | null
+	user?: { id?: string; username?: string | null; ssoId?: string | null; minecraft?: string | null } | null
 	noAnchor?: boolean
 }) {
 	if (!user) {
@@ -24,9 +39,7 @@ export function UserDisplay({
 
 	const content = (
 		<Group gap="sm" key={user.id || user.ssoId || 'unknown-user'} c="gray" td="none">
-			<Avatar color="initials" name={user.username || undefined} size={30}>
-				{(user.username || user.ssoId || '?')[0]?.toUpperCase()}
-			</Avatar>
+			<UserAvatar user={user} size={30} />
 			<Text fz="sm" fw={500}>
 				{user.username || user.ssoId?.slice(0, 10) || 'Unknown'}
 			</Text>

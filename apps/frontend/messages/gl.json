@@ -235,7 +235,7 @@
 		},
 		"builderNotice": {
 			"builderTitle": "Contas para aspirantes a construtores",
-			"builderDescription": "As contas da plataforma están destinadas exclusivamente aos aspirantes a construtores que desexan reclamar terreos e construír cun equipo de construción. Non é necesario rexistrarse para explorar.",
+			"builderDescription": "As contas da plataforma están destinadas exclusivamente aos aspirantes a construtores que desexan crear áreas de progreso e construír cun equipo de construción. Non é necesario rexistrarse para explorar.",
 			"signUp": "Rexistrarse como construtor",
 			"logIn": "Iniciar sesión",
 			"visitorTitle": "Só explorando? Non se require conta",
@@ -328,13 +328,13 @@
 			},
 			"area": {
 				"label": "Área cuberta",
-				"description": "Rexións grandes e pequenas mapeadas en parcelas para que os equipos poidan coordinar o traballo en todos os continentes."
+				"description": "Rexións grandes e pequenas mapeadas en áreas de progreso para que os equipos poidan coordinar o traballo en todos os continentes."
 			}
 		},
 		"cards": {
 			"claimCompletion": {
-				"title": "Completación de parcelas",
-				"description": "{finishedClaims} de {activeClaims} son as parcelas marcadas como rematadas."
+				"title": "Completación das áreas de progreso",
+				"description": "{finishedClaims} de {activeClaims} son as áreas de progreso marcadas como rematadas."
 			},
 			"landCoverage": {
 				"title": "Cobertura da masa terrestre",
@@ -410,7 +410,7 @@
 			"toggleLayer": "Alternar a capa de {layer}",
 			"layers": {
 				"heatmap": "mapa de calor",
-				"claims": "reclamacións"
+				"claims": "áreas de progreso"
 			},
 			"zoomIn": "Achegar",
 			"zoomOut": "Afastar",
@@ -424,12 +424,12 @@
 			"buildTeam": "BuildTeam",
 			"owner": "Propietario",
 			"builders": "Construtores",
-			"externallySynced": "A reclamación sincronízase externamente. Pode que falte información",
-			"imageAlt": "Imaxe {id} da reclamación",
+			"externallySynced": "A área de progreso sincronízase externamente. Pode que falte información",
+			"imageAlt": "Imaxe {id} da área de progreso",
 			"close": "Pechar",
-			"title": "Reclamación",
-			"unnamed": "Reclamación sen nome",
-			"loadError": "Non se puido cargar esta reclamación.",
+			"title": "Área de progreso",
+			"unnamed": "Área de progreso sen nome",
+			"loadError": "Non se puido cargar esta área de progreso.",
 			"retry": "Tentar de novo",
 			"finished": "Rematada",
 			"inProgress": "En curso",
@@ -464,13 +464,13 @@
 			"copiedMessage": "Pégao onde queiras."
 		},
 		"chooser": {
-			"title": "Varias reclamacións aquí",
-			"unnamed": "Reclamación sen nome",
+			"title": "Varias áreas de progreso aquí",
+			"unnamed": "Área de progreso sen nome",
 			"size": "{size} m²"
 		},
 		"seo": {
-			"title": "Mapa do proxecto",
-			"description": "Explora as parcelas activas e finalizadas de BuildTheEarth no mapa interactivo do mundo."
+			"title": "Mapa de progreso",
+			"description": "Explora as áreas de progreso activas e finalizadas de BuildTheEarth no mapa interactivo do mundo."
 		},
 		"teams": {
 			"seo": {

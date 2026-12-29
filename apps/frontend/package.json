@@ -1,6 +1,6 @@
 {
 	"name": "frontend",
-	"version": "2.2.1",
+	"version": "2.2.2",
 	"private": true,
 	"packageManager": "yarn@4.9.1+sha512.f95ce356460e05be48d66401c1ae64ef84d163dd689964962c6888a9810865e39097a5e9de748876c2e0bf89b232d583c33982773e9903ae7a76257270986538",
 	"scripts": {
@@ -52,7 +52,6 @@
 		"eslint": "^9",
 		"eslint-config-next": "16.4.3",
 		"eslint-config-prettier": "^10.1.8",
-		"eslint-plugin-storybook": "^0.12.0",
 		"postcss": "^8.5.3",
 		"postcss-preset-mantine": "^1.17.0",
 		"postcss-simple-vars": "^7.0.1",

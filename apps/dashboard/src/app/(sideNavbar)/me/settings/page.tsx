@@ -231,6 +231,7 @@ export default function Page() {
 							id: '',
 							ssoId: session?.user?.id || '',
 							username: form.values.username || session?.user?.username,
+							minecraft: lookupResult?.username || savedMinecraft,
 						}}
 						noAnchor
 					/>

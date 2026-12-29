@@ -1,7 +1,8 @@
 'use client'
 
+import { UserAvatar } from '@/components/data/User'
 import classes from '@/styles/UserButton.module.css'
-import { Avatar, Group, Menu, MenuDropdown, MenuTarget, Text, UnstyledButton } from '@mantine/core'
+import { Group, Menu, MenuDropdown, MenuTarget, Text, UnstyledButton } from '@mantine/core'
 import {
 	IconChevronRight,
 	IconDeviceDesktop,
@@ -50,9 +51,7 @@ export function UserButton() {
 			<MenuTarget>
 				<UnstyledButton className={classes.user}>
 					<Group>
-						<Avatar color="initials" name={session.data.user.username} lh={0}>
-							{session.data.user.username[0].toUpperCase()}
-						</Avatar>
+						<UserAvatar user={session.data.user} lh={0} />
 
 						<div style={{ flex: 1 }}>
 							<Text size="sm" fw={500}>
@@ -69,14 +68,7 @@ export function UserButton() {
 				</UnstyledButton>
 			</MenuTarget>
 			<MenuDropdown style={{ zIndex: 1000 }}>
-				<Menu.Item
-					leftSection={
-						<Avatar color="initials" name={session.data.user.username} size="sm" lh={0}>
-							{session.data.user.username[0].toUpperCase()}
-						</Avatar>
-					}
-					hiddenFrom="xs"
-				>
+				<Menu.Item leftSection={<UserAvatar user={session.data.user} size="sm" lh={0} />} hiddenFrom="xs">
 					{session.data.user.username}
 				</Menu.Item>
 				<Menu.Divider hiddenFrom="xs" />

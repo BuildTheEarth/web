@@ -54,11 +54,11 @@ const data: (NavbarLink | NavbarLinkGroup)[] = [
 	},
 
 	{
-		label: 'Claims',
+		label: 'Progress Areas',
 		icon: IconPolygon,
 		links: [
-			{ label: 'Your Claims', link: '/me/claims' },
-			{ label: 'Claim Editor', link: '/claims/editor' },
+			{ label: 'Your Progress Areas', link: '/me/areas' },
+			{ label: 'Progress Area Editor', link: '/areas/editor' },
 		],
 	},
 	{
@@ -67,6 +67,7 @@ const data: (NavbarLink | NavbarLinkGroup)[] = [
 		links: [
 			{ label: 'Participating Teams', link: '/me/teams' },
 			{ label: 'Your Applications', link: '/me/applications' },
+			{ label: 'World Record Certificate', link: '/world-record' },
 		],
 	},
 	{
@@ -79,16 +80,16 @@ const data: (NavbarLink | NavbarLinkGroup)[] = [
 			{ label: 'Overview', link: '' },
 			{ label: 'Applications', link: '/applications' },
 			{ label: 'Members', link: '/members' },
-			{ label: 'Claims', link: '/claims' },
+			{ label: 'Progress Areas', link: '/areas' },
 			{ label: 'Showcase Images', link: '/images' },
 			{ label: 'Application Questions', link: '/questions' },
 			{ label: 'Settings', link: '/edit' },
 		],
 	},
 	{
-		label: 'Claims',
+		label: 'Progress Areas',
 		icon: IconPolygon,
-		link: '/am/claims',
+		link: '/am/areas',
 		permission: 'get-claims',
 	},
 	{

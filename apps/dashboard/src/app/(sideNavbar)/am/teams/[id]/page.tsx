@@ -61,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 	const team = await prisma.buildTeam.findFirst({
 		where: { id },
 		include: {
-			creator: { select: { id: true, username: true, ssoId: true } },
+			creator: { select: { id: true, username: true, ssoId: true, minecraft: true } },
 			socials: true,
 			responseTemplate: { select: { id: true, name: true, content: true } },
 			UserPermission: {
@@ -204,8 +204,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 						</TextCard>
 					</GridCol>
 					<GridCol span={{ base: 12, xs: 6, lg: 3 }}>
-						<TextCard title="Claims" icon={IconPolygon} isText>
-							<NumberFormatter value={team._count.claims} thousandSeparator suffix=" Claims" />
+						<TextCard title="Progress Areas" icon={IconPolygon} isText>
+							<NumberFormatter value={team._count.claims} thousandSeparator suffix=" Progress Areas" />
 						</TextCard>
 					</GridCol>
 					<GridCol span={{ base: 12, xs: 6, lg: 3 }}>

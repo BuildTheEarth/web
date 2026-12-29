@@ -340,13 +340,13 @@ export default async function Page() {
 					</GridCol>
 				</Grid>
 				<Title order={2} mt="xl" mb="md">
-					Claims
+					Progress Areas
 				</Title>
-				<TextCard title="Claims" icon={IconPolygon}>
+				<TextCard title="Progress Areas" icon={IconPolygon}>
 					<Table
 						highlightOnHover
 						data={{
-							head: ['#', 'Claim', 'Build Team', 'Created At', ''],
+							head: ['#', 'Progress Area', 'Build Team', 'Created At', ''],
 							body: placeholderRows(8, 5),
 						}}
 					/>
