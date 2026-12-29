@@ -959,7 +959,7 @@
 				"tags": ["ApplicationQuestions"]
 			},
 			"delete": {
-				"description": "Deletes the question with the given ID if it belongs to the currently authenticated team.",
+				"description": "Deletes the question with the given ID if it belongs to the currently authenticated team. A question that was already answered cannot be deleted. Set its sort to -1 to hide it instead.",
 				"operationId": "ApplicationQuestionsController_deleteApplicationQuestion[0]_v2",
 				"parameters": [
 					{
@@ -1012,6 +1012,23 @@
 									"path": "/",
 									"error": "Question not found",
 									"message": "Question not found"
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "Question was already answered",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Question was already answered",
+									"message": "Question was already answered"
 								}
 							}
 						}
@@ -1140,7 +1157,7 @@
 				"tags": ["ApplicationQuestions"]
 			},
 			"delete": {
-				"description": "Deletes the question with the given ID if it belongs to the currently authenticated team.",
+				"description": "Deletes the question with the given ID if it belongs to the currently authenticated team. A question that was already answered cannot be deleted. Set its sort to -1 to hide it instead.",
 				"operationId": "ApplicationQuestionsController_deleteApplicationQuestion[1]_v2",
 				"parameters": [
 					{
@@ -1193,6 +1210,23 @@
 									"path": "/",
 									"error": "Question not found",
 									"message": "Question not found"
+								}
+							}
+						}
+					},
+					"409": {
+						"description": "Question was already answered",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponseDto"
+								},
+								"example": {
+									"status": 409,
+									"timestamp": "2025-01-01T00:00:00.000Z",
+									"path": "/",
+									"error": "Question was already answered",
+									"message": "Question was already answered"
 								}
 							}
 						}
