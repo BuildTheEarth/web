@@ -242,7 +242,7 @@ export class AreasService {
 			},
 		})
 
-		await this.announce('created', area)
+		await this.announce('created', area, true, dto.buildings !== undefined)
 
 		return area
 	}
@@ -327,7 +327,14 @@ export class AreasService {
 		)
 
 		await Promise.all(
-			areas.map((area) => this.announce(existingByExternalId.has(area.externalId) ? 'updated' : 'created', area)),
+			areas.map((area, index) =>
+				this.announce(
+					existingByExternalId.has(area.externalId) ? 'updated' : 'created',
+					area,
+					true,
+					dtos[index].buildings !== undefined,
+				),
+			),
 		)
 
 		return {
@@ -376,7 +383,7 @@ export class AreasService {
 
 		// Only worth re-deriving when the outline moved; the counts and the geocoded
 		// name are properties of the outline, not of the rest of the area.
-		await this.announce('updated', updated, Boolean(dto.area))
+		await this.announce('updated', updated, Boolean(dto.area), dto.buildings !== undefined)
 
 		return updated
 	}
@@ -452,15 +459,28 @@ export class AreasService {
 	 * The team's own webhook is left out on purpose. Every change made here comes
 	 * from the team's token, so an event would only echo its own request back, and a
 	 * handler that writes what it receives would loop.
+	 * @param change What happened to the area.
+	 * @param area The area it happened to.
+	 * @param syncOsm Whether to queue the OpenStreetMap sync.
+	 * @param keepBuildings Whether the caller supplied the building count, so that the
+	 * sync must not replace it.
 	 */
 	private async announce(
 		change: AreaChange,
 		area: { id: string; name: string; finished: boolean; active: boolean; createdAt: Date },
 		syncOsm = true,
+		keepBuildings = false,
 	) {
 		await Promise.all([
 			this.queue.dispatch(WorkerJob.SendDiscordLog, this.discordLogFor(change, area)),
-			...(syncOsm ? [this.queue.dispatch(WorkerJob.SyncAreaOsm, { claimId: area.id })] : []),
+			...(syncOsm
+				? [
+						this.queue.dispatch(WorkerJob.SyncAreaOsm, {
+							claimId: area.id,
+							...(keepBuildings ? { keepBuildings } : {}),
+						}),
+					]
+				: []),
 		])
 	}
 

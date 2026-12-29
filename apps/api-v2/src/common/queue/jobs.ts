@@ -47,7 +47,11 @@ export enum BuildTeamWebhookEvent {
 export type WebhookDestination = { id: string } | { slug: string } | { url: string }
 
 export interface WorkerJobPayloads {
-	[WorkerJob.SyncAreaOsm]: { claimId: string }
+	[WorkerJob.SyncAreaOsm]: {
+		claimId: string
+		/** Leaves the building count alone, because the caller supplied it. */
+		keepBuildings?: boolean
+	}
 	[WorkerJob.BuildTeamWebhook]: {
 		type: BuildTeamWebhookEvent
 		data?: unknown
