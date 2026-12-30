@@ -61,3 +61,25 @@ _Avoid_: Audition, probation, test run
 **Response Template**:
 A reusable preset message used by reviewers when communicating application review outcomes to applicants.
 _Avoid_: Canned response, boilerplate, snippet
+
+### Notifications
+
+**Notification**:
+A stored message addressed to one user, shown in their in-app feed and optionally delivered through other channels.
+_Avoid_: Alert, message, ping
+
+**Notification Category**:
+The kind of event a notification is about: application, team, system or reminder. Users enable or disable delivery per category.
+_Avoid_: Type, topic
+
+**Delivery Channel**:
+A route a notification is sent through besides the in-app feed, such as Discord. The in-app feed is always on and is not a delivery channel users can disable.
+_Avoid_: Medium, transport, path
+
+**Mandatory Notification**:
+A notification that is delivered on every channel the user can receive, regardless of their category preferences.
+_Avoid_: Forced notification, critical notification
+
+**Mention**:
+A reference inside notification content to a user or a build team, shown differently on each channel (for example a Discord ping, a link or plain text).
+_Avoid_: Tag, ping
