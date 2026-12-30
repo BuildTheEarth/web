@@ -44,6 +44,14 @@ _Avoid_: Team affiliate, participant
 A user actively assigned to work on one or more progress areas or authorized by a build team to construct within its territories.
 _Avoid_: Worker, architect, craftsman
 
+**Owner**:
+A user who leads a build team and holds every team role in it. A team can have several owners, and there is no difference between an owner and a co-owner.
+_Avoid_: Co-owner, creator, leader, admin
+
+**Team Role**:
+A named set of permissions a user holds within one build team, such as reviewer, editor or manager. Owners hold all of them.
+_Avoid_: Team permission, position, rank
+
 **Reviewer**:
 A build team member authorized to inspect and accept or decline incoming builder applications.
 _Avoid_: Evaluator, judge, moderator
